@@ -1,0 +1,47 @@
+ETAP 3b — kontrole metody globalnej A_NO (D007)
+Katalog 2002–2024 (łączenie 24 h): 408 burz; część 2002–2005 zgodna z katalogiem pilotażu: True
+Dni spokojne (Ap < 15, poza t₀-3…t₀+5): 5106
+
+Model MeasuredPower: n = 4944 dni, R² = 0.849, SD reszt = 0.321
+  współczynniki liniowe: F107_m0 +0.0006, Ap_m0 +0.0389, F107_m1 +0.0022, Ap_m1 +0.0278, F107_m2 +0.0041, Ap_m2 +0.0050, F107_81 +0.0108, sin_rok -0.0300, cos_rok +0.0715
+
+Model GlobalPower: n = 4944 dni, R² = 0.855, SD reszt = 0.309
+  współczynniki liniowe: F107_m0 +0.0005, Ap_m0 +0.0463, F107_m1 +0.0020, Ap_m1 +0.0308, F107_m2 +0.0041, Ap_m2 +0.0065, F107_81 +0.0106, sin_rok -0.0261, cos_rok +0.0844
+
+=== MeasuredPower ===
+Burze 2002–2005: A_NO dla 110/115; średnia -0.389, mediana -0.264, SD 0.601, udział > 0: 0.29
+  dni anomalii należące do próby dopasowania (spokojne): 0 z 322
+a) A_NO a faza orientacji dnia −1
+  burze:   Pearson r = -0.069, Spearman ρ = -0.114 (p = 0.238), n = 108
+           dzień 1–20: n=36, średnia -0.394; dzień 21–40: n=31, średnia -0.228; dzień 41+: n=41, średnia -0.474
+  placebo: Pearson r = +0.001, Spearman ρ = -0.016 (p = 0.614), n = 970
+           dzień 1–20: n=327, średnia -0.009; dzień 21–40: n=326, średnia -0.006; dzień 41+: n=317, średnia -0.011
+b) placebo (1000 losowych spokojnych dni 2002–2024, ziarno 20261208): A_NO dla 988; średnia -0.0094 (SE 0.0094), mediana +0.0003, SD 0.296
+   dni anomalii placebo należące do próby dopasowania: 2538 z ok. 3000
+   w tym 2002–2005: n = 102, średnia +0.0613
+c) porównanie z etapem 3 (te same 56 burz): Pearson r = -0.076, Spearman ρ = +0.024 (p = 0.861), n = 56
+   średnia: etap 3 +0.108, etap 3b -0.450; SD: 0.289 → 0.601
+
+=== GlobalPower ===
+Burze 2002–2005: A_NO dla 110/115; średnia -0.458, mediana -0.280, SD 0.684, udział > 0: 0.25
+  dni anomalii należące do próby dopasowania (spokojne): 0 z 322
+a) A_NO a faza orientacji dnia −1
+  burze:   Pearson r = -0.055, Spearman ρ = -0.113 (p = 0.244), n = 108
+           dzień 1–20: n=36, średnia -0.463; dzień 21–40: n=31, średnia -0.306; dzień 41+: n=41, średnia -0.534
+  placebo: Pearson r = -0.003, Spearman ρ = -0.022 (p = 0.493), n = 970
+           dzień 1–20: n=327, średnia -0.009; dzień 21–40: n=326, średnia -0.008; dzień 41+: n=317, średnia -0.015
+b) placebo (1000 losowych spokojnych dni 2002–2024, ziarno 20261208): A_NO dla 988; średnia -0.0118 (SE 0.0090), mediana +0.0043, SD 0.284
+   dni anomalii placebo należące do próby dopasowania: 2538 z ok. 3000
+   w tym 2002–2005: n = 102, średnia +0.0507
+c) porównanie z etapem 3 (te same 56 burz): Pearson r = -0.131, Spearman ρ = +0.022 (p = 0.871), n = 56
+   średnia: etap 3 +0.091, etap 3b -0.516; SD: 0.285 → 0.668
+
+Obserwacja dodatkowa (po kontrolach, bez zmiany metody): A_NO a Ap w dniach −3…−1
+  MeasuredPower: Pearson r = -0.739, Spearman ρ = -0.651 (p = 1.4e-14), n = 110
+    max Ap < 15: n = 42, średnia A_NO -0.091, mediana +0.013
+    max Ap ≥ 15: n = 68, średnia A_NO -0.573, mediana -0.396
+  GlobalPower: Pearson r = -0.798, Spearman ρ = -0.717 (p = 1.34e-18), n = 110
+    max Ap < 15: n = 42, średnia A_NO -0.081, mediana +0.010
+    max Ap ≥ 15: n = 68, średnia A_NO -0.691, mediana -0.497
+
+A_NO Measured a Global (burze): r = 0.990, n = 110
