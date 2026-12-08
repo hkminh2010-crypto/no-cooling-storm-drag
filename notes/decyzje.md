@@ -59,13 +59,12 @@ Kryteria z §2 i reguła pilotażu z §6 planu są zamrożone od wersji 1.0 plan
   kluczowe dla testu hipotezy, a ich wykluczenie zawęziłoby go. Decyzja podjęta przed zestawieniem A_NO
   z gęstością.
 
-## D006 — [DO UZUPEŁNIENIA] (ZAPISANE PO FAKCIE, 2026-12-08)
+## D006 — NUMER NIEWYKORZYSTANY (ZAPISANE PO FAKCIE, 2026-12-08)
 
-- W repozytorium (kod, raporty, opisy commitów) nie ma żadnego odwołania do D006. Nie potrafię odtworzyć,
-  czego dotyczyła. Kandydaci z historii: (a) przejście z metody lokalnej (etap 3, okno −30…−4, §5.3 planu)
-  na model globalny — to jest odstępstwo od planu, które w kodzie opisuje dopiero D007;
-  (b) liczenie od etapu 3c tylko MeasuredPower (patrz zamknięcie D002 poniżej).
-- **Treść, commit zastosowania i z wynikami:** [DO UZUPEŁNIENIA]
+- W repozytorium (kod, raporty, opisy commitów) nie ma żadnego odwołania do D006 i jej treści nie da się
+  odtworzyć. Numer zostaje pusty, żeby nie przenumerowywać D007–D010, do których odwołują się kod i raporty.
+  Nic tu nie jest wpisywane po fakcie: odejście od metody lokalnej opisuje D007, a wybór MeasuredPower —
+  zamknięcie D002.
 
 ## D007 — A_NO z jednego globalnego modelu na dniach spokojnych (ZAPISANE PO FAKCIE, 2026-12-08)
 
