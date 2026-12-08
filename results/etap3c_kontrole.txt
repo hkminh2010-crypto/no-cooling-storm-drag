@@ -1,0 +1,41 @@
+ETAP 3c — stabilizacja A_NO (D008), MeasuredPower
+Dni poza oknami burz 2002–2024 z kompletnymi danymi: 5355
+Model lnAp (wszystkie lata): n = 5355, R² = 0.846, SD reszt = 0.325
+Model splAp (wszystkie lata): n = 5355, R² = 0.852, SD reszt = 0.320
+Modele bez roku burzy (2002–2005): lnAp 2002: R² 0.843; lnAp 2003: R² 0.843; lnAp 2004: R² 0.848; lnAp 2005: R² 0.849; splAp 2002: R² 0.849; splAp 2003: R² 0.849; splAp 2004: R² 0.854; splAp 2005: R² 0.855
+
+=== wariant lnAp ===
+Burze: A_NO dla 108/115; średnia -0.086, mediana -0.025, SD 0.343, udział > 0: 0.46
+Placebo (10 na burzę, dobór pod Ap): A_NO dla 1150/1150; średnia +0.022, mediana +0.075, SD 0.298
+Burza − średnia jej placebo: średnio -0.106 (SE 0.034), mediana -0.041, n = 108; t-test p = 0.00264, Wilcoxon p = 0.02
+Faza orientacji (dzień −1): burze   Pearson r = -0.225, Spearman ρ = -0.222 (p = 0.0222), n = 106
+                            placebo Pearson r = -0.023, Spearman ρ = -0.084 (p = 0.0046), n = 1133
+Ap przed burzą (średnie −3…−1): burze   Pearson r = +0.088, Spearman ρ = +0.012 (p = 0.901), n = 108
+                                placebo Pearson r = +0.135, Spearman ρ = +0.160 (p = 5.03e-08), n = 1150
+  max Ap −3…−1 < 15: n = 41, średnia A_NO -0.135, mediana -0.032
+  max Ap −3…−1 ≥ 15: n = 67, średnia A_NO -0.055, mediana -0.023
+
+=== wariant splAp ===
+Burze: A_NO dla 108/115; średnia +2.304, mediana +0.036, SD 12.708, udział > 0: 0.55
+Placebo (10 na burzę, dobór pod Ap): A_NO dla 1150/1150; średnia +0.064, mediana +0.002, SD 0.817
+Burza − średnia jej placebo: średnio +2.243 (SE 1.221), mediana +0.027, n = 108; t-test p = 0.069, Wilcoxon p = 0.792
+Faza orientacji (dzień −1): burze   Pearson r = -0.091, Spearman ρ = -0.128 (p = 0.192), n = 106
+                            placebo Pearson r = -0.069, Spearman ρ = -0.104 (p = 0.00045), n = 1133
+Ap przed burzą (średnie −3…−1): burze   Pearson r = +0.126, Spearman ρ = +0.145 (p = 0.133), n = 108
+                                placebo Pearson r = +0.292, Spearman ρ = +0.017 (p = 0.57), n = 1150
+  max Ap −3…−1 < 15: n = 41, średnia A_NO +1.774, mediana -0.006
+  max Ap −3…−1 ≥ 15: n = 67, średnia A_NO +2.628, mediana +0.056
+
+Korelacja A_NO lnAp a splAp (burze): Pearson r = -0.148, Spearman ρ = +0.658 (p = 1.04e-14), n = 108
+Korelacja A_NO lnAp a splAp (placebo): Pearson r = +0.243, Spearman ρ = +0.913 (p = 0), n = 1150
+
+Jakość doboru placebo (średnie Ap z dni −3…−1):
+  średnie Ap: burze 15.8, placebo 13.4; korelacja 0.928; mediana max odległości 0.235 (ln Ap)
+  burze ze średnim Ap ≥ 25 (n = 24): Ap burz 32.3, placebo 22.8
+  liczba różnych dni placebo: 728 na 1150 przydziałów
+
+Obserwacja dodatkowa (po kontrolach, bez zmiany metody): zakres Ap
+  Ap w próbie dopasowania: max 48.0, dni z Ap ≥ 40: 1
+  burze z max Ap w dniach −5…−1 > max próby: 19 z 115
+  burze z |A_NO splAp| > 1: 13; wszystkie mają max Ap w dniach −5…−1 > 35.1
+  korelacja wariantów bez tych burz: Pearson r = +0.864, Spearman ρ = +0.845 (p = 4.97e-27), n = 95
