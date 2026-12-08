@@ -1,0 +1,51 @@
+ETAP 3d — A_NO z modelu na wszystkich dniach 2002–2024 (D009), MeasuredPower
+Dni z kompletnymi danymi: 8121; modele bez roku: 23 na wariant
+
+Zakres Ap (dzienne) w próbie dopasowania (wszystkie lata): 0.0 … 270.8; dni z Ap ≥ 100: 19, ≥ 200: 2
+Burze z max Ap w dniach −5…−1 powyżej max Ap próby (modelu bez ich roku): 0 z 115
+Max Ap w próbie modelu bez roku: 2002: 271, 2003: 271, 2004: 271, 2005: 271
+Ostatni węzeł spline'u Ap: 80; dni próby z Ap powyżej: 27
+Model lnAp bez 2005 (przykład): n = 7764, R² = 0.856, SD reszt = 0.333
+Model splAp bez 2005 (przykład): n = 7764, R² = 0.861, SD reszt = 0.328
+
+=== wariant lnAp ===
+Burze: A_NO dla 108/115; średnia -0.054, mediana -0.003, SD 0.285, udział > 0: 0.49
+Placebo: A_NO dla 1150/1150 przydziałów; średnia -0.019, mediana +0.006, SD 0.276; unikalne dni: n = 728, średnia -0.024, 95% CI [-0.046, -0.003]
+Burza − średnia jej placebo: -0.033 (SE 0.029), mediana +0.017, n = 108; t-test p = 0.255, Wilcoxon p = 0.372
+Rozrzut: SD A_NO burz 0.285; SD 3-dniowych średnich reszt w dniach bez burz 0.338 (n = 4864); SD reszt dziennych poza próbą w dniach bez burz 0.353 (n = 5355); stosunek SD burz / SD tła (3-dniowe) = 0.84
+  średnia 3-dniowych reszt w tle: -0.028
+Faza orientacji (dzień −1): burze   Pearson r = -0.184 (p = 0.0589), Spearman ρ = -0.183 (p = 0.0605), n = 106
+                            placebo Pearson r = +0.062 (p = 0.0367), Spearman ρ = +0.019 (p = 0.516), n = 1133
+Ap przed burzą (średnie −3…−1): burze   Pearson r = +0.067 (p = 0.491), Spearman ρ = -0.011 (p = 0.907), n = 108
+                                placebo Pearson r = +0.070 (p = 0.0172), Spearman ρ = +0.070 (p = 0.0168), n = 1150
+
+=== wariant splAp ===
+Burze: A_NO dla 108/115; średnia -0.066, mediana +0.000, SD 0.288, udział > 0: 0.50
+Placebo: A_NO dla 1150/1150 przydziałów; średnia -0.026, mediana -0.005, SD 0.277; unikalne dni: n = 728, średnia -0.020, 95% CI [-0.041, +0.002]
+Burza − średnia jej placebo: -0.039 (SE 0.029), mediana +0.010, n = 108; t-test p = 0.183, Wilcoxon p = 0.306
+Rozrzut: SD A_NO burz 0.288; SD 3-dniowych średnich reszt w dniach bez burz 0.335 (n = 4864); SD reszt dziennych poza próbą w dniach bez burz 0.348 (n = 5355); stosunek SD burz / SD tła (3-dniowe) = 0.86
+  średnia 3-dniowych reszt w tle: -0.026
+Faza orientacji (dzień −1): burze   Pearson r = -0.168 (p = 0.0853), Spearman ρ = -0.158 (p = 0.106), n = 106
+                            placebo Pearson r = +0.073 (p = 0.0137), Spearman ρ = +0.028 (p = 0.346), n = 1133
+Ap przed burzą (średnie −3…−1): burze   Pearson r = -0.049 (p = 0.612), Spearman ρ = -0.119 (p = 0.22), n = 108
+                                placebo Pearson r = -0.027 (p = 0.353), Spearman ρ = -0.026 (p = 0.377), n = 1150
+
+Korelacja A_NO burz lnAp a splAp: Pearson r = 0.981, Spearman ρ = 0.981, n = 108
+Korelacja A_NO placebo lnAp a splAp: Pearson r = +0.991 (p = 0), Spearman ρ = +0.985 (p = 0), n = 1150
+
+Jakość doboru placebo (średnie Ap z dni −3…−1) w przedziałach Ap burzy:
+  przedział Ap | burz | Ap burz | Ap placebo | placebo/burza | mediana max odl. (ln)
+  [0, 10)      |   44 |     6.6 |        6.6 |          1.00 | 0.149
+  [10, 15)     |   19 |    12.8 |       12.4 |          0.97 | 0.220
+  [15, 25)     |   28 |    18.3 |       16.7 |          0.91 | 0.325
+  [25, 40)     |   21 |    29.9 |       22.5 |          0.76 | 0.708
+  [40, 1000)   |    3 |    49.3 |       24.5 |          0.50 | 1.412
+  Ap ≥ 25: NIE DA SIĘ dobrać dobrze (placebo średnio 22.8 wobec 32.3; kandydatów z średnim Ap −3…−1 ≥ 25: 4)
+  liczba różnych dni placebo: 728 na 1150 przydziałów
+
+Kontrola fazy: korelacja A_NO burz z fazą istotna (Pearson p < 0,05): lnAp: NIE, splAp: NIE
+
+=== WARUNEK GO (D009) ===
+(1) r między wariantami ≥ 0.7: r = 0.981 (Spearman 0.981) → spełniony
+(2) |średnia placebo| ≤ 0.05: lnAp -0.019, splAp -0.026 → spełniony
+WARUNEK GO SPEŁNIONY: TAK
