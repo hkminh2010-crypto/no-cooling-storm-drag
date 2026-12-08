@@ -41,7 +41,9 @@ Kryteria z §2 i reguła pilotażu z §6 planu są zamrożone od wersji 1.0 plan
   Ta sama reguła dla katalogu 2002–2024 (408 burz, od etapu 3b).
 - **Zastosowano:** opcja `--laczenie` w `src/burze.py` od `dd5dd53`; jako reguła główna od `f0aa53e` (etap 3).
 - **Commit z wynikami:** `f0aa53e` (katalog 2002–2005), `6f77883` (katalog 2002–2024).
-- **Uzasadnienie:** [DO UZUPEŁNIENIA]
+- **Uzasadnienie:** Jedna burza często ma kilka spadków Dst poniżej progu. Bez łączenia w latach 2002–2005
+  wychodzi 297 „burz”, z których wiele to fragmenty tego samego zdarzenia. Łączenie przerw do 24 h scala fazy
+  jednej burzy, a zarazem oddziela zdarzenia niezależne (115 burz).
 
 ## D005 — Burze „bezpośrednio po” poprzedniej (ZAPISANE PO FAKCIE, 2026-12-08)
 
@@ -49,10 +51,13 @@ Kryteria z §2 i reguła pilotażu z §6 planu są zamrożone od wersji 1.0 plan
   (kolumna `po_poprz_od_konca`; `izolowana` = jej zaprzeczenie). Wariant alternatywny liczony obok: < 72 h
   od POCZĄTKU poprzedniej (`po_poprz_od_poczatku`). Burze „bezpośrednio po” NIE są wykluczane; w etapie 3
   raportowane osobno (izolowane / nieizolowane), w 3b–3d wchodzą do wszystkich 115.
-- **Otwarte:** plan (§5.2) wymaga rozstrzygnięcia „osobna kategoria czy wykluczenie” przed pełną analizą —
-  [DO UZUPEŁNIENIA].
+- **Rozstrzygnięcie §5.2 (zapisane 2026-12-08, przed zestawieniem A_NO z gęstością):** osobna kategoria,
+  nie wykluczenie. W modelu dodaję zmienną binarną „burza po burzy”, a na końcu robię analizę odporności
+  bez tych burz.
 - **Zastosowano:** `dd5dd53`. **Commit z wynikami:** `dd5dd53` (katalog), `f0aa53e` (podział w etapie 3).
-- **Uzasadnienie:** [DO UZUPEŁNIENIA]
+- **Uzasadnienie:** Burze krótko po poprzedniej mają najwyższą aktywność i najwięcej NO przed burzą, więc są
+  kluczowe dla testu hipotezy, a ich wykluczenie zawęziłoby go. Decyzja podjęta przed zestawieniem A_NO
+  z gęstością.
 
 ## D006 — [DO UZUPEŁNIENIA] (ZAPISANE PO FAKCIE, 2026-12-08)
 
@@ -78,7 +83,10 @@ Kryteria z §2 i reguła pilotażu z §6 planu są zamrożone od wersji 1.0 plan
   - placebo: 1000 losowych dni spokojnych 2002–2024, bez powtórzeń, ziarno 20261208;
   - min. 2 z 3 dni −3…−1 do policzenia A_NO.
 - **Zastosowano i wyniki:** `6f77883` (`results/etap3b_kontrole.txt`, `anomalia_no_v2_2002_2005.csv`, `placebo_no_v2.csv`).
-- **Uzasadnienie zmiany względem planu (§5.3):** [DO UZUPEŁNIENIA]
+- **Uzasadnienie zmiany względem planu (§5.3):** Lokalna regresja z §5.3 planu dawała A_NO silnie zależne
+  od fazy orientacji satelity (r = 0,61, etap 3). Faza orientacji nie ma związku z aktywnością Słońca, więc
+  była to wada pomiaru, a nie fizyka. Model globalny z jawną krzywą fazy usunął tę zależność (r = −0,07)
+  i opiera się na tysiącach dni zamiast 27.
 
 ## D008 — Stabilizacja A_NO: model poza próbą na dniach spoza okien burz (ZAPISANE PO FAKCIE, 2026-12-08)
 
@@ -95,7 +103,10 @@ Kryteria z §2 i reguła pilotażu z §6 planu są zamrożone od wersji 1.0 plan
 - **Zastosowano i wyniki:** `aea257c` (`results/etap3c_kontrole.txt`, `anomalia_no_v3_2002_2005.csv`, `placebo_no_v3.csv`).
 - **Wynik, który doprowadził do D009:** wariant spline'owy niestabilny (Pearson r między wariantami −0,15);
   przyczyna: w próbie bez dni burzowych max Ap = 48, a 19 ze 115 burz miało wyższe Ap w dniach −5…−1.
-- **Uzasadnienie:** [DO UZUPEŁNIENIA]
+- **Uzasadnienie:** Model z etapu 3b był dopasowany tylko na dniach z Ap < 15, więc przed burzami, gdy Ap jest
+  wyższe, zawyżał przewidywaną moc (korelacja A_NO z Ap: r = −0,74). Dlatego wprowadziłem ln(Ap+1), ważoną
+  sumę Ap z poprzednich dni (NO gromadzi się przez kilka dni), F10.7 81-dniowe liczone tylko wstecz oraz
+  liczenie A_NO poza próbą (model bez roku burzy).
 
 ## D009 — A_NO z modelu na wszystkich dniach 2002–2024 i warunek stabilności (ZAPISANE PO FAKCIE, 2026-12-08)
 
@@ -117,8 +128,12 @@ Kryteria z §2 i reguła pilotażu z §6 planu są zamrożone od wersji 1.0 plan
 - **Poprawka raportu (2026-12-08, PO FAKCIE):** w (2) średnią placebo liczę teraz z tej samej próby co
   przedział ufności (728 unikalnych dni), a nie ze wszystkich 1150 przydziałów. Wartości: lnAp −0,024
   (było −0,019), splAp −0,020 (było −0,026). Rozstrzygnięcie się nie zmienia (oba |·| ≤ 0,05).
-  Model nie był liczony ponownie; wiersze raportu przeliczone z `placebo_no_v4.csv`. Commit: [DO UZUPEŁNIENIA].
-- **Uzasadnienie:** [DO UZUPEŁNIENIA]
+  Model nie był liczony ponownie; wiersze raportu przeliczone z `placebo_no_v4.csv`. Commit: `d3d03c8`.
+- **Uzasadnienie:** Odstępstwo od D008: po wycięciu okien wszystkich burz w próbie zabrakło wysokiego Ap
+  (maks. 48), a 19 burz miało przed sobą wyższe, przez co wariant ze spline'em ekstrapolował (r = −0,15 między
+  wariantami). Walidacja „bez roku burzy” już gwarantuje, że burza nie wpływa na własny model, więc dopasowanie
+  na wszystkich dniach jest uprawnione. Warunek stabilności pozostał bez zmian, a decyzję podjąłem bez
+  oglądania danych gęstości.
 
 ## D002 — ZAMKNIĘCIE: kolumna mocy NO (ZAPISANE PO FAKCIE, 2026-12-08)
 
@@ -126,7 +141,10 @@ Kryteria z §2 i reguła pilotażu z §6 planu są zamrożone od wersji 1.0 plan
 - **Stan faktyczny:** etapy 3 i 3b liczone równolegle dla obu kolumn (`f0aa53e`, `6f77883`);
   od etapu 3c (`aea257c`) i w 3d (`6cea2d5`) liczona tylko `MeasuredPower`. Wstępny wybór z D002
   (GlobalPower) zostaje zmieniony tym wpisem.
-- **Uzasadnienie:** 
+- **Uzasadnienie:** MeasuredPower jest w całości zmierzona w obrębie jednego okresu orientacji TIMED.
+  GlobalPower zawiera interpolowany pas polarny (stosunek Global/Measured 1,00–1,96), czyli właśnie obszar,
+  w którym burze wytwarzają najwięcej NO, więc interpolacja mogłaby wprowadzać sztuczną zmienność. GlobalPower
+  służy jako test odporności; obie wersje A_NO są silnie zgodne (r = 0,975 w etapie 3, r = 0,99 w etapie 3b).
 
 ## D010 — Wariant faza orientacji × F10.7_81 tylko jako test odporności (ZAPISANE PRZED LICZENIEM, 2026-12-08)
 
