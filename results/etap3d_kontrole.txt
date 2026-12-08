@@ -10,7 +10,8 @@ Model splAp bez 2005 (przykład): n = 7764, R² = 0.861, SD reszt = 0.328
 
 === wariant lnAp ===
 Burze: A_NO dla 108/115; średnia -0.054, mediana -0.003, SD 0.285, udział > 0: 0.49
-Placebo: A_NO dla 1150/1150 przydziałów; średnia -0.019, mediana +0.006, SD 0.276; unikalne dni: n = 728, średnia -0.024, 95% CI [-0.046, -0.003]
+Placebo (unikalne dni, n = 728): średnia -0.024, 95% CI [-0.046, -0.003], mediana +0.007, SD 0.295
+  informacyjnie, wszystkie przydziały (1150/1150, dni powtórzone): średnia -0.019, mediana +0.006, SD 0.276
 Burza − średnia jej placebo: -0.033 (SE 0.029), mediana +0.017, n = 108; t-test p = 0.255, Wilcoxon p = 0.372
 Rozrzut: SD A_NO burz 0.285; SD 3-dniowych średnich reszt w dniach bez burz 0.338 (n = 4864); SD reszt dziennych poza próbą w dniach bez burz 0.353 (n = 5355); stosunek SD burz / SD tła (3-dniowe) = 0.84
   średnia 3-dniowych reszt w tle: -0.028
@@ -21,7 +22,8 @@ Ap przed burzą (średnie −3…−1): burze   Pearson r = +0.067 (p = 0.491), 
 
 === wariant splAp ===
 Burze: A_NO dla 108/115; średnia -0.066, mediana +0.000, SD 0.288, udział > 0: 0.50
-Placebo: A_NO dla 1150/1150 przydziałów; średnia -0.026, mediana -0.005, SD 0.277; unikalne dni: n = 728, średnia -0.020, 95% CI [-0.041, +0.002]
+Placebo (unikalne dni, n = 728): średnia -0.020, 95% CI [-0.041, +0.002], mediana +0.005, SD 0.295
+  informacyjnie, wszystkie przydziały (1150/1150, dni powtórzone): średnia -0.026, mediana -0.005, SD 0.277
 Burza − średnia jej placebo: -0.039 (SE 0.029), mediana +0.010, n = 108; t-test p = 0.183, Wilcoxon p = 0.306
 Rozrzut: SD A_NO burz 0.288; SD 3-dniowych średnich reszt w dniach bez burz 0.335 (n = 4864); SD reszt dziennych poza próbą w dniach bez burz 0.348 (n = 5355); stosunek SD burz / SD tła (3-dniowe) = 0.86
   średnia 3-dniowych reszt w tle: -0.026
@@ -47,5 +49,9 @@ Kontrola fazy: korelacja A_NO burz z fazą istotna (Pearson p < 0,05): lnAp: NIE
 
 === WARUNEK GO (D009) ===
 (1) r między wariantami ≥ 0.7: r = 0.981 (Spearman 0.981) → spełniony
-(2) |średnia placebo| ≤ 0.05: lnAp -0.019, splAp -0.026 → spełniony
+(2) |średnia placebo (unikalne dni)| ≤ 0.05: lnAp -0.024, splAp -0.020 [z przydziałów: lnAp -0.019, splAp -0.026] → spełniony
 WARUNEK GO SPEŁNIONY: TAK
+
+Uwaga (2026-12-08): wiersze placebo i warunek (2) przeliczone z results/placebo_no_v4.csv po poprawce raportu
+(średnia, CI, mediana i SD z tej samej próby 728 unikalnych dni). Model nie był liczony ponownie
+(brak surowych plików OMNI w środowisku); src/etap3d_anomalia.py daje po poprawce ten sam układ wierszy.
