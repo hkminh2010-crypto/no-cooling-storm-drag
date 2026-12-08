@@ -1,0 +1,17 @@
+# Surowe dane nie trafiają do repozytorium (są publiczne i duże).
+# Skąd je pobrać, opisuje data/README.md.
+data/raw/*
+!data/raw/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# System
+.DS_Store
+Thumbs.db

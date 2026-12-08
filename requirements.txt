@@ -1,0 +1,12 @@
+# Pakiety dla projektu "Anomalia chłodzenia NO a reakcja termosfery"
+# Instalacja (w aktywnym środowisku wirtualnym):  pip install -r requirements.txt
+# Wymagany Python 3.10 lub nowszy.
+
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+matplotlib>=3.7
+scikit-learn>=1.3
+statsmodels>=0.14
+pymsis>=0.10        # NRLMSIS 2.0 (potrzebny od etapu z gęstością, nie w etapie 0)
+jupyter>=1.0        # tylko do eksploracji
