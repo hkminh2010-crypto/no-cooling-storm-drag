@@ -153,4 +153,7 @@ Kryteria z §2 i reguła pilotażu z §6 planu są zamrożone od wersji 1.0 plan
   Nie będzie używany do wyboru metody liczenia A_NO ani do oceny warunków GO.
 - **Stan w chwili zapisu:** wariant nie był liczony. W 3d korelacja A_NO burz z fazą dnia −1 wyniosła
   Pearson p = 0,059 (lnAp) i 0,085 (splAp), więc reguła z D009 go nie uruchomiła.
-- **Uzasadnienie:** [DO UZUPEŁNIENIA]
+- **Uzasadnienie:** W etapie 3d zależność A_NO od fazy orientacji wyszła graniczna (p = 0,059). Dodawanie
+  kolejnych wariantów modelu po zobaczeniu takiego wyniku grozi wybieraniem wersji, która »wychodzi lepiej«.
+  Dlatego wariant faza × F10.7 81-dniowe zostanie policzony tylko raz, na końcu projektu, jako test odporności,
+  i nie posłuży do wyboru metody.
