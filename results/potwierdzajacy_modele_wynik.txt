@@ -1,0 +1,20 @@
+TEST POTWIERDZAJĄCY (D025) — DANE RZECZYWISTE 2006–2024
+
+a) WERDYKT: NIEROZSTRZYGNIĘTE
+
+b) Kryteria
+  K1  współczynnik A_NO (model B, próba główna n = 269, tło −3…−1): -0.0242  (SE 0.0547)
+        90% CI [-0.1146, +0.0661]   95% CI [-0.1320, +0.0835]   → ujemny: TAK
+      trzy okna tła, próba WSPÓLNA (n = 265; informacyjnie):
+        tło −3…−1: -0.0213   90% CI [-0.1115, +0.0688]   95% CI [-0.1289, +0.0862]
+        tło −2…−1: +0.0444   90% CI [-0.0464, +0.1352]   95% CI [-0.0639, +0.1527]
+        tło −5…−1: -0.0368   90% CI [-0.1292, +0.0556]   95% CI [-0.1470, +0.0734]
+      OBALENIE (dolna gr. 90% CI > -0.10): NIE
+  K2  LOSO-RMSE: A = 0.21343, B = 0.21429   → B < A: NIE
+  K3  Freedman–Lane, jednostronnie, 10000 permutacji: p = 0.3275   → p < 0,05: NIE
+  K4  znak współczynnika A_NO w każdym cyklu (model B osobno, tło −3…−1):
+        2006–2019 (n = 189, odniesienie GRACE-A-TUD): -0.0072   95% CI [-0.1518, +0.1374]   → ujemny
+        2020–2024 (n = 80, odniesienie GRACE-FO; połączone z odniesieniem (< 5 burz): Swarm): -0.0839   95% CI [-0.2803, +0.1124]   → ujemny
+      → ujemny w obu cyklach: TAK
+
+c) Test z §5.5 pkt 2 (tasowanie A_NO, poprawa LOSO-RMSE, 10000 permutacji): p = 0.8357
