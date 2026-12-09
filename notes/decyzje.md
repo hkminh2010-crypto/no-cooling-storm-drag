@@ -385,3 +385,30 @@ Satelita: CHAMP; GRACE-A tylko w odporności (D016).
 - **Decyzja:** reguła GO pilotażu ma w symulacji ok. 7% fałszywych GO przy braku efektu
   (`results/pilotaz_modele_test_syntetyczny.txt`: 6,9% w 1000 powtórzeniach); akceptuję, bo potwierdzenie jest
   w teście permutacyjnym na burzach 2006–2024 (D012).
+
+## D025 — Protokół testu potwierdzającego (ZAPISANE PRZED ANALIZĄ, 2026-12-09)
+
+1. Burze: katalog 2002–2024 (D004), t₀ w 2006–2024, pełne pokrycie wg D011 pkt 8, flaga jakości W2.
+2. Satelita dla burzy — pierwszy z pełnym pokryciem: CHAMP (Sutton) → GRACE-A (Sutton) → GRACE-A (TU Delft/ESA) →
+   GRACE-FO 1 → Swarm C (POD) → Swarm A (POD). Kategorie: CHAMP-Sutton, GRACE-A-Sutton, GRACE-A-TUD, GRACE-FO, Swarm.
+   W modelach dopasowanych osobno dla cyklu (K4) kategoria z < 5 burzami w tym cyklu jest łączona z kategorią
+   odniesienia (kategoria odniesienia = najliczniejsza w danym cyklu).
+3. Wysokość: y na wysokości satelity; średnia wysokość orbity w [t₀, t₀+72 h) jako zmienna.
+   anom_tlo = ln(ρ_obs/ρ_MSIS) na wysokości satelity; dla danych bez kolumny MSIS — pymsis NRLMSISE-00.
+4. Pozostała metoda bez zmian (D013–D024).
+5. Kryteria z §2 planu; K4 = współczynnik A_NO ujemny w modelu B dopasowanym osobno w każdym cyklu
+   (2006–2019 / 2020–2024).
+6. K3: jednostronny test permutacyjny współczynnika A_NO metodą Freedmana–Lane'a, 10 000 permutacji,
+   ziarno 20261209. ODSTĘPSTWO od §5.5: zwykła permutacja A_NO daje w symulacji 12,6–14,9% fałszywych odrzuceń
+   przy b = 0, Freedman–Lane 5,3%. Test z §5.5 raportowany dodatkowo.
+7. Interpretacja:
+   – POTWIERDZENIE: spełnione wszystkie 4 kryteria;
+   – OBALENIE: dolna granica 90% CI współczynnika A_NO > −0,10 (jednostronny test równoważności na poziomie 5%;
+     −0,10 ≈ 2,8% gęstości na typowe odchylenie A_NO);
+   – NIEROZSTRZYGNIĘTE: wszystko inne.
+8. Burze z pilotażu (2002–2005) nie wchodzą do testu.
+
+- **Podstawa:** `results/d025_kategorie_symulacja.txt`, `_v2.txt`, `_v3.txt` (dane syntetyczne, n = 277).
+  Wariant ostateczny (`_v3`): fałszywe POTWIERDZENIE przy b = 0: 5,0%; OBALENIE przy b = −0,10: 4,7%;
+  POTWIERDZENIE przy b = −0,20: 90%. Definicja kategorii odniesienia w pkt 2 dopisana na prośbę autora
+  (szkic jej nie podawał; symulacja `_v3` używa tej definicji).
