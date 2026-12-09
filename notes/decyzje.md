@@ -270,3 +270,22 @@ Kryteria z §2 i reguła pilotażu z §6 planu są zamrożone od wersji 1.0 plan
 
 - **Decyzja:** akceptuję D011 w całości. Satelita główny pilotażu: CHAMP. GRACE-A oraz filtr wartości
   GRACE-A (|ln(ρ/ρ_MSIS)| > 2, D011 pkt 5) — wyłącznie w testach odporności.
+
+---
+
+## D017 — Zmiana zamrożonej kopii SABER: `SABER_NO_POWER_20261201.txt` (ZAPISANE PRZED ANALIZĄ, 2026-12-09)
+
+- **Decyzja:** od teraz zamrożona kopia mocy NO (D001) to `SABER_NO_POWER_20261201.txt`
+  z https://data.gats-inc.com/saber/Version2_0/SABER_cooling/Daily_Global_Power/,
+  pobrana 2026-12-09 (09:13 UTC), 862 763 bajty,
+  SHA-256 `a275f74155fc4266cb6d26dabe8c5fcc7965a46930ad44445f222ddd8e20be7f`.
+  Nagłówek pliku: `# SABER_NO_POWER run 2024-02-11 17:05:57`, lata 2002–2024.
+  Plik jest w Git (`data/raw/`, wyjątek w `.gitignore`), żeby nie zależeć od dostawcy.
+- **Powód:** plik `SABER_NO_POWER_20261106.txt` (SHA-256 `5a8ca459…`), na którym policzono etapy 0–3d,
+  zniknął u dostawcy (2026-12-09: HTTP 404; w katalogu jest tylko wersja 20261201). Kopii nie ma ani autor,
+  ani kontener, ani Wayback Machine (brak migawki pod tym adresem).
+- **Sprawdzenie (przed pilotażem, bez zmian w metodzie):** etapy 1–3d przeliczone tymi samymi skryptami na nowym
+  pliku i porównane z `results/anomalia_no_v4_2002_2005.csv` oraz kontrolami D009 z Git: Pearson r, maks. |różnica|
+  A_NO, liczba burz z A_NO. Jeśli r < 0,99 — zatrzymanie i decyzja autora przed dalszą pracą.
+  Wynik porównania dopisuję poniżej po jego policzeniu. Zmiennej y (§5.3) nie liczę.
+- **Stan w chwili zapisu:** pilotaż nie był uruchomiony; nie liczyłem ponownie A_NO ani niczego z gęstością.

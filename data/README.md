@@ -5,7 +5,8 @@ i sumę SHA-256 (wypisuje ją `python src/saber.py`) w tabeli poniżej.
 
 | Plik | Źródło | Data pobrania | SHA-256 |
 |---|---|---|---|
-| SABER_NO_POWER_20261106.txt | https://data.gats-inc.com/saber/Version2_0/SABER_cooling/Daily_Global_Power/ | 2026-12-08 (12:56 UTC) | 5a8ca459f4faf388c31cb19e508fdcde697ba7d9639b77876513a5ab65fe1bc0 |
+| SABER_NO_POWER_20261106.txt (D001; u dostawcy niedostępny od 2026-12-09, kopii brak) | https://data.gats-inc.com/saber/Version2_0/SABER_cooling/Daily_Global_Power/ | 2026-12-08 (12:56 UTC) | 5a8ca459f4faf388c31cb19e508fdcde697ba7d9639b77876513a5ab65fe1bc0 |
+| SABER_NO_POWER_20261201.txt (D017, zamrożona kopia od 2026-12-09; w Git) | https://data.gats-inc.com/saber/Version2_0/SABER_cooling/Daily_Global_Power/ | 2026-12-09 (09:13 UTC) | a275f74155fc4266cb6d26dabe8c5fcc7965a46930ad44445f222ddd8e20be7f |
 | README_SABER_GlobalDailyPower_Dataset.pdf | https://data.gats-inc.com/saber/Version2_0/SABER_cooling/Documentation/ | 2026-12-08 (12:56 UTC) | 320189890f3bcc2ae4c0e205a05123646fa7f01ba5202f5503e04b7a31a25935 |
 | omni2_2002.dat | https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/ | 2026-12-08 (14:13 UTC) | ad0316866abee6f17741e8940d02f8199570ce8a107e2cb45c2eff01972a560a |
 | omni2_2003.dat | https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/ | 2026-12-08 (14:13 UTC) | cb1fcee0f95af4c318b239617bbb46f6e41c811bdca8464cf397eb7fd2fb7fc9 |

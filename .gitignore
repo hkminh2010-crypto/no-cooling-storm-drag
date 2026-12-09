@@ -2,6 +2,8 @@
 # Skąd je pobrać, opisuje data/README.md.
 data/raw/*
 !data/raw/.gitkeep
+# Wyjątek (D017): zamrożona kopia SABER w repozytorium, bo dostawca podmienia plik.
+!data/raw/SABER_NO_POWER_20261201.txt
 
 # Python
 __pycache__/
