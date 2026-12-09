@@ -34,8 +34,9 @@ import sys
 import tarfile
 import urllib.parse
 import zipfile
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
@@ -69,6 +70,14 @@ ESA = {
 }
 SUTTON = {"S_CHAMP": ("champ", "CHAMP (Sutton v2.3)"), "S_GRACEA": ("graceA", "GRACE-A (Sutton v2.3)"),
           "S_GRACEB": ("graceB", "GRACE-B (Sutton v2.3)")}
+# Kolejność wyboru satelity dla burzy ze SZKICU D025 pkt 2 (autor): pierwszy z pełnym pokryciem.
+# Szkic nie mówi, który produkt Swarm (ACC czy POD) — liczone trzy warianty; krotka = „którykolwiek z”.
+KOLEJNOSCI = {
+    "ACC_lub_POD": ["S_CHAMP", "S_GRACEA", "T_GRACE1", "T_GRACEFO1", ("T_SWC_ACC", "T_SWC_POD"),
+                    ("T_SWA_ACC", "T_SWA_POD")],
+    "POD": ["S_CHAMP", "S_GRACEA", "T_GRACE1", "T_GRACEFO1", "T_SWC_POD", "T_SWA_POD"],
+    "ACC": ["S_CHAMP", "S_GRACEA", "T_GRACE1", "T_GRACEFO1", "T_SWC_ACC", "T_SWA_ACC"],
+}
 # GPS − UTC od podanej daty UTC (IERS Bulletin C)
 GPS_MINUS_UTC = [("1999-01-01", 13), ("2006-01-01", 14), ("2009-01-01", 15), ("2012-07-01", 16)]
 
@@ -152,8 +161,9 @@ def godzinowo(t: np.ndarray) -> pd.Series:
     return pd.Series(t // 3600).value_counts()
 
 
-def podsumuj_esa(wiersz) -> dict:
+def podsumuj_esa(rekord: dict) -> dict:
     """Pobiera jeden dzień (zapisuje w data/raw/esa_dns/<produkt>/) i zwraca liczby wierszy w 8 blokach 3 h."""
+    wiersz = SimpleNamespace(**rekord)
     cel = FOLDER_ESA / wiersz.produkt / wiersz.plik
     if not cel.exists():
         cel.parent.mkdir(parents=True, exist_ok=True)
@@ -206,6 +216,22 @@ def sutton(sat: str, dni: set) -> dict | None:
 
 
 # ---------------------------------------------------------------- pokrycie
+def pelne(out: pd.DataFrame, prod: str, war: str = "w2") -> pd.Series:
+    """Flaga pełnego pokrycia produktu (Sutton: zawsze W1 = W2)."""
+    kol = f"pelne_{prod}_{'w1' if prod.startswith('S_') else war}"
+    return out[kol].astype(bool) if kol in out else pd.Series(False, index=out.index)
+
+
+def przypisz(out: pd.DataFrame, kolejnosc: list, war: str = "w2") -> pd.Series:
+    """Satelita dla burzy: pierwszy produkt z pełnym pokryciem wg kolejności; NaN, gdy żaden."""
+    sat = pd.Series(np.nan, index=out.index, dtype=object)
+    for poz in kolejnosc:
+        grupa = poz if isinstance(poz, tuple) else (poz,)
+        m = np.logical_or.reduce([pelne(out, p, war) for p in grupa]) & sat.isna()
+        sat[m] = "|".join(grupa)
+    return sat
+
+
 def bloki(godz: pd.Series, t0s: pd.Series, prog: float, przed_h: int, po_h: int) -> np.ndarray:
     """Liczba pokrytych bloków 3 h w [t₀ − przed_h, t₀ + po_h); godz = wiersze na godzinę (t₀ na pełnej godzinie)."""
     godz = godz.groupby(level=0).sum()
@@ -225,8 +251,9 @@ def main():
     print(f"Burze {ROK_OD}–{ROK_DO}: {len(kat)}; potrzebne dni: {len(dni)}; pliki ESA do użycia: {len(potrz)}",
           flush=True)
 
-    with ThreadPoolExecutor(12) as ex:
-        wyniki = list(ex.map(podsumuj_esa, potrz.itertuples()))
+    # procesy zamiast wątków: parsowanie CDF jest ograniczone przez GIL (zmiana wyłącznie wydajnościowa)
+    with ProcessPoolExecutor(4) as ex:
+        wyniki = list(ex.map(podsumuj_esa, potrz.to_dict("records"), chunksize=32))
 
     out = kat[["id", "t0", "dst_min", "izolowana"]].copy()
     zrodla, manifest = [], []
@@ -346,6 +373,26 @@ def raport(kat, lista, zrodla, out, n_dni):
     for nazwa, m in kombi.items():
         L.append(f"  {nazwa:46s}: {int(np.sum(m)):4d}  (na rok: "
                  + " ".join(f"{int(np.sum(m & (out.t0.dt.year == r)))}" for r in lata) + ")")
+    L.append("")
+    L.append("== 4. KOLEJNOŚĆ ZE SZKICU D025 pkt 2: CHAMP (Sutton) → GRACE-A (Sutton) → GRACE-A (TU Delft/ESA) → "
+             "GRACE-FO 1 → Swarm C → Swarm A ==")
+    L.append("  Burza dostaje pierwszy satelita z pełnym pokryciem (D011 pkt 8). Produkt Swarm (ACC/POD) nie jest w szkicu")
+    L.append("  ustalony — trzy warianty. Kolumna „pełne” = wszystkie burze z pełnym pokryciem tego produktu (niezależnie")
+    L.append("  od kolejności); „przypisane” = burze, które dostały ten produkt. Cykle: t₀ < 2019-12-01 / ≥ 2019-12-01.")
+    cyk2 = out.t0 >= "2019-12-01"
+    for war in ("w2", "w1"):
+        for nazwa, kol in KOLEJNOSCI.items():
+            sat = przypisz(out, kol, war)
+            L.append(f"  -- wariant Swarm {nazwa}, wiersze {war.upper()} --")
+            for poz in kol:
+                grupa = poz if isinstance(poz, tuple) else (poz,)
+                klucz = "|".join(grupa)
+                pel = np.logical_or.reduce([pelne(out, p, war) for p in grupa])
+                L.append(f"    {klucz:24s}  pełne {int(pel.sum()):4d}   przypisane {int((sat == klucz).sum()):4d}")
+            m = sat.notna()
+            L.append(f"    ŁĄCZNIE przypisanych: {int(m.sum())} z {len(out)}  (2006–2019: {int((m & ~cyk2).sum())}, "
+                     f"2020–2024: {int((m & cyk2).sum())}; izolowane: {int((m & out.izolowana).sum())})")
+            L.append("    na rok: " + " ".join(f"{str(r)[2:]}:{int((m & (out.t0.dt.year == r)).sum())}" for r in lata))
     L.append("")
     L.append(f"Tabela burza × produkt (liczby bloków i flagi pełnego pokrycia): {PLIK_WYNIK}")
     L.append(f"Lista użytych plików: {PLIK_MANIFEST}; lista serwera ESA: {PLIK_LISTA_ESA} (nie w Git)")
