@@ -1,0 +1,119 @@
+KONTROLA DANYCH GĘSTOŚCI — Sutton v2.3 (Zenodo 10.5281/zenodo.13287614), CHAMP i GRACE-A 2002–2005 (D011)
+Plik wygenerowany przez src/gestosc_sutton.py; żadne wiersze nie są odrzucane ani poprawiane.
+
+Sumy kontrolne (MD5 porównane z rekordem Zenodo; SHA-256 do data/README.md):
+  Density_champ_3deg_2002_v2.3.ascii.tar.gz: MD5 OK; SHA-256 eea0df2bc7e1fba65bcfb569517e3a47713be01804ce142917016a1f76fe5511
+  Density_champ_3deg_2003_v2.3.ascii.tar.gz: MD5 OK; SHA-256 7610265c6b2e1d789c9af4a1106d743c3f013f1f08a76650d696f7b29da0501d
+  Density_champ_3deg_2004_v2.3.ascii.tar.gz: MD5 OK; SHA-256 c9371bb5ea362d04629cbadd8d6877029e533a56b5b8249d12fc238bb76c75b1
+  Density_champ_3deg_2005_v2.3.ascii.tar.gz: MD5 OK; SHA-256 169a26e2a57e04c30225afe63e70dde17eda5603c17014fb2250f9d32b64fc92
+  Density_graceA_3deg_2002_v2.3.ascii.tar.gz: MD5 OK; SHA-256 b87314ba332aece02f39991d69f3b1147be408c7a075d53c291720995076f082
+  Density_graceA_3deg_2003_v2.3.ascii.tar.gz: MD5 OK; SHA-256 f81e34d6888e7c4f312e2fd31ffbfa5808206730a0cb541a5dad6336bd63da17
+  Density_graceA_3deg_2004_v2.3.ascii.tar.gz: MD5 OK; SHA-256 f626e8d6d3cbdcb962bbe441bdbf8e7b9502ce80a37745afa644075ed28fddef
+  Density_graceA_3deg_2005_v2.3.ascii.tar.gz: MD5 OK; SHA-256 94c8fe4dcc53badfd817fd3fe23403ccf5d25b005781a8f20a91ea39513e9eee
+  README.density.v2.3.txt: MD5 OK; SHA-256 2f98a4ecd801773bd331aefbf2b52d7b58dd0e12b8e24df68941fa5e58354352
+  HISTORY.density.v2.3.txt: MD5 OK; SHA-256 025edcbc57e02413300ca5d7f05bdb9a1444b3d16d51c6551b5d3b2f234106ca
+  DataReleaseReport.pdf: MD5 OK; SHA-256 65d330fcce2eca25d402e6dc1d4fdd6d2169a4e838b13752e72a7a2edce06b44
+
+=== champ ===
+Pliki z problemami formatu: 0
+Wierszy: 2665542; zakres GPS 2002-01-01 00:00:10 … 2005-12-31 23:59:40
+  2002: dni z plikiem 362/365; brak: 2002-06-30, 2002-10-09, 2002-10-11
+  2003: dni z plikiem 365/365; brak: brak
+  2004: dni z plikiem 364/366; brak: 2004-02-29…03-01
+  2005: dni z plikiem 363/365; brak: 2005-01-30…01-31
+Wierszy na dzień: mediana 1841, min 370, max 1859; dni < 50% mediany: 3, < 90%: 18
+  dni < 50% mediany: 2002-07-13, 2005-02-13…02-14
+Sekunda dnia: min 0.00, max 86390.00 (poza [0, 86400): 0)
+Czas niemalejący: cofnięcia 0, powtórzenia 0; duplikaty (czas, przedział): 0
+Przerwy > 3 h w szeregu: 14; łącznie 11.2 dni; najdłuższa 2.0 dni
+GPS − UTC w danych: [np.float64(13.0)] s; wierszy, w których data UTC ≠ data GPS: 972
+Zakresy (min / mediana / max), NaN, ≤ 0:
+  lat_bin            -87            0           87  NaN     0  ≤0 1354285  |x|≥1e30 0
+  lat             -87.28     -0.00887       87.279  NaN     0  ≤0 1333760  |x|≥1e30 0
+  lon               -180     0.000145          180  NaN     0  ≤0 1332768  |x|≥1e30 0
+  h_km            345.63       395.31       460.81  NaN     0  ≤0     0  |x|≥1e30 0
+  lt_h                 0       11.991           24  NaN     0  ≤0     2  |x|≥1e30 0
+  qd_lat         -89.956      -2.5648       89.979  NaN     0  ≤0 1372524  |x|≥1e30 0
+  mlt_h                0       12.001           24  NaN     0  ≤0     8  |x|≥1e30 0
+  rho         2.5354e-13   2.8728e-12   2.5892e-11  NaN     0  ≤0     0  |x|≥1e30 0
+  rho400      1.8911e-13   2.3936e-12   2.5575e-11  NaN     0  ≤0     0  |x|≥1e30 0
+  rho410      1.4771e-13   1.9905e-12   2.2225e-11  NaN     0  ≤0     0  |x|≥1e30 0
+  rho_msis     3.687e-13   2.9491e-12   2.1388e-11  NaN     0  ≤0     0  |x|≥1e30 0
+  u_rho       7.9125e-14   1.8551e-13   1.3304e-12  NaN     0  ≤0     0  |x|≥1e30 0
+  n_pkt                1            4            7  NaN     0  ≤0     0  |x|≥1e30 0
+  n_flag18             0            0            7  NaN     0  ≤0 1921332  |x|≥1e30 0
+  cd               2.165        3.317         5.07  NaN     0  ≤0     0  |x|≥1e30 0
+lat_bin poza siatką −90:3:90: 0; |lat − lat_bin| > 1.5°: 0
+Kolumna 18 (Required Interpolation): n_flag18 > n_pkt: 0; wiersze z n_flag18 > 0: 27.9%; udział punktów: 15.9%
+Wiersze identyczne we wszystkich 19 kolumnach (duplikaty do usunięcia, D011): 0
+Niepewność względna u/ρ: mediana 0.065, p95 0.112, max 0.478; wierszy z u/ρ > 0,5: 0
+ln(ρ/ρ_MSIS) w miejscu satelity: mediana -0.036, SD 0.202, p1 -0.578, p99 +0.410
+  ln(ρ/ρ_MSIS) < −1: 626 wierszy w 115 dniach; > +1: 56 wierszy w 17 dniach
+  ln(ρ/ρ_MSIS) < −2: 0 wierszy w 0 dniach; > +2: 0 wierszy w 0 dniach
+  ln(ρ/ρ_MSIS) < −3: 0 wierszy w 0 dniach; > +3: 0 wierszy w 0 dniach
+  dni z największą liczbą wierszy ln(ρ/ρ_MSIS) < −2: 
+Znak normalizacji ρ400/ρ niezgodny z wysokością: 0; ρ400/ρ: mediana 0.919, min 0.276, max 2.676
+ln(ρ400/ρ410) (=10 km / H_MSIS): mediana 0.1837, min 0.1277, max 0.2506 → H ≈ 54.4 km
+Geometria orbity (dzienne): rok | h śr. min–max [km] | max |lat| | LT węzła wstępującego (mediana miesięczna, początek→koniec roku)
+  2002 | 400–427 | 87.28 | 1:12.5 2:9.8 3:7.1 4:4.3 5:1.5 6:22.6 7:19.9 8:17.1 9:14.4 10:11.5 11:8.8 12:5.9
+  2003 | 396–418 | 87.28 | 1:3.2 2:1.3 3:21.8 4:19.0 5:16.2 6:13.4 7:10.6 8:7.8 9:5.0 10:2.2 11:22.6 12:20.6
+  2004 | 377–397 | 87.27 | 1:17.8 2:15.1 3:12.2 4:9.5 5:6.7 6:3.9 7:1.4 8:22.2 9:19.4 10:16.6 11:13.8 12:11.0
+  2005 | 356–377 | 87.27 | 1:8.3 2:5.4 3:2.7 4:22.6 5:21.1 6:18.3 7:15.5 8:12.7 9:9.9 10:7.0 11:4.2 12:1.4
+Przedziały szerokości na orbitę: wierszy na dzień / liczba węzłów wstępujących = 118.1
+
+--- champ: kontrola MSIS na próbce n = 3000 (pymsis 0.13.0) ---
+ln(Dmsis_plik / MSIS00_pymsis(h)): mediana -0.0002, p5 -0.1560, p95 +0.0974
+ln(ρ400_plik / [ρ·MSIS00(400)/MSIS00(h)]): mediana -0.0001, p5 -0.0145, p95 +0.0077
+ln(współczynnik normalizacji NRLMSIS 2.0 / NRLMSISE-00): mediana +0.0001, p5 -0.0060, p95 +0.0070; mediana ln(MSIS00(400)/MSIS00(h)) = -0.100
+
+=== graceA ===
+Pliki z problemami formatu: 0
+Wierszy: 2315107; zakres GPS 2002-08-01 00:00:05 … 2005-12-31 23:59:55
+  2002: dni z plikiem 153/365; brak: 2002-01-01…07-31
+  2003: dni z plikiem 365/365; brak: brak
+  2004: dni z plikiem 365/366; brak: 2004-12-10
+  2005: dni z plikiem 365/365; brak: brak
+Wierszy na dzień: mediana 1865, min 786, max 1870; dni < 50% mediany: 1, < 90%: 16
+  dni < 50% mediany: 2002-08-28
+Sekunda dnia: min 0.00, max 86395.00 (poza [0, 86400): 0)
+Czas niemalejący: cofnięcia 0, powtórzenia 54; duplikaty (czas, przedział): 54
+Przerwy > 3 h w szeregu: 10; łącznie 4.1 dni; najdłuższa 1.0 dni
+GPS − UTC w danych: [np.float64(13.0)] s; wierszy, w których data UTC ≠ data GPS: 906
+Zakresy (min / mediana / max), NaN, ≤ 0:
+  lat_bin            -90            0           90  NaN     0  ≤0 1177260  |x|≥1e30 0
+  lat            -89.045     -0.07441       89.042  NaN     0  ≤0 1160331  |x|≥1e30 0
+  lon               -180     -0.00029          180  NaN     0  ≤0 1157554  |x|≥1e30 0
+  h_km            458.72       488.21       534.82  NaN     0  ≤0     0  |x|≥1e30 0
+  lt_h                 0       11.998           24  NaN     0  ≤0     3  |x|≥1e30 0
+  qd_lat         -89.927      -2.8789       89.975  NaN     0  ≤0 1193613  |x|≥1e30 0
+  mlt_h                0       12.001           24  NaN     0  ≤0     6  |x|≥1e30 0
+  rho         1.1909e-16   3.8223e-13   7.7343e-12  NaN     0  ≤0     0  |x|≥1e30 0
+  rho400      7.8826e-16   1.8367e-12   2.7138e-11  NaN     0  ≤0     0  |x|≥1e30 0
+  rho410      6.6273e-16   1.5213e-12   2.3207e-11  NaN     0  ≤0     0  |x|≥1e30 0
+  rho_msis      4.83e-14   4.5858e-13   5.9577e-12  NaN     0  ≤0     0  |x|≥1e30 0
+  u_rho       1.2087e-15   2.0633e-14   3.9012e-13  NaN     0  ≤0     0  |x|≥1e30 0
+  n_pkt                1            6           11  NaN     0  ≤0     0  |x|≥1e30 0
+  n_flag18             0            0           11  NaN     0  ≤0 1740208  |x|≥1e30 0
+  cd               2.226        3.099        3.889  NaN     0  ≤0     0  |x|≥1e30 0
+lat_bin poza siatką −90:3:90: 0; |lat − lat_bin| > 1.5°: 1
+Kolumna 18 (affected by Thrusters): n_flag18 > n_pkt: 0; wiersze z n_flag18 > 0: 24.8%; udział punktów: 16.6%
+Wiersze identyczne we wszystkich 19 kolumnach (duplikaty do usunięcia, D011): 54
+Niepewność względna u/ρ: mediana 0.052, p95 0.072, max 12.172; wierszy z u/ρ > 0,5: 12
+ln(ρ/ρ_MSIS) w miejscu satelity: mediana -0.186, SD 0.270, p1 -0.900, p99 +0.405
+  ln(ρ/ρ_MSIS) < −1: 11747 wierszy w 594 dniach; > +1: 246 wierszy w 33 dniach
+  ln(ρ/ρ_MSIS) < −2: 197 wierszy w 51 dniach; > +2: 0 wierszy w 0 dniach
+  ln(ρ/ρ_MSIS) < −3: 76 wierszy w 23 dniach; > +3: 0 wierszy w 0 dniach
+  dni z największą liczbą wierszy ln(ρ/ρ_MSIS) < −2: 2003-03-21 (69), 2004-01-14 (17), 2003-03-10 (14), 2005-02-24 (8), 2004-08-05 (5)
+Znak normalizacji ρ400/ρ niezgodny z wysokością: 0; ρ400/ρ: mediana 4.843, min 2.636, max 12.544
+ln(ρ400/ρ410) (=10 km / H_MSIS): mediana 0.1874, min 0.1276, max 0.2536 → H ≈ 53.4 km
+Geometria orbity (dzienne): rok | h śr. min–max [km] | max |lat| | LT węzła wstępującego (mediana miesięczna, początek→koniec roku)
+  2002 | 497–503 | 89.03 | 8:1.1 9:22.4 10:20.1 11:17.8 12:15.5
+  2003 | 489–497 | 89.02 | 1:13.3 2:11.1 3:8.9 4:6.6 5:4.3 6:2.0 7:22.8 8:21.5 9:19.2 10:16.9 11:14.6 12:12.3
+  2004 | 484–489 | 89.03 | 1:10.0 2:7.8 3:5.6 4:3.3 5:1.2 6:22.7 7:20.5 8:18.1 9:15.9 10:13.6 11:11.3 12:9.0
+  2005 | 481–485 | 89.04 | 1:6.7 2:4.6 3:2.4 4:1.1 5:21.8 6:19.5 7:17.3 8:15.0 9:12.7 10:10.4 11:8.2 12:5.9
+Przedziały szerokości na orbitę: wierszy na dzień / liczba węzłów wstępujących = 122.3
+
+--- graceA: kontrola MSIS na próbce n = 3000 (pymsis 0.13.0) ---
+ln(Dmsis_plik / MSIS00_pymsis(h)): mediana +0.0051, p5 -0.1975, p95 +0.1357
+ln(ρ400_plik / [ρ·MSIS00(400)/MSIS00(h)]): mediana +0.0004, p5 -0.0335, p95 +0.0433
+ln(współczynnik normalizacji NRLMSIS 2.0 / NRLMSISE-00): mediana -0.0079, p5 -0.0275, p95 +0.0071; mediana ln(MSIS00(400)/MSIS00(h)) = +1.575

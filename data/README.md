@@ -47,3 +47,41 @@ Sumy SHA-256 wypisuje `python src/omni.py`.
 - NIE sprawdzone: czy Dst za 2002–2005 jest ostateczny czy prowizoryczny. `omni2.text` odsyła
   po tę informację do https://omniweb.gsfc.nasa.gov/html/ow_data.html.
 - 2002–2024 (etap 3b): 201 624 godziny bez przerw; Dst i ap — 0 braków; F10.7 — 264 h (11 dni).
+
+## Gęstość termosfery — Sutton v2.3, CHAMP i GRACE-A 2002–2005 (D011)
+
+Źródło: Sutton, E. K. (2011), Accelerometer-Derived Atmospheric Densities from the CHAMP and GRACE Satellites:
+Version 2.3, AFRL Technical Memo, DTIC ADA537198. Zenodo, DOI 10.5281/zenodo.13287614, licencja CC BY 4.0.
+Pliki zapisuj w `data/raw/sutton_v2.3/` bez zmiany nazwy, potem rozpakuj:
+
+```
+cd data/raw/sutton_v2.3
+for s in champ graceA; do mkdir -p ascii/$s; for y in 2002 2003 2004 2005; do
+  tar xzf Density_${s}_3deg_${y}_v2.3.ascii.tar.gz -C ascii/$s; done; done
+```
+
+Adres pliku: `https://zenodo.org/api/records/13287614/files/<nazwa>/content`. MD5 wszystkich 11 plików zgodne
+z rekordem Zenodo (sprawdza je `python src/gestosc_sutton.py`, który wypisuje też SHA-256).
+
+| Plik | Źródło | Data pobrania | SHA-256 |
+|---|---|---|---|
+| README.density.v2.3.txt | https://zenodo.org/records/13287614 | 2026-12-09 (07:54 UTC) | 2f98a4ecd801773bd331aefbf2b52d7b58dd0e12b8e24df68941fa5e58354352 |
+| HISTORY.density.v2.3.txt | https://zenodo.org/records/13287614 | 2026-12-09 (07:54 UTC) | 025edcbc57e02413300ca5d7f05bdb9a1444b3d16d51c6551b5d3b2f234106ca |
+| DataReleaseReport.pdf | https://zenodo.org/records/13287614 | 2026-12-09 (07:54 UTC) | 65d330fcce2eca25d402e6dc1d4fdd6d2169a4e838b13752e72a7a2edce06b44 |
+| Density_champ_3deg_2002_v2.3.ascii.tar.gz | https://zenodo.org/records/13287614 | 2026-12-09 (07:54 UTC) | eea0df2bc7e1fba65bcfb569517e3a47713be01804ce142917016a1f76fe5511 |
+| Density_champ_3deg_2003_v2.3.ascii.tar.gz | https://zenodo.org/records/13287614 | 2026-12-09 (07:54 UTC) | 7610265c6b2e1d789c9af4a1106d743c3f013f1f08a76650d696f7b29da0501d |
+| Density_champ_3deg_2004_v2.3.ascii.tar.gz | https://zenodo.org/records/13287614 | 2026-12-09 (07:54 UTC) | c9371bb5ea362d04629cbadd8d6877029e533a56b5b8249d12fc238bb76c75b1 |
+| Density_champ_3deg_2005_v2.3.ascii.tar.gz | https://zenodo.org/records/13287614 | 2026-12-09 (07:54 UTC) | 169a26e2a57e04c30225afe63e70dde17eda5603c17014fb2250f9d32b64fc92 |
+| Density_graceA_3deg_2002_v2.3.ascii.tar.gz | https://zenodo.org/records/13287614 | 2026-12-09 (07:54 UTC) | b87314ba332aece02f39991d69f3b1147be408c7a075d53c291720995076f082 |
+| Density_graceA_3deg_2003_v2.3.ascii.tar.gz | https://zenodo.org/records/13287614 | 2026-12-09 (07:54 UTC) | f81e34d6888e7c4f312e2fd31ffbfa5808206730a0cb541a5dad6336bd63da17 |
+| Density_graceA_3deg_2004_v2.3.ascii.tar.gz | https://zenodo.org/records/13287614 | 2026-12-09 (07:54 UTC) | f626e8d6d3cbdcb962bbe441bdbf8e7b9502ce80a37745afa644075ed28fddef |
+| Density_graceA_3deg_2005_v2.3.ascii.tar.gz | https://zenodo.org/records/13287614 | 2026-12-09 (07:54 UTC) | 94c8fe4dcc53badfd817fd3fe23403ccf5d25b005781a8f20a91ea39513e9eee |
+
+- Zakres: CHAMP 2002-01-01 … 2005-12-31 (brak 7 dni), GRACE-A 2002-08-01 … 2005-12-31 (brak 1 dnia).
+  Szczegóły kontroli: `results/gestosc_sutton_kontrola.txt`.
+- Kontrola MSIS w `gestosc_sutton.py --msis N` używa indeksów `SW-All.csv` z CelesTrak
+  (https://celestrak.org/SpaceData/SW-All.csv, pobrany 2026-12-09 08:02 UTC, SHA-256
+  e389ecfe54a996905175e435265d0ed6d8afb9a12ade72349fb2aa7e17aa9fd5), zapisanego tam, gdzie szuka go pymsis
+  (`.venv/lib/python3.*/site-packages/pymsis/SW-All.csv`). Pobranie przez samo pymsis może się nie udać
+  (serwer zrywał połączenia z urllib); wtedy pobierz plik curlem w to miejsce. Wynik kontroli jest tylko
+  diagnostyką, nie wchodzi do analizy.

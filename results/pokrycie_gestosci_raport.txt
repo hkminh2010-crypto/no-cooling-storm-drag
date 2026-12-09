@@ -1,0 +1,17 @@
+POKRYCIE BURZ PILOTAŻU DANYMI GĘSTOŚCI — Sutton v2.3 (D011 pkt 8)
+Katalog: results/katalog_burz_2002_2005_laczenie24h.csv (115 burz); A_NO (tylko obecność): results/anomalia_no_v4_2002_2005.csv, kolumna A_NO_lnAp
+Okno [t₀ − 72 h, t₀ + 72 h) UTC, 48 bloków po 3 h; blok pokryty przy ≥ 50% nominalnej liczby wierszy; pełne = 48/48
+Nie liczono y ani gęstości w oknach burz; nie zestawiano gęstości z A_NO.
+
+champ: próg bloku 115 wierszy; pełne pokrycie 106/115; rozkład brakujących bloków: 0: 106, 1: 5, 2: 2, 4: 1, 5: 1
+graceA: próg bloku 117 wierszy; pełne pokrycie 95/115; rozkład brakujących bloków: 0: 95, 1: 2, 2: 2, 4: 1, 7: 1, 9: 1, 20: 1, 48: 12
+
+Liczba burz spełniających warunki danych (§5.2 + A_NO z etapu 3d):
+  satelita        | pełne pokrycie | + A_NO | + A_NO, izolowane | + A_NO, rok: 2002/2003/2004/2005
+  CHAMP (główny)  |            106 |     99 |                70 | 21/37/17/24
+  GRACE-A         |             95 |     92 |                65 | 14/37/15/26
+  oba             |             90 |     87 |                62 | 13/35/15/24
+  którykolwiek    |            111 |    104 |                73 | 22/39/17/26
+
+Cel §6: ok. 30 burz. Satelita główny (CHAMP) z A_NO: 99 → WYSTARCZA
+Burze bez pełnego pokrycia CHAMP (id, t₀, bloki): 10 2002-05-19 06h 47; 13 2002-08-01 13h 47; 18 2002-10-14 09h 43; 22 2002-11-06 17h 44; 30 2003-01-29 23h 46; 33 2003-03-03 23h 47; 34 2003-03-06 15h 47; 94 2005-01-21 21h 47; 96 2005-02-18 01h 46
