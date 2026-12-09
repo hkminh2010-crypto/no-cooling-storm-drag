@@ -1,0 +1,47 @@
+STUDIUM PRZYPADKU — BURZE HALLOWEENOWE 2003 (D023). Opis, bez testów statystycznych.
+Okres wykresu: 2003-10-18 … 2003-11-07 (UTC).
+Burze katalogu pilotażu (D004) w tym okresie:
+   62  t₀ 2003-10-19 18 UTC, koniec 2003-10-22 08, Dst min -61 nT (10-22 06 UTC), burza po burzy (D005): tak
+   63  t₀ 2003-10-27 04 UTC, koniec 2003-10-27 09, Dst min -52 nT (10-27 04 UTC), burza po burzy (D005): nie
+   64  t₀ 2003-10-29 07 UTC, koniec 2003-11-01 06, Dst min -383 nT (10-30 22 UTC), burza po burzy (D005): tak
+   65  t₀ 2003-11-04 10 UTC, koniec 2003-11-04 17, Dst min -69 nT (11-04 10 UTC), burza po burzy (D005): nie
+
+Burza 63 (t₀ 2003-10-27 04 UTC):
+  A_NO (lnAp, D014) -0.155; splAp -0.220 (odniesienie: SD A_NO 115 burz pilotażu 0.285)
+  godziny OMNI z V, By, Bz w [t₀, t₀+72 h): 34 z 72 (wymagane ≥ 66) → brak całki Newella; godziny ap: 72, całka Ap 6730
+  y (tło −3…−1) = 1.114 → maks. orbita / tło = ×3.05; anom_tlo −3…−1 = -0.313
+  tło ρ400 (mediana orbit −3…−1) 4.59·10⁻¹² kg/m³; maks. średnia orbitalna ρ400 w [t₀, t₀+72 h) = tło·e^y = 14.00·10⁻¹² kg/m³; średnia wysokość 401.2 km
+  F10.7(t₀) 254.0, F10.7_81 123.4
+Burza 64 (t₀ 2003-10-29 07 UTC):
+  A_NO (lnAp, D014) -0.144; splAp -0.128 (odniesienie: SD A_NO 115 burz pilotażu 0.285)
+  godziny OMNI z V, By, Bz w [t₀, t₀+72 h): 30 z 72 (wymagane ≥ 66) → brak całki Newella; godziny ap: 72, całka Ap 11966
+  y (tło −3…−1) = 0.921 → maks. orbita / tło = ×2.51; anom_tlo −3…−1 = -0.256
+  tło ρ400 (mediana orbit −3…−1) 5.57·10⁻¹² kg/m³; maks. średnia orbitalna ρ400 w [t₀, t₀+72 h) = tło·e^y = 14.00·10⁻¹² kg/m³; średnia wysokość 400.8 km
+  F10.7(t₀) 275.4, F10.7_81 126.8
+
+Dst: minimum -383 nT (10-30 22 UTC); drugie minimum po 2003-11-01: -69 nT (burza 65 i kolejne).
+Godziny OMNI z brakiem V w okresie wykresu: 70 z 505; z brakiem Bz: 0.
+Moc NO (SABER, dzienna, 10¹¹ W):
+  2003-10-23  MeasuredPower   1.12   GlobalPower   1.45
+  2003-10-24  MeasuredPower   1.44   GlobalPower   1.85
+  2003-10-25  MeasuredPower   2.21   GlobalPower   2.93
+  2003-10-26  MeasuredPower   1.61   GlobalPower   2.08
+  2003-10-27  MeasuredPower   2.20   GlobalPower   2.79
+  2003-10-28  MeasuredPower   2.49   GlobalPower   3.20
+  2003-10-29  MeasuredPower   7.15   GlobalPower   8.60
+  2003-10-30  MeasuredPower   8.62   GlobalPower  10.09
+  2003-10-31  MeasuredPower   7.93   GlobalPower   9.67
+  2003-11-01  MeasuredPower   2.33   GlobalPower   2.95
+  2003-11-02  MeasuredPower   2.00   GlobalPower   2.55
+  2003-11-03  MeasuredPower   1.81   GlobalPower   2.27
+  2003-11-04  MeasuredPower   2.04   GlobalPower   2.55
+  średnia MeasuredPower 18–26.10: 1.74; maks. 8.62 (2003-10-30), stosunek maks. / średnia 18–26.10 = ×4.9
+Gęstość CHAMP (średnie orbitalne, orbity ważne):
+  orbit ważnych w okresie: 328; średnia wysokość 401 km
+  ρ400: mediana 18–26.10 3.85·10⁻¹²; maks. 14.00·10⁻¹² (10-29 21:13 UTC), ×3.6
+  ρ/ρ_MSIS (średnia orbitalna): min. 0.48, maks. 1.01 (10-29 21:13 UTC)
+
+Uwaga interpretacyjna (opis, nie test): burza 64 zaczyna się 51 h po t₀ burzy 63. Okno burzy 63
+[t₀, t₀+72 h) obejmuje więc maksimum gęstości z burzy 64 (to samo maks. ρ400 w obu wierszach), a tło −3…−1
+burzy 64 obejmuje t₀ burzy 63. y i A_NO tych dwóch burz nie są od siebie niezależne i nie są porównywalne
+z burzami izolowanymi.

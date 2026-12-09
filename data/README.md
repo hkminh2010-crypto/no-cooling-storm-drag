@@ -173,3 +173,10 @@ Skala czasu (I12): pliki ESA/TU Delft mają atrybut globalny `TIME SYSTEM = UTC`
 w każdym pliku. Sprawdzenie empiryczne (`src/kontrola_czasu_esa.py`): kilka dni CHAMP i GRACE-A z TU Delft
 (`data/raw/esa_dns_kontrola_czasu/`, Swarm DISS, `Multimission/{CHAMP,GRACE}/DNS`) porównane z Suttonem po GPS → UTC;
 wynik w `results/kontrola_czasu_esa.txt`.
+
+## Testy odporności testu potwierdzającego i studium Halloween 2003 (2026-12-09, później)
+
+- OMNIWeb 2001–2024 pobrane ponownie w nowym kontenerze tym samym adresem: wszystkie 24 pliki mają SHA-256 identyczne
+  z tabelą powyżej.
+- `Density_champ_3deg_2003_v2.3.ascii.tar.gz` (Sutton v2.3, Zenodo) pobrane ponownie dla `src/halloween_2003.py`:
+  SHA-256 `7610265c…` zgodne z tabelą D011 powyżej.

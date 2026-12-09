@@ -1,0 +1,123 @@
+TEST POTWIERDZAJĄCY (D025) — TESTY ODPORNOŚCI zapisane wcześniej (D002, D014, D013, D010; §5.5 w wyniku głównym)
+Liczone PO werdykcie. WERDYKT TESTU POTWIERDZAJĄCEGO POZOSTAJE: NIEROZSTRZYGNIĘTE (results/potwierdzajacy_modele_wynik.txt).
+Każdy wariant zmienia jeden element analizy głównej. Wiersz „a) WERDYKT” w wariancie to reguła D025 pkt 7
+zastosowana do wariantu — WYŁĄCZNIE informacyjnie, nie zastępuje werdyktu.
+Wybór interpretacyjny (D010 nie podaje wariantu Ap): interakcja faza × F10.7_81 liczona w wariancie ln(Ap+1)
+(analiza główna, D014). R3: próba wyznaczana z warunkiem na całkę Ap zamiast Newella, więc liczność może się różnić.
+Kontrole: flagi prób odtworzone dla analizy głównej; A_NO z MeasuredPower tym samym kodem = results/anomalia_no_v4_2006_2024.csv (maks. |różnica| 4.5e-05, te same braki).
+Korelacja z A_NO analizy głównej (lnAp, MeasuredPower), próba główna: GlobalPower 0.9913 (n = 269); splAp 0.9930 (n = 269); faza × F10.7_81 0.9819 (n = 269).
+Korelacja energii (próba główna): Newell a całka Ap: 0.8571 (n = 269).
+
+=== ANALIZA GŁÓWNA (dla porównania) ===
+  a) WERDYKT: NIEROZSTRZYGNIĘTE
+  
+  b) Kryteria
+    K1  współczynnik A_NO (model B, próba główna n = 269, tło −3…−1): -0.0242  (SE 0.0547)
+          90% CI [-0.1146, +0.0661]   95% CI [-0.1320, +0.0835]   → ujemny: TAK
+        trzy okna tła, próba WSPÓLNA (n = 265; informacyjnie):
+          tło −3…−1: -0.0213   90% CI [-0.1115, +0.0688]   95% CI [-0.1289, +0.0862]
+          tło −2…−1: +0.0444   90% CI [-0.0464, +0.1352]   95% CI [-0.0639, +0.1527]
+          tło −5…−1: -0.0368   90% CI [-0.1292, +0.0556]   95% CI [-0.1470, +0.0734]
+        OBALENIE (dolna gr. 90% CI > -0.10): NIE
+    K2  LOSO-RMSE: A = 0.21343, B = 0.21429   → B < A: NIE
+    K3  Freedman–Lane, jednostronnie, 10000 permutacji: p = 0.3275   → p < 0,05: NIE
+    K4  znak współczynnika A_NO w każdym cyklu (model B osobno, tło −3…−1):
+          2006–2019 (n = 189, odniesienie GRACE-A-TUD): -0.0072   95% CI [-0.1518, +0.1374]   → ujemny
+          2020–2024 (n = 80, odniesienie GRACE-FO; połączone z odniesieniem (< 5 burz): Swarm): -0.0839   95% CI [-0.2803, +0.1124]   → ujemny
+        → ujemny w obu cyklach: TAK
+  
+  c) Test z §5.5 pkt 2 (tasowanie A_NO, poprawa LOSO-RMSE, 10000 permutacji): p = 0.8357
+
+=== R1 (D002) A_NO z GlobalPower zamiast MeasuredPower ===
+  próba główna n = 269 (różnica względem analizy głównej: brak)
+  a) WERDYKT: NIEROZSTRZYGNIĘTE
+  
+  b) Kryteria
+    K1  współczynnik A_NO (model B, próba główna n = 269, tło −3…−1): -0.0347  (SE 0.0577)
+          90% CI [-0.1299, +0.0606]   95% CI [-0.1483, +0.0789]   → ujemny: TAK
+        trzy okna tła, próba WSPÓLNA (n = 265; informacyjnie):
+          tło −3…−1: -0.0296   90% CI [-0.1248, +0.0655]   95% CI [-0.1431, +0.0839]
+          tło −2…−1: +0.0414   90% CI [-0.0547, +0.1374]   95% CI [-0.0733, +0.1560]
+          tło −5…−1: -0.0422   90% CI [-0.1395, +0.0551]   95% CI [-0.1583, +0.0738]
+        OBALENIE (dolna gr. 90% CI > -0.10): NIE
+    K2  LOSO-RMSE: A = 0.21343, B = 0.21421   → B < A: NIE
+    K3  Freedman–Lane, jednostronnie, 10000 permutacji: p = 0.2691   → p < 0,05: NIE
+    K4  znak współczynnika A_NO w każdym cyklu (model B osobno, tło −3…−1):
+          2006–2019 (n = 189, odniesienie GRACE-A-TUD): -0.0040   95% CI [-0.1561, +0.1482]   → ujemny
+          2020–2024 (n = 80, odniesienie GRACE-FO; połączone z odniesieniem (< 5 burz): Swarm): -0.1050   95% CI [-0.3135, +0.1034]   → ujemny
+        → ujemny w obu cyklach: TAK
+  
+  c) Test z §5.5 pkt 2 (tasowanie A_NO, poprawa LOSO-RMSE, 10000 permutacji): p = 0.7587
+
+=== R2 (D014) A_NO z wariantu ze spline'em Ap ===
+  próba główna n = 269 (różnica względem analizy głównej: brak)
+  a) WERDYKT: NIEROZSTRZYGNIĘTE
+  
+  b) Kryteria
+    K1  współczynnik A_NO (model B, próba główna n = 269, tło −3…−1): -0.0251  (SE 0.0539)
+          90% CI [-0.1141, +0.0638]   95% CI [-0.1313, +0.0810]   → ujemny: TAK
+        trzy okna tła, próba WSPÓLNA (n = 265; informacyjnie):
+          tło −3…−1: -0.0229   90% CI [-0.1117, +0.0659]   95% CI [-0.1288, +0.0830]
+          tło −2…−1: +0.0368   90% CI [-0.0533, +0.1268]   95% CI [-0.0706, +0.1442]
+          tło −5…−1: -0.0350   90% CI [-0.1259, +0.0560]   95% CI [-0.1435, +0.0735]
+        OBALENIE (dolna gr. 90% CI > -0.10): NIE
+    K2  LOSO-RMSE: A = 0.21343, B = 0.21428   → B < A: NIE
+    K3  Freedman–Lane, jednostronnie, 10000 permutacji: p = 0.3156   → p < 0,05: NIE
+    K4  znak współczynnika A_NO w każdym cyklu (model B osobno, tło −3…−1):
+          2006–2019 (n = 189, odniesienie GRACE-A-TUD): -0.0160   95% CI [-0.1590, +0.1270]   → ujemny
+          2020–2024 (n = 80, odniesienie GRACE-FO; połączone z odniesieniem (< 5 burz): Swarm): -0.0722   95% CI [-0.2699, +0.1255]   → ujemny
+        → ujemny w obu cyklach: TAK
+  
+  c) Test z §5.5 pkt 2 (tasowanie A_NO, poprawa LOSO-RMSE, 10000 permutacji): p = 0.8236
+
+=== R3 (D013) energia = całka Ap zamiast całki Newella ===
+  próba główna n = 275 (różnica względem analizy głównej: 299, 356, 363, 377, 394, 397)
+  a) WERDYKT: NIEROZSTRZYGNIĘTE
+  
+  b) Kryteria
+    K1  współczynnik A_NO (model B, próba główna n = 275, tło −3…−1): -0.0209  (SE 0.0510)
+          90% CI [-0.1051, +0.0632]   95% CI [-0.1213, +0.0795]   → ujemny: TAK
+        trzy okna tła, próba WSPÓLNA (n = 270; informacyjnie):
+          tło −3…−1: -0.0196   90% CI [-0.1036, +0.0645]   95% CI [-0.1199, +0.0807]
+          tło −2…−1: +0.0461   90% CI [-0.0399, +0.1320]   95% CI [-0.0565, +0.1486]
+          tło −5…−1: -0.0290   90% CI [-0.1147, +0.0567]   95% CI [-0.1313, +0.0733]
+        OBALENIE (dolna gr. 90% CI > -0.10): NIE
+    K2  LOSO-RMSE: A = 0.20174, B = 0.20255   → B < A: NIE
+    K3  Freedman–Lane, jednostronnie, 10000 permutacji: p = 0.3272   → p < 0,05: NIE
+    K4  znak współczynnika A_NO w każdym cyklu (model B osobno, tło −3…−1):
+          2006–2019 (n = 190, odniesienie GRACE-A-TUD): -0.0467   95% CI [-0.1821, +0.0886]   → ujemny
+          2020–2024 (n = 85, odniesienie GRACE-FO; połączone z odniesieniem (< 5 burz): Swarm): -0.0473   95% CI [-0.2222, +0.1276]   → ujemny
+        → ujemny w obu cyklach: TAK
+  
+  c) Test z §5.5 pkt 2 (tasowanie A_NO, poprawa LOSO-RMSE, 10000 permutacji): p = 0.8325
+
+=== R4 (D010) A_NO z modelu z interakcją faza × F10.7_81 ===
+  próba główna n = 269 (różnica względem analizy głównej: brak)
+  a) WERDYKT: NIEROZSTRZYGNIĘTE
+  
+  b) Kryteria
+    K1  współczynnik A_NO (model B, próba główna n = 269, tło −3…−1): -0.0283  (SE 0.0554)
+          90% CI [-0.1198, +0.0631]   95% CI [-0.1374, +0.0808]   → ujemny: TAK
+        trzy okna tła, próba WSPÓLNA (n = 265; informacyjnie):
+          tło −3…−1: -0.0245   90% CI [-0.1158, +0.0668]   95% CI [-0.1335, +0.0844]
+          tło −2…−1: +0.0428   90% CI [-0.0490, +0.1345]   95% CI [-0.0667, +0.1522]
+          tło −5…−1: -0.0468   90% CI [-0.1400, +0.0465]   95% CI [-0.1580, +0.0645]
+        OBALENIE (dolna gr. 90% CI > -0.10): NIE
+    K2  LOSO-RMSE: A = 0.21343, B = 0.21430   → B < A: NIE
+    K3  Freedman–Lane, jednostronnie, 10000 permutacji: p = 0.3066   → p < 0,05: NIE
+    K4  znak współczynnika A_NO w każdym cyklu (model B osobno, tło −3…−1):
+          2006–2019 (n = 189, odniesienie GRACE-A-TUD): -0.0006   95% CI [-0.1486, +0.1473]   → ujemny
+          2020–2024 (n = 80, odniesienie GRACE-FO; połączone z odniesieniem (< 5 burz): Swarm): -0.1012   95% CI [-0.2983, +0.0960]   → ujemny
+        → ujemny w obu cyklach: TAK
+  
+  c) Test z §5.5 pkt 2 (tasowanie A_NO, poprawa LOSO-RMSE, 10000 permutacji): p = 0.8497
+
+=== PODSUMOWANIE (model B, próba główna, tło −3…−1) ===
+  wariant                        |   n |  b A_NO | 90% CI             | 95% CI             | LOSO-RMSE A / B   | p FL   | b cykle 06–19 / 20–24 | p §5.5 | kategoria D025 pkt 7 (inform.)
+  analiza główna                 | 269 | -0.0242 | [-0.1146, +0.0661] | [-0.1320, +0.0835] | 0.21343 / 0.21429 | 0.3275 | -0.0072 / -0.0839 | 0.8357 | NIEROZSTRZYGNIĘTE
+  R1 D002 GlobalPower            | 269 | -0.0347 | [-0.1299, +0.0606] | [-0.1483, +0.0789] | 0.21343 / 0.21421 | 0.2691 | -0.0040 / -0.1050 | 0.7587 | NIEROZSTRZYGNIĘTE
+  R2 D014 spline Ap              | 269 | -0.0251 | [-0.1141, +0.0638] | [-0.1313, +0.0810] | 0.21343 / 0.21428 | 0.3156 | -0.0160 / -0.0722 | 0.8236 | NIEROZSTRZYGNIĘTE
+  R3 D013 całka Ap               | 275 | -0.0209 | [-0.1051, +0.0632] | [-0.1213, +0.0795] | 0.20174 / 0.20255 | 0.3272 | -0.0467 / -0.0473 | 0.8325 | NIEROZSTRZYGNIĘTE
+  R4 D010 faza × F10.7_81        | 269 | -0.0283 | [-0.1198, +0.0631] | [-0.1374, +0.0808] | 0.21343 / 0.21430 | 0.3066 | -0.0006 / -0.1012 | 0.8497 | NIEROZSTRZYGNIĘTE
+
+Werdykt testu potwierdzającego bez zmian: NIEROZSTRZYGNIĘTE.

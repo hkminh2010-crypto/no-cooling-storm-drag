@@ -1,0 +1,11 @@
+TEST SYNTETYCZNY Z ZAKŁÓCENIEM — dane do wykresu results/artykul_test_syntetyczny_zaklocenie.png
+Scenariusz 4 z results/potwierdzajacy_modele_test_syntetyczny.txt: struktura tabeli 2006–2024 (n = 269),
+y syntetyczne, prawdziwy współczynnik A_NO b = 0, A_NO syntetyczne z corr(A_NO, anom_tlo_m3) ≈ 0,6,
+y zależy od anom_tlo (współczynnik −0,8). Te same zbiory i permutacje dla obu modeli.
+
+model B z anom_tlo (metoda D020/D025):
+  jedno powtórzenie: b̂ = +0.0540, 95% CI [-0.0500, +0.1580], p FL 0.8549, kategoria OBALENIE
+  200 powtórzeń: śr. b̂ -0.0036 (SD 0.0435); pokrycie 95% CI 0.960; K3 0.050; POTWIERDZENIE 0.050, OBALENIE 0.675, NIEROZSTRZYGNIĘTE 0.275
+model B bez anom_tlo:
+  jedno powtórzenie: b̂ = -0.1838, 95% CI [-0.2815, -0.0861], p FL 0.0002, kategoria POTWIERDZENIE
+  200 powtórzeń: śr. b̂ -0.2101 (SD 0.0416); pokrycie 95% CI 0.000; K3 1.000; POTWIERDZENIE 1.000, OBALENIE 0.000, NIEROZSTRZYGNIĘTE 0.000
