@@ -1,0 +1,13 @@
+PILOTAŻ — MODELE A i B NA DANYCH RZECZYWISTYCH (§6, D015, D019, D020)
+  próba główna n = 97, wspólna n = 95
+  LOSO-RMSE (tło −3…−1, próba główna): A = 0.21521, B = 0.21286 → B nie gorszy od A: TAK
+  współczynnik A_NO (model B, OLS, 95% CI) — próba WSPÓLNA (decyzja):
+    tło −3…−1: -0.2351  [-0.4543, -0.0159]
+    tło −2…−1: -0.1898  [-0.4063, +0.0267]
+    tło −5…−1: -0.1918  [-0.4155, +0.0319]
+  znak ujemny we wszystkich trzech oknach: TAK
+  informacyjnie (bez wpływu na decyzję) — pełne próby wariantów:
+    tło −3…−1 (n = 97): -0.2361  [-0.4509, -0.0212]
+    tło −2…−1 (n = 97): -0.1878  [-0.4015, +0.0259]
+    tło −5…−1 (n = 95): -0.1918  [-0.4155, +0.0319]
+  DECYZJA: GO
