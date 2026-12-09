@@ -240,3 +240,33 @@ Kryteria z §2 i reguła pilotażu z §6 planu są zamrożone od wersji 1.0 plan
 - **Nieuzupełnione:** dokładnej etykiety „V2” TU Delft i jej opisu nie potwierdziłem u źródła (strona
   niedostępna); porównanie opiera się na pracach March i in. (2021, JSWSC 11:54, doi:10.1051/swsc/2021035)
   i Siemes i in. (2023, JSWSC 13:16, doi:10.1051/swsc/2023014).
+
+---
+
+> **Wpisy D012–D016 są ZAPISANE PRZED ANALIZĄ (2026-12-09).** W chwili zapisu pilotaż nie był uruchomiony:
+> nie liczyłem modeli A ani B, zależności A_NO–gęstość ani y (§5.3) dla żadnej burzy.
+
+## D012 — Podział na pilotaż i test potwierdzający (ZAPISANE PRZED ANALIZĄ, 2026-12-09)
+
+- **Decyzja:** pilotaż = burze 2002–2005. Test potwierdzający wyłącznie na burzach 2006–2024.
+  Metoda jest zamrażana po pilotażu i w teście potwierdzającym nie jest zmieniana.
+
+## D013 — Energia w modelu A (ZAPISANE PRZED ANALIZĄ, 2026-12-09)
+
+- **Decyzja:** energia w modelu A = całka funkcji sprzężenia Newella w oknie 0…+2 dni (od t₀).
+  Całka Ap w tym samym oknie — wyłącznie test odporności.
+
+## D014 — Postać A_NO w modelu (ZAPISANE PRZED ANALIZĄ, 2026-12-09)
+
+- **Decyzja:** w analizie głównej A_NO z wariantu ln(Ap+1) (D008/D009). Wariant ze spline'em Ap — wyłącznie test odporności.
+
+## D015 — Kryteria „B nie gorszy od A” i stabilności znaku (ZAPISANE PRZED ANALIZĄ, 2026-12-09)
+
+- **„B nie gorszy od A”:** RMSE_B ≤ RMSE_A w walidacji „zostaw jedną burzę” (leave-one-storm-out).
+- **Stabilność znaku:** współczynnik przy A_NO jest ujemny przy każdym z trzech okien tła:
+  dni −3…−1, −2…−1 oraz −5…−1.
+
+## D016 — Akceptacja D011 (ZAPISANE PRZED ANALIZĄ, 2026-12-09)
+
+- **Decyzja:** akceptuję D011 w całości. Satelita główny pilotażu: CHAMP. GRACE-A oraz filtr wartości
+  GRACE-A (|ln(ρ/ρ_MSIS)| > 2, D011 pkt 5) — wyłącznie w testach odporności.
