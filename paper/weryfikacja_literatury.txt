@@ -1,0 +1,318 @@
+BIBLIOGRAPHY VERIFICATION (paper/weryfikuj_literature.py)
+Run: 2026-12-09 14:31 UTC; entries: 31
+Check: DOI resolves at doi.org; title, year, all listed author family names (in order), volume and pages
+agree with the DOI metadata (CSL JSON by content negotiation). This verifies that each DOI exists and points
+to the cited work. It does NOT verify that the paper supports the sentence citing it: see the note at the end.
+
+[Knipp2013] doi:10.1002/grl.50197
+  doi.org: HTTP 302 -> https://agupubs.onlinelibrary.wiley.com/doi/10.1002/grl.50197
+  title  OK   meta: Thermospheric damping response to sheath‐enhanced geospace storms
+  year   OK   meta: 2013, bib: 2013
+  authors OK   meta (8): Knipp, Kilcommons, Hunt, Mlynczak, Pilipenko, Bowman, Deng, Drake
+  volume OK   meta: 40, bib: 40
+  pages  OK   meta: 1263-1267, bib: 1263-1267
+  container (info): Geophysical Research Letters
+  => PASS
+
+[Knipp2017] doi:10.1002/2016SW001567
+  doi.org: HTTP 302 -> https://agupubs.onlinelibrary.wiley.com/doi/10.1002/2016SW001567
+  title  OK   meta: Thermospheric nitric oxide response to shock‐led storms
+  year   OK   meta: 2017, bib: 2017
+  authors OK   meta (8): Knipp, Pette, Kilcommons, Isaacs, Cruz, Mlynczak, Hunt, Lin
+  volume OK   meta: 15, bib: 15
+  pages  OK   meta: 325-342, bib: 325-342
+  container (info): Space Weather
+  => PASS
+
+[Mlynczak2003] doi:10.1029/2003GL017693
+  doi.org: HTTP 302 -> https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2003GL017693
+  title  OK   meta: The natural thermostat of nitric oxide emission at 5.3 μm in the thermosphere observed during the solar storms of April 2002
+  year   OK   meta: 2003, bib: 2003
+  authors OK   meta (14): Mlynczak, Martin‐Torres, Russell, Beaumont, Jacobson, Kozyra, Lopez‐Puertas, Funke, Mertens, Gordley, Picard, Winick …
+  volume OK   meta: 30, bib: 30
+  container (info): Geophysical Research Letters
+  => PASS
+
+[Mlynczak2010] doi:10.1029/2009JA014713
+  doi.org: HTTP 302 -> https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2009JA014713
+  title  OK   meta: Observations of infrared radiative cooling in the thermosphere on daily to multiyear timescales from the TIMED/SABER instrument
+  year   OK   meta: 2010, bib: 2010
+  authors OK   meta (13): Mlynczak, Hunt, Thomas Marshall, Martin‐Torres, Mertens, Russell, Remsberg, López‐Puertas, Picard, Winick, Wintersteiner, Thompson …
+  volume OK   meta: 115, bib: 115
+  container (info): Journal of Geophysical Research: Space Physics
+  => PASS
+
+[Mlynczak2015] doi:10.1002/2015GL064038
+  doi.org: HTTP 302 -> https://agupubs.onlinelibrary.wiley.com/doi/10.1002/2015GL064038
+  title  OK   meta: A combined solar and geomagnetic index for thermospheric climate
+  year   OK   meta: 2015, bib: 2015
+  authors OK   meta (7): Mlynczak, Hunt, Marshall, Russell, Mertens, Thompson, Gordley
+  volume OK   meta: 42, bib: 42
+  pages  OK   meta: 3677-3682, bib: 3677-3682
+  container (info): Geophysical Research Letters
+  => PASS
+
+[Lu2010] doi:10.1029/2009JA014662
+  doi.org: HTTP 302 -> https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2009JA014662
+  title  OK   meta: On the relationship of Joule heating and nitric oxide radiative cooling in the thermosphere
+  year   OK   meta: 2010, bib: 2010
+  authors OK   meta (5): Lu, Mlynczak, Hunt, Woods, Roble
+  volume OK   meta: 115, bib: 115
+  container (info): Journal of Geophysical Research: Space Physics
+  => PASS
+
+[Zhang2026GRL] doi:10.1029/2025GL120471
+  doi.org: HTTP 302 -> https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2025GL120471
+  title  OK   meta: Impact of Solar Irradiance on Storm‐Time Thermospheric Mass Density Response
+  year   OK   meta: 2026, bib: 2026
+  authors OK   meta (6): Zhang, Qian, Pedatella, Sutton, Peterson, Berger
+  volume OK   meta: 53, bib: 53
+  container (info): Geophysical Research Letters
+  => PASS
+
+[Zhang2026SW] doi:10.1029/2026SW005367
+  doi.org: HTTP 302 -> https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2026SW005367
+  title  OK   meta: Nonlinear Nitric Oxide Cooling and Storm‐Time Thermospheric Recovery During the 2024 Gannon Storm
+  year   OK   meta: 2026, bib: 2026
+  authors OK   meta (4): Zhang, Qian, Sutton, Laskar
+  volume OK   meta: 24, bib: 24
+  container (info): Space Weather
+  => PASS
+
+[Pedersen2026] doi:10.1029/2026JA035331
+  doi.org: HTTP 302 -> https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2026JA035331
+  title  OK   meta: Changes in Global Thermospheric Mass Density During ICME and HSS‐Driven Geomagnetic Storms
+  year   OK   meta: 2026, bib: 2026
+  authors OK   meta (6): Pedersen, Vanhamäki, Aikio, Cai, Myllymaa, Iorfida
+  volume OK   meta: 131, bib: 131
+  container (info): Journal of Geophysical Research: Space Physics
+  => PASS
+
+[Oliveira2019] doi:10.1029/2019SW002287
+  doi.org: HTTP 302 -> https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2019SW002287
+  title  OK   meta: Satellite Orbital Drag During Magnetic Storms
+  year   OK   meta: 2019, bib: 2019
+  authors OK   meta (2): Oliveira, Zesta
+  volume OK   meta: 17, bib: 17
+  pages  OK   meta: 1510-1533, bib: 1510-1533
+  container (info): Space Weather
+  => PASS
+
+[Emmert2015] doi:10.1016/j.asr.2015.05.038
+  doi.org: HTTP 302 -> https://linkinghub.elsevier.com/retrieve/pii/S0273117715003944
+  title  OK   meta: Thermospheric mass density: A review
+  year   OK   meta: 2015, bib: 2015
+  authors OK   meta (1): Emmert
+  volume OK   meta: 56, bib: 56
+  pages  OK   meta: 773-824, bib: 773-824
+  container (info): Advances in Space Research
+  => PASS
+
+[Newell2007] doi:10.1029/2006JA012015
+  doi.org: HTTP 302 -> https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2006JA012015
+  title  OK   meta: A nearly universal solar wind‐magnetosphere coupling function inferred from 10 magnetospheric state variables
+  year   OK   meta: 2007, bib: 2007
+  authors OK   meta (5): Newell, Sotirelis, Liou, Meng, Rich
+  volume OK   meta: 112, bib: 112
+  container (info): Journal of Geophysical Research: Space Physics
+  => PASS
+
+[King2005] doi:10.1029/2004JA010649
+  doi.org: HTTP 302 -> https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2004JA010649
+  title  OK   meta: Solar wind spatial scales in and comparisons of hourly Wind and ACE plasma and magnetic field data
+  year   OK   meta: 2005, bib: 2005
+  authors OK   meta (2): King, Papitashvili
+  volume OK   meta: 110, bib: 110
+  container (info): Journal of Geophysical Research: Space Physics
+  => PASS
+
+[Picone2002] doi:10.1029/2002JA009430
+  doi.org: HTTP 302 -> https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2002JA009430
+  title  OK   meta: NRLMSISE‐00 empirical model of the atmosphere: Statistical comparisons and scientific issues
+  year   OK   meta: 2002, bib: 2002
+  authors OK   meta (4): Picone, Hedin, Drob, Aikin
+  volume OK   meta: 107, bib: 107
+  container (info): Journal of Geophysical Research: Space Physics
+  => PASS
+
+[Sutton2011] doi:10.21236/ADA537198
+  doi.org: HTTP 302 -> http://www.dtic.mil/docs/citations/ADA537198
+  title  OK   meta: Accelerometer-Derived Atmospheric Density from the CHAMP and GRACE Satellites. Version 2.3
+  year   OK   meta: 2011, bib: 2011
+  authors OK   meta (1): Sutton
+  container (info): Defense Technical Information Center
+  => PASS
+
+[SuttonZenodo] doi:10.5281/zenodo.13287614
+  doi.org: HTTP 302 -> https://zenodo.org/doi/10.5281/zenodo.13287614
+  title  OK   meta: Accelerometer-Derived Atmospheric Density from the CHAMP and GRACE Satellites
+  year   OK   meta: 2011, bib: 2011
+  authors OK   meta (1): Sutton
+  container (info): Zenodo
+  => PASS
+
+[Siemes2023] doi:10.1051/swsc/2023014
+  doi.org: HTTP 302 -> https://www.swsc-journal.org/10.1051/swsc/2023014
+  title  OK   meta: New thermosphere neutral mass density and crosswind datasets from CHAMP, GRACE, and GRACE-FO
+  year   OK   meta: 2023, bib: 2023
+  authors OK   meta (9): Siemes, Borries, Bruinsma, Fernandez-Gomez, Hładczuk, den IJssel, Kodikara, Vielberg, Visser
+  volume OK   meta: 13, bib: 13
+  pages  OK   meta: 16, bib: 16
+  container (info): Journal of Space Weather and Space Climate
+  => PASS
+
+[March2021] doi:10.1051/swsc/2021035
+  doi.org: HTTP 302 -> https://www.swsc-journal.org/10.1051/swsc/2021035
+  title  OK   meta: Gas-surface interactions modelling influence on satellite aerodynamics and thermosphere mass density
+  year   OK   meta: 2021, bib: 2021
+  authors OK   meta (6): March, van den IJssel, Siemes, Visser, Doornbos, Pilinski
+  volume OK   meta: 11, bib: 11
+  pages  OK   meta: 54, bib: 54
+  container (info): Journal of Space Weather and Space Climate
+  => PASS
+
+[vandenIJssel2020] doi:10.1016/j.asr.2020.01.004
+  doi.org: HTTP 302 -> https://linkinghub.elsevier.com/retrieve/pii/S0273117720300077
+  title  OK   meta: Thermosphere densities derived from Swarm GPS observations
+  year   OK   meta: 2020, bib: 2020
+  authors OK   meta (6): van den IJssel, Doornbos, Iorfida, March, Siemes, Montenbruck
+  volume OK   meta: 65, bib: 65
+  pages  OK   meta: 1758-1771, bib: 1758-1771
+  container (info): Advances in Space Research
+  => PASS
+
+[Russell1999] doi:10.1117/12.366382
+  doi.org: HTTP 302 -> http://proceedings.spiedigitallibrary.org/proceeding.aspx?doi=10.1117/12.366382
+  title  OK   meta: Overview of the SABER experiment and preliminary calibration results
+  year   OK   meta: 1999, bib: 1999
+  authors OK   meta (5): Russell III, Mlynczak, Gordley, Tansock, Jr., Esplin
+  volume OK   meta: 3756, bib: 3756
+  pages  OK   meta: 277, bib: 277
+  container (info): SPIE Proceedings
+  => PASS
+
+[Matzka2021] doi:10.1029/2020SW002641
+  doi.org: HTTP 302 -> https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2020SW002641
+  title  OK   meta: The Geomagnetic
+                     Kp 
+                    Index and Derived Indices of Geomagnetic Activity
+  year   OK   meta: 2021, bib: 2021
+  authors OK   meta (5): Matzka, Stolle, Yamazaki, Bronkalla, Morschhauser
+  volume OK   meta: 19, bib: 19
+  container (info): Space Weather
+  => PASS
+
+[Tapping2013] doi:10.1002/swe.20064
+  doi.org: HTTP 302 -> https://agupubs.onlinelibrary.wiley.com/doi/10.1002/swe.20064
+  title  OK   meta: The 10.7 cm solar radio flux (
+                     F 
+                     10.7 
+                    )
+  year   OK   meta: 2013, bib: 2013
+  authors OK   meta (1): Tapping
+  volume OK   meta: 11, bib: 11
+  pages  OK   meta: 394-406, bib: 394-406
+  container (info): Space Weather
+  => PASS
+
+[FreedmanLane1983] doi:10.1080/07350015.1983.10509354
+  doi.org: HTTP 302 -> http://www.tandfonline.com/doi/abs/10.1080/07350015.1983.10509354
+  title  OK   meta: A Nonstochastic Interpretation of Reported Significance Levels
+  year   OK   meta: 1983, bib: 1983
+  authors OK   meta (2): Freedman, Lane
+  volume OK   meta: 1, bib: 1
+  pages  OK   meta: 292-298, bib: 292-298
+  container (info): Journal of Business &amp; Economic Statistics
+  => PASS
+
+[Winkler2014] doi:10.1016/j.neuroimage.2014.01.060
+  doi.org: HTTP 302 -> https://linkinghub.elsevier.com/retrieve/pii/S1053811914000913
+  title  OK   meta: Permutation inference for the general linear model
+  year   OK   meta: 2014, bib: 2014
+  authors OK   meta (5): Winkler, Ridgway, Webster, Smith, Nichols
+  volume OK   meta: 92, bib: 92
+  pages  OK   meta: 381-397, bib: 381-397
+  container (info): NeuroImage
+  => PASS
+
+[Lakens2017] doi:10.1177/1948550617697177
+  doi.org: HTTP 302 -> https://journals.sagepub.com/doi/10.1177/1948550617697177
+  note: metadata title is the beginning of the bib title (subtitle missing in metadata)
+  title  OK   meta: Equivalence Tests
+  year   OK   meta: 2017, bib: 2017
+  authors OK   meta (1): Lakens
+  volume OK   meta: 8, bib: 8
+  pages  OK   meta: 355-362, bib: 355-362
+  container (info): Social Psychological and Personality Science
+  => PASS
+
+[Nosek2018] doi:10.1073/pnas.1708274114
+  doi.org: HTTP 302 -> https://pnas.org/doi/full/10.1073/pnas.1708274114
+  title  OK   meta: The preregistration revolution
+  year   OK   meta: 2018, bib: 2018
+  authors OK   meta (4): Nosek, Ebersole, DeHaven, Mellor
+  volume OK   meta: 115, bib: 115
+  pages  OK   meta: 2600-2606, bib: 2600-2606
+  container (info): Proceedings of the National Academy of Sciences
+  => PASS
+
+[Harris2020] doi:10.1038/s41586-020-2649-2
+  doi.org: HTTP 302 -> https://www.nature.com/articles/s41586-020-2649-2
+  title  OK   meta: Array programming with NumPy
+  year   OK   meta: 2020, bib: 2020
+  authors OK   meta (26): Harris, Millman, van der Walt, Gommers, Virtanen, Cournapeau, Wieser, Taylor, Berg, Smith, Kern, Picus …
+  volume OK   meta: 585, bib: 585
+  pages  OK   meta: 357-362, bib: 357-362
+  container (info): Nature
+  => PASS
+
+[Virtanen2020] doi:10.1038/s41592-019-0686-2
+  doi.org: HTTP 302 -> https://www.nature.com/articles/s41592-019-0686-2
+  title  OK   meta: SciPy 1.0: fundamental algorithms for scientific computing in Python
+  year   OK   meta: 2020, bib: 2020
+  authors OK   meta (112): Virtanen, Gommers, Oliphant, Haberland, Reddy, Cournapeau, Burovski, Peterson, Weckesser, Bright, van der Walt, Brett …
+  volume OK   meta: 17, bib: 17
+  pages  OK   meta: 261-272, bib: 261-272
+  container (info): Nature Methods
+  => PASS
+
+[Hunter2007] doi:10.1109/MCSE.2007.55
+  doi.org: HTTP 302 -> http://ieeexplore.ieee.org/document/4160265/
+  title  OK   meta: Matplotlib: A 2D Graphics Environment
+  year   OK   meta: 2007, bib: 2007
+  authors OK   meta (1): Hunter
+  volume OK   meta: 9, bib: 9
+  pages  OK   meta: 90-95, bib: 90-95
+  container (info): Computing in Science &amp; Engineering
+  => PASS
+
+[Seabold2010] doi:10.25080/Majora-92bf1922-011
+  doi.org: HTTP 302 -> https://doi.curvenote.com/10.25080/Majora-92bf1922-011
+  title  OK   meta: Statsmodels: Econometric and Statistical Modeling with Python
+  year   OK   meta: 2010, bib: 2010
+  authors OK   meta (2): Seabold, Perktold
+  pages  OK   meta: 92-96, bib: 92-96
+  container (info): Proceedings of the Python in Science Conference
+  => PASS
+
+[McKinney2010] doi:10.25080/Majora-92bf1922-00a
+  doi.org: HTTP 302 -> https://doi.curvenote.com/10.25080/Majora-92bf1922-00a
+  title  OK   meta: Data Structures for Statistical Computing in Python
+  year   OK   meta: 2010, bib: 2010
+  authors OK   meta (1): McKinney
+  pages  OK   meta: 56-61, bib: 56-61
+  container (info): Proceedings of the Python in Science Conference
+  => PASS
+
+SUMMARY: 31 / 31 PASS
+
+Content check (manual, by the assistant, from abstracts in Crossref metadata; full texts were NOT read):
+  Knipp2013, Knipp2017, Mlynczak2003, Mlynczak2010, Mlynczak2015, Lu2010, Zhang2026GRL, Zhang2026SW,
+  Pedersen2026, Oliveira2019 — the sentences citing them paraphrase their abstracts only.
+  Emmert2015, Newell2007, King2005, Picone2002, Sutton2011, SuttonZenodo, Siemes2023, March2021,
+  vandenIJssel2020, Russell1999, Matzka2021, Tapping2013 — cited as sources of data, models or indices.
+  FreedmanLane1983, Winkler2014, Lakens2017, Nosek2018 — cited for methods/terminology.
+  Harris2020, Virtanen2020, Hunter2007, Seabold2010, McKinney2010 — software.
+Not cited (could not be checked): McGranaghan et al. (2014, Space Weather, doi:10.1002/2014SW001045) is
+listed in notes/plan.md as showing that pre-storm NO acts as preconditioning; Crossref has no abstract and
+the claim was not verified, so the paper is not cited.

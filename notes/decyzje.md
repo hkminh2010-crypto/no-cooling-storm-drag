@@ -478,3 +478,30 @@ Satelita: CHAMP; GRACE-A tylko w odporności (D016).
   GPS → UTC — szerokości zgodne przy przesunięciu 0 s (mediana |Δszer.| < 0,001°); przy przesunięciu o GPS − UTC
   (14–15 s) rozjazd ok. 0,9–1,0°. Oba zbiory są więc w tej samej skali UTC, a przeliczenie Suttona (D011 pkt 2) jest
   poprawne. GRACE-FO i Swarm sprawdzone tylko z metadanych (brak drugiego zbioru do porównania).
+
+---
+
+> **Interpretacje I13–I14 są ZAPISANE PO FAKCIE (2026-12-09).** Oba wybory zastosowano w `src/potwierdzajacy_odpornosc.py`
+> i opisano w nagłówku `results/potwierdzajacy_odpornosc.txt` (commit `9b75fa3`), ale nie trafiły do rejestru przed
+> policzeniem testów odporności. Wpisuję je tu dla kompletności; nie można ich traktować jako zapisanych przed analizą.
+> Werdykt testu potwierdzającego (NIEROZSTRZYGNIĘTE) liczono wcześniej i nie zależy od nich.
+
+## I13 — Wariant Ap w teście odporności D010 (ZAPISANE PO FAKCIE, 2026-12-09)
+
+- **Interpretacja (zastosowana):** D010 nie mówi, w którym wariancie Ap (ln(Ap+1) czy spline Ap, D008/D009) liczyć model ln P
+  z interakcją spline fazy orientacji TIMED × F10.7_81. Liczony był w wariancie **ln(Ap+1)**, czyli tym z analizy głównej (D014);
+  reszta jak w D009 (model na wszystkich dniach 2002–2024, A_NO poza próbą „bez roku t₀”).
+- **Zastosowano i wyniki:** `9b75fa3` (`src/potwierdzajacy_odpornosc.py`, wariant R4; `results/potwierdzajacy_odpornosc.txt`,
+  `results/anomalia_no_v4_warianty_2006_2024.csv`, kolumna `A_NO_lnAp_fazaxF81`).
+- **Uzasadnienie:** test odporności zmienia jeden element analizy głównej naraz; analiza główna używa ln(Ap+1) (D014).
+  Wariantu ze spline'em Ap z interakcją nie liczono.
+
+## I14 — Liczność próby w teście odporności D013 (całka Ap) (ZAPISANE PO FAKCIE, 2026-12-09)
+
+- **Interpretacja (zastosowana):** w wariancie R3 (energia = całka Ap, D013) próbę wyznaczono tą samą regułą co w analizie
+  głównej (D020: ≥ 66 z 72 godzin w [t₀, t₀ + 72 h)), ale zastosowaną do godzin ap, a nie do godzin z V, By, Bz.
+  Burze odrzucone w analizie głównej tylko z powodu braków wiatru słonecznego wracają więc do próby: n = 275 zamiast 269
+  (burze 299, 356, 363, 377, 394, 397). Próba nie jest wspólna z analizą główną.
+- **Zastosowano i wyniki:** `9b75fa3` (`src/potwierdzajacy_odpornosc.py`, wariant R3; `results/potwierdzajacy_odpornosc.txt`).
+- **Uzasadnienie:** w pilotażu wariant D013 (z D023) też obejmował burze bez całki Newella (burze 63 i 64); całka Ap nie zależy
+  od danych wiatru słonecznego. Wariantu R3 na próbie ograniczonej do 269 burz nie liczono.

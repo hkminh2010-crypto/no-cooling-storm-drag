@@ -1,0 +1,26 @@
+DERIVED NUMBERS FOR THE MANUSCRIPT (src/artykul_liczby_pochodne.py)
+Arithmetic on reported results and descriptive statistics from results/*.csv; no new model fits.
+
+== (a) Effect size per one SD of A_NO (ln-density units and percent) ==
+  SD A_NO, confirmatory main sample (n = 269): 0.349
+  SD A_NO, pilot main sample (n = 97): 0.285
+  confirmatory b = -0.0242; b x SD = -0.008 ln = -0.8%
+  confirmatory lower 90% bound -0.1146; x SD = -0.040 ln = -3.9%
+  confirmatory lower 95% bound -0.1320; x SD = -0.046 ln = -4.5%
+  confirmatory lower 90% bound x pilot SD = -0.033 ln = -3.2%
+  refutation margin -0.10 x pilot SD = -0.028 ln = -2.8%; x confirmatory SD = -0.035 ln = -3.4%
+  pilot b (main sample) = -0.2361; x pilot SD = -0.067 ln = -6.5%
+  ratio pilot b / confirmatory b = 9.7
+  pilot b outside confirmatory 95% CI: True
+  confirmatory LOSO-RMSE difference B - A = +0.00086
+
+== (b) Artefact diagnostics (recomputed from results/*.csv) ==
+  stage 3 (local regression, plan 5.3): Pearson r(A_NO MeasuredPower, day of TIMED yaw period) = 0.61 (p = 6e-07, n = 56)
+  stage 3c: Pearson r(lnAp, splAp variants) = -0.15 (n = 108); max |A_NO splAp| = 105.2
+  stage 3d: Pearson r(lnAp, splAp variants) = 0.98 (n = 108); max |A_NO splAp| = 0.7
+
+== (c) POST HOC, descriptive (not pre-specified) ==
+  Pearson r(A_NO, anom_tlo -3..-1): pilot main sample 0.19 (n = 97); confirmatory main sample 0.54 (n = 269)
+    cycle 2006–2019: r = 0.56 (n = 189)
+    cycle 2020–2024: r = 0.51 (n = 80)
+
