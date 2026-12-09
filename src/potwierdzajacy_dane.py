@@ -28,6 +28,9 @@ Wybory spoza reguł (opisane też w raporcie, sekcja „Interpretacje”):
       Średnia orbitalna ρ, r i wysokości = średnia średnich z przedziałów (jak średnia z przedziałów 3° u Suttona).
   I9  pymsis liczony dla wierszy W2 w [t₀ − 122 h, t₀ + 2 h) (okna tła z zapasem na orbity na granicy okna).
   I10 Kontrola pymsis: na próbce wierszy Suttona (2006–2012) porównanie pymsis NRLMSISE-00 z kolumną MSIS pliku.
+  I12 Skala czasu ESA/TU Delft: zmienna „time” (CDF_EPOCH) traktowana jako UTC, bez przeliczania; każdy plik musi mieć
+      atrybut globalny TIME SYSTEM = „UTC” (inaczej błąd). Sutton: GPS → UTC (D011 pkt 2). Sprawdzenie empiryczne
+      (CHAMP i GRACE-A: TU Delft a Sutton, te same dni): src/kontrola_czasu_esa.py, results/kontrola_czasu_esa.txt.
 
 Użycie:  python src/potwierdzajacy_pobierz.py   (dane)
          python src/potwierdzajacy_a_no.py       (A_NO)
@@ -107,6 +110,9 @@ def wczytaj_cdf(p: Path) -> pd.DataFrame:
     tmp.write_bytes(dane)
     try:
         c = cdflib.CDF(str(tmp))
+        ts = (c.globalattsget().get("TIME SYSTEM") or ["(brak)"])[0]
+        if ts != "UTC":                                                # I12
+            raise ValueError(f"{p.name}: TIME SYSTEM = {ts!r}, oczekiwano 'UTC' (I12)")
         t = cdflib.cdfepoch.to_datetime(c.varget("time")).astype("datetime64[s]").astype(np.int64)
         d = pd.DataFrame({"t": t, "lat": c.varget("latitude"), "lon": c.varget("longitude"),
                           "lt_h": c.varget("local_solar_time"), "h_km": np.asarray(c.varget("altitude")) / 1e3,
@@ -451,6 +457,8 @@ def raport(tab, info, msis_kontrola):
           "  I9  pymsis NRLMSISE-00 (version=0, indeksy z data/raw/SW-All.csv) dla wierszy W2 w [t₀−122 h, t₀+2 h).",
           "  I10 kontrola zgodności pymsis z kolumną MSIS Suttona na próbce (sekcja 1).",
           "  I11 cykl = rok t₀ (2006–2019 / 2020–2024), dosłownie wg D025 pkt 5.",
+          "  I12 czas w plikach ESA/TU Delft = UTC (atrybut TIME SYSTEM = UTC sprawdzany w każdym pliku; bez przeliczania);",
+          "      Sutton GPS → UTC (D011 pkt 2). Sprawdzenie empiryczne: results/kontrola_czasu_esa.txt.",
           "  y (D025 pkt 3) = ln(maks. średniej orbitalnej ρ_obs w [t₀, t₀+72 h) / mediana średnich orbitalnych ρ_obs",
           "  w oknie tła); u Suttona kolumna ρ (wysokość satelity), nie ρ400 jak w pilotażu."]
     PLIK_RAPORT.write_text("\n".join(L) + "\n", encoding="utf-8")

@@ -1,0 +1,199 @@
+TEST POTWIERDZAJĄCY — KONTROLE JAKOŚCI DANYCH WEJŚCIOWYCH (D025; burze z t₀ w 2006–2024)
+Raport zawiera wyłącznie liczności, braki, rozkłady POJEDYNCZYCH zmiennych i odrzucenia.
+Nie liczono żadnej statystyki łączącej y z A_NO; modele A i B nie były dopasowywane.
+
+Katalog: results/katalog_burz_2002_2024_laczenie24h.csv (t₀ w 2006–2024: 293 burz); A_NO: results/anomalia_no_v4_2006_2024.csv (A_NO_lnAp, D014)
+Przypisanie satelity: flagi pełnego pokrycia z results/inwentaryzacja_2006_2024_burze.csv (W2; Sutton = W1 = W2), kolejność D025 pkt 2;
+pokrycie przypisanego satelity przeliczone tu ponownie z pobranych plików.
+
+== 1. ŹRÓDŁA GĘSTOŚCI (przypisany satelita) ==
+  CHAMP (Sutton v2.3): burz 35; wierszy 3101627 (duplikatów usuniętych 0)
+    nominalnie 233.0 wierszy/blok 3 h, próg 116.5; MSIS: kolumna pliku (D022)
+    orbit 26289, ważnych 26203; mediana czasu orbity 90.33 min; odrzucone: < 108 przedziałów: 73, ukryte przejście przez węzeł (czas > 1,1 × mediana): 13
+    w oknach [t₀−120 h, t₀+72 h) tych burz: orbit 3951, ważnych 3950; < 108 przedziałów: 1
+    ważne orbity w oknach — liczba przedziałów z danymi: n=3950  min 117  p5 117  p25 118  med 118  p75 119  p95 119  max 120  śr 118  SD 0.7062
+    ważne orbity w oknach — szerokość pierwszego wiersza [°]: n=3950  min 4e-05  p5 0.02468  p25 0.123  med 2.36  p75 2.914  p95 3.173  max 4.482  śr 1.688  SD 1.358
+  GRACE-A (Sutton v2.3): burz 25; wierszy 3885798 (duplikatów usuniętych 32)
+    nominalnie 233.9 wierszy/blok 3 h, próg 116.9; MSIS: kolumna pliku (D022)
+    orbit 32019, ważnych 31664; mediana czasu orbity 93.08 min; odrzucone: < 108 przedziałów: 346, ukryte przejście przez węzeł (czas > 1,1 × mediana): 8, początek danych: 1
+    w oknach [t₀−120 h, t₀+72 h) tych burz: orbit 2598, ważnych 2585; < 108 przedziałów: 13
+    ważne orbity w oknach — liczba przedziałów z danymi: n=2585  min 109  p5 121  p25 122  med 122  p75 122  p95 123  max 124  śr 121.9  SD 1.198
+    ważne orbity w oknach — szerokość pierwszego wiersza [°]: n=2585  min 0.00112  p5 0.06687  p25 0.6036  med 1.722  p75 2.558  p95 3.693  max 15.82  śr 1.683  SD 1.233
+  GRACE-A (TU Delft/ESA): burz 69; wierszy 5002560 z 579 plików dziennych; dni bez pliku: 1; powtórzonych czasów 0; udział wierszy W2 99.4%
+    nominalnie 1080.0 wierszy/blok 3 h, próg 540.0; MSIS: pymsis NRLMSISE-00, 2808206 wierszy (I9)
+    orbit 8995, ważnych 8911; mediana czasu orbity 92.50 min; odrzucone: < 108 przedziałów z wierszem W2: 83, ukryte przejście przez węzeł (czas > 1,1 × mediana): 1
+    w oknach [t₀−120 h, t₀+72 h) tych burz: orbit 7174, ważnych 7142; < 108 przedziałów z wierszem W2: 32
+    ważne orbity w oknach — liczba przedziałów z danymi: n=7142  min 108  p5 120  p25 120  med 120  p75 120  p95 120  max 120  śr 120  SD 0.7088
+    ważne orbity w oknach — szerokość pierwszego wiersza [°]: n=7142  min 0.0003248  p5 0.03379  p25 0.1621  med 0.3279  p75 0.4896  p95 0.618  max 0.6601  śr 0.327  SD 0.1879
+  GRACE-FO 1 (TU Delft/ESA): burz 96; wierszy 7153920 z 828 plików dziennych; dni bez pliku: 0; powtórzonych czasów 0; udział wierszy W2 99.8%
+    nominalnie 1080.0 wierszy/blok 3 h, próg 540.0; MSIS: pymsis NRLMSISE-00, 3971435 wierszy (I9)
+    orbit 12639, ważnych 12558; mediana czasu orbity 94.33 min; odrzucone: < 108 przedziałów z wierszem W2: 74, ukryte przejście przez węzeł (czas > 1,1 × mediana): 7
+    w oknach [t₀−120 h, t₀+72 h) tych burz: orbit 10075, ważnych 10063; < 108 przedziałów z wierszem W2: 12
+    ważne orbity w oknach — liczba przedziałów z danymi: n=10063  min 117  p5 120  p25 120  med 120  p75 120  p95 120  max 120  śr 120  SD 0.03152
+    ważne orbity w oknach — szerokość pierwszego wiersza [°]: n=10063  min 0.0001455  p5 0.03134  p25 0.167  med 0.3343  p75 0.4911  p95 0.6079  max 0.6424  śr 0.3272  SD 0.1854
+  Swarm C (POD): burz 50; wierszy 1094400 z 380 plików dziennych; dni bez pliku: 0; powtórzonych czasów 0; udział wierszy W2 99.6%
+    nominalnie 360.0 wierszy/blok 3 h, próg 180.0; MSIS: pymsis NRLMSISE-00, 620360 wierszy (I9)
+    orbit 5856, ważnych 5785; mediana czasu orbity 93.00 min; odrzucone: < 108 przedziałów z wierszem W2: 70, początek danych: 1
+    w oknach [t₀−120 h, t₀+72 h) tych burz: orbit 4653, ważnych 4616; < 108 przedziałów z wierszem W2: 37
+    ważne orbity w oknach — liczba przedziałów z danymi: n=4616  min 111  p5 120  p25 120  med 120  p75 120  p95 120  max 120  śr 120  SD 0.2246
+    ważne orbity w oknach — szerokość pierwszego wiersza [°]: n=4616  min 1.848e-05  p5 0.1035  p25 0.4591  med 0.9492  p75 1.441  p95 1.837  max 1.936  śr 0.9549  SD 0.5597
+  Swarm A (POD): burz 2; wierszy 63360 z 22 plików dziennych; dni bez pliku: 0; powtórzonych czasów 0; udział wierszy W2 99.6%
+    nominalnie 360.0 wierszy/blok 3 h, próg 180.0; MSIS: pymsis NRLMSISE-00, 29660 wierszy (I9)
+    orbit 340, ważnych 332; mediana czasu orbity 93.00 min; odrzucone: < 108 przedziałów z wierszem W2: 7, początek danych: 1
+    w oknach [t₀−120 h, t₀+72 h) tych burz: orbit 246, ważnych 242; < 108 przedziałów z wierszem W2: 4
+    ważne orbity w oknach — liczba przedziałów z danymi: n=242  min 120  p5 120  p25 120  med 120  p75 120  p95 120  max 120  śr 120  SD 0
+    ważne orbity w oknach — szerokość pierwszego wiersza [°]: n=242  min 0.00266  p5 0.105  p25 0.4041  med 0.8631  p75 1.328  p95 1.79  max 1.919  śr 0.8861  SD 0.5473
+  Kontrola pymsis (I10) na wierszach Suttona 2006–2012:
+  CHAMP (Sutton v2.3)      ln(pymsis/MSIS_pliku): p5 -0.0971  mediana +0.0044  p95 +0.1302  (n = 3000)
+  GRACE-A (Sutton v2.3)    ln(pymsis/MSIS_pliku): p5 -0.1388  mediana +0.0078  p95 +0.1939  (n = 3000)
+
+== 2. LICZNOŚCI PRÓB ==
+  burze: 293; z przypisanym satelitą: 277; z A_NO: 291; z przeliczonym pełnym pokryciem: 277; z pokryciem [t₀−120 h, t₀): 272
+  próba główna (tło −3…−1)    : 269  (2006–2019: 189, 2020–2024: 80; burza po burzy: 46)
+  wariant tła −2…−1           : 269  (2006–2019: 189, 2020–2024: 80; burza po burzy: 46)
+  wariant tła −5…−1           : 265  (2006–2019: 186, 2020–2024: 79; burza po burzy: 46)
+  próba WSPÓLNA (3 okna tła)  : 265  (2006–2019: 186, 2020–2024: 79; burza po burzy: 46)
+  próba główna na rok: 06:16 07:5 08:5 09:1 10:8 11:11 12:17 13:19 14:16 15:35 16:21 17:21 18:7 19:7 20:5 21:9 22:20 23:27 24:19
+  próba główna — kategoria × cykl (K4: kategoria z < 5 burzami w cyklu łączona z najliczniejszą w cyklu):
+    cykl            2006–2019  2020–2024  razem
+    kategoria                                  
+    CHAMP-Sutton           33          0     33
+    GRACE-A-Sutton         25          0     25
+    GRACE-A-TUD            69          0     69
+    GRACE-FO               12         79     91
+    Swarm                  50          1     51
+    razem                 189         80    269
+  próba główna — produkt: GRACE-FO 1 (TU Delft/ESA): 91, GRACE-A (TU Delft/ESA): 69, Swarm C (POD): 49, CHAMP (Sutton v2.3): 33, GRACE-A (Sutton v2.3): 25, Swarm A (POD): 2
+  burze w grudniu 2019 (granica cyklu wg roku t₀ a wg 2019-12-01): 0
+
+== 3. BURZE ODRZUCONE (próba główna; potem tylko dodatkowe w wariantach) ==
+  122 2006-08-19 19h [CHAMP-Sutton]: brak A_NO (dni −3…−1: < 2 dni z kompletnym modelem ln P)
+  129 2006-12-06 12h [CHAMP-Sutton]: brak A_NO (dni −3…−1: < 2 dni z kompletnym modelem ln P)
+  158 2011-07-04 23h [—]: brak pełnego pokrycia (W2) żadnym satelitą z D025 pkt 2
+  164 2011-10-24 23h [—]: brak pełnego pokrycia (W2) żadnym satelitą z D025 pkt 2
+  173 2012-03-07 06h [—]: brak pełnego pokrycia (W2) żadnym satelitą z D025 pkt 2
+  174 2012-03-12 16h [—]: brak pełnego pokrycia (W2) żadnym satelitą z D025 pkt 2
+  179 2012-04-23 20h [—]: brak pełnego pokrycia (W2) żadnym satelitą z D025 pkt 2
+  185 2012-10-01 00h [—]: brak pełnego pokrycia (W2) żadnym satelitą z D025 pkt 2
+  186 2012-10-08 07h [—]: brak pełnego pokrycia (W2) żadnym satelitą z D025 pkt 2
+  187 2012-10-13 04h [—]: brak pełnego pokrycia (W2) żadnym satelitą z D025 pkt 2
+  188 2012-11-01 11h [—]: brak pełnego pokrycia (W2) żadnym satelitą z D025 pkt 2
+  192 2013-03-01 10h [—]: brak pełnego pokrycia (W2) żadnym satelitą z D025 pkt 2
+  193 2013-03-17 09h [—]: brak pełnego pokrycia (W2) żadnym satelitą z D025 pkt 2
+  194 2013-03-21 01h [—]: brak pełnego pokrycia (W2) żadnym satelitą z D025 pkt 2
+  195 2013-03-29 14h [—]: brak pełnego pokrycia (W2) żadnym satelitą z D025 pkt 2
+  206 2013-08-05 02h [—]: brak pełnego pokrycia (W2) żadnym satelitą z D025 pkt 2
+  207 2013-08-27 20h [—]: brak pełnego pokrycia (W2) żadnym satelitą z D025 pkt 2
+  273 2016-04-02 22h [—]: brak pełnego pokrycia (W2) żadnym satelitą z D025 pkt 2
+  299 2017-09-07 23h [Swarm]: energia Newell: 53 z 72 h < 66
+  356 2022-11-07 15h [GRACE-FO]: energia Newell: 61 z 72 h < 66
+  363 2023-02-26 22h [GRACE-FO]: energia Newell: 63 z 72 h < 66
+  377 2023-09-18 18h [GRACE-FO]: energia Newell: 50 z 72 h < 66
+  394 2024-05-02 16h [GRACE-FO]: energia Newell: 53 z 72 h < 66
+  397 2024-06-28 05h [GRACE-FO]: energia Newell: 58 z 72 h < 66
+  — tylko w wariancie m2: brak
+  — tylko w wariancie m5: 
+  189 2012-11-14 01h [GRACE-A-TUD]: brak pokrycia [t₀−120 h, t₀) (32/40 bloków)
+  291 2017-04-04 07h [GRACE-A-TUD]: brak pokrycia [t₀−120 h, t₀) (32/40 bloków)
+  311 2018-05-06 01h [Swarm]: brak pokrycia [t₀−120 h, t₀) (38/40 bloków)
+  339 2022-02-03 09h [GRACE-FO]: brak pokrycia [t₀−120 h, t₀) (35/40 bloków)
+  odrzucone orbity w [t₀, t₀+72 h) burz z próby głównej (suma): < 108 przedziałów z wierszem W2: 12; < 108 przedziałów: 6
+
+== 4. BRAKI W KOLUMNACH (wszystkie burze / z przypisanym satelitą / próba główna / próba wspólna) ==
+  A_NO               2 /   2 /   0 /   0
+  y_m3              16 /   0 /   0 /   0
+  y_m2              16 /   0 /   0 /   0
+  y_m5              16 /   0 /   0 /   0
+  anom_tlo_m3       16 /   0 /   0 /   0
+  anom_tlo_m2       16 /   0 /   0 /   0
+  anom_tlo_m5       16 /   0 /   0 /   0
+  energia_newell     6 /   6 /   0 /   0
+  energia_ap         0 /   0 /   0 /   0
+  F107_81            0 /   0 /   0 /   0
+  F107_t0            0 /   0 /   0 /   0
+  sin_rok            0 /   0 /   0 /   0
+  cos_rok            0 /   0 /   0 /   0
+  sin_lt            16 /   0 /   0 /   0
+  cos_lt            16 /   0 /   0 /   0
+  h_sr_km           16 /   0 /   0 /   0
+  burza_po_burzy     0 /   0 /   0 /   0
+  godziny OMNI w oknie (próba główna): Newell n=269  min 66  p5 72  p25 72  med 72  p75 72  p95 72  max 72  śr 71.94  SD 0.5461
+                                       Ap     n=269  min 72  p5 72  p25 72  med 72  p75 72  p95 72  max 72  śr 72  SD 0
+  liczba ważnych orbit na burzę (próba główna):
+    n_orbit_burza          n=269  min 43  p5 45  p25 46  med 46  p75 47  p95 47.6  max 48  śr 46.13  SD 0.8605
+    n_orbit_tlo_m2         n=269  min 28  p5 30  p25 30  med 31  p75 31  p95 32  max 32  śr 30.84  SD 0.6545
+    n_orbit_tlo_m3         n=269  min 43  p5 45  p25 46  med 46  p75 47  p95 47.6  max 49  śr 46.2  SD 0.8005
+    n_orbit_tlo_m5         n=269  min 61  p5 76  p25 76  med 77  p75 78  p95 79  max 81  śr 76.84  SD 1.926
+    n_orbit_burza_odrzuc   n=269  min 0  p5 0  p25 0  med 0  p75 0  p95 1  max 3  śr 0.1041  SD 0.4192
+
+== 5. ROZKŁADY POJEDYNCZYCH ZMIENNYCH (próba główna) ==
+  A_NO             n=269  min -1.637  p5 -0.7208  p25 -0.1592  med 0.0344  p75 0.2143  p95 0.4466  max 0.7571  śr -0.008013  SD 0.3489
+  y_m3             n=269  min -0.08175  p5 0.1488  p25 0.3399  med 0.5013  p75 0.7339  p95 1.034  max 1.938  śr 0.5484  SD 0.2895
+  y_m2             n=269  min -0.03318  p5 0.1552  p25 0.3306  med 0.4968  p75 0.6833  p95 1.029  max 1.904  śr 0.5351  SD 0.2845
+  y_m5             n=269  min -0.1748  p5 0.151  p25 0.3602  med 0.5276  p75 0.7295  p95 1.008  max 1.925  śr 0.5604  SD 0.2839
+  anom_tlo_m3      n=269  min -0.8355  p5 -0.6271  p25 -0.3864  med -0.2351  p75 -0.1095  p95 0.05729  max 0.2014  śr -0.2512  SD 0.2075
+  anom_tlo_m2      n=269  min -0.9764  p5 -0.6412  p25 -0.389  med -0.2378  p75 -0.1014  p95 0.07483  max 0.1779  śr -0.2547  SD 0.214
+  anom_tlo_m5      n=269  min -0.8091  p5 -0.6177  p25 -0.3823  med -0.2328  p75 -0.1055  p95 0.06001  max 0.1876  śr -0.2471  SD 0.2015
+  energia_newell   n=269  min 4.983e+04  p5 1.838e+05  p25 2.595e+05  med 3.443e+05  p75 4.331e+05  p95 6.311e+05  max 1.311e+06  śr 3.652e+05  SD 1.513e+05
+  energia_ap       n=269  min 333  p5 514.2  p25 801  med 1087  p75 1554  p95 2789  max 9864  śr 1325  SD 880.7
+  F107_81          n=269  min 67.48  p5 69.79  p25 81.07  med 110.5  p75 135.9  p95 169.6  max 229.8  śr 114.6  SD 36.77
+  F107_t0          n=269  min 66  p5 69.02  p25 81.8  med 109.4  p75 143.6  p95 203.1  max 279.6  śr 117.6  SD 42.74
+  sin_rok          n=269  min -1  p5 -0.9947  p25 -0.8776  med -0.1944  p75 0.7799  p95 0.9894  max 1  śr -0.06591  SD 0.7817
+  cos_rok          n=269  min -1  p5 -0.9696  p25 -0.5368  med -0.04622  p75 0.5422  p95 0.9632  max 1  śr -0.0004387  SD 0.6231
+  sin_lt           n=269  min -0.9999  p5 -0.9947  p25 -0.8042  med -0.0617  p75 0.7986  p95 0.9889  max 0.9999  śr -0.01261  SD 0.77
+  cos_lt           n=269  min -0.9994  p5 -0.9544  p25 -0.5701  med 0.009255  p75 0.6017  p95 0.9688  max 0.9998  śr 0.008487  SD 0.6405
+  h_sr_km          n=269  min 272.5  p5 348.5  p25 412.5  med 460.5  p75 495.9  p95 506.1  max 506.9  śr 447.6  SD 54.99
+  burza_po_burzy   n=269  min 0  p5 0  p25 0  med 0  p75 0  p95 1  max 1  śr 0.171  SD 0.3772
+  A_NO_splAp       n=269  min -1.812  p5 -0.6995  p25 -0.1634  med 0.041  p75 0.2149  p95 0.4292  max 0.7923  śr -0.003671  SD 0.3516
+  tlo_m3           n=269  min 3.114e-14  p5 5.735e-14  p25 4.229e-13  med 8.643e-13  p75 1.756e-12  p95 2.959e-12  max 1.757e-11  śr 1.366e-12  SD 1.953e-12
+  r_tlo_m3         n=269  min 0.4336  p5 0.5341  p25 0.6795  med 0.7905  p75 0.8962  p95 1.059  max 1.223  śr 0.7943  SD 0.16
+  lt_wezla_sr_h    n=269  min 0.4574  p5 1.962  p25 5.852  med 12.62  p75 17.9  p95 22.39  max 23.82  śr 12.12  SD 6.74
+  dst_min          n=269  min -406  p5 -135.4  p25 -81  med -65  p75 -55  p95 -51  max -50  śr -75.91  SD 38.48
+  burza_po_burzy = 1: 46 z 269
+  Osobno w kategoriach satelity (każda zmienna osobno):
+    y_m3         CHAMP-Sutton    n= 33  min 0.07702  p5 0.1763  p25 0.4742  med 0.6351  p75 0.7541  p95 0.9069  max 0.9357  śr 0.5992  SD 0.2239
+    y_m3         GRACE-A-Sutton  n= 25  min 0.1784  p5 0.1815  p25 0.3768  med 0.4586  p75 0.7969  p95 0.9299  max 1.171  śr 0.5472  SD 0.2679
+    y_m3         GRACE-A-TUD     n= 69  min -0.02786  p5 0.1472  p25 0.2903  med 0.4679  p75 0.6408  p95 0.9273  max 1.217  śr 0.4833  SD 0.251
+    y_m3         GRACE-FO        n= 91  min 0.1126  p5 0.2126  p25 0.3735  med 0.5297  p75 0.7856  p95 1.076  max 1.938  śr 0.5925  SD 0.3163
+    y_m3         Swarm           n= 51  min -0.08175  p5 0.05406  p25 0.2998  med 0.4865  p75 0.6842  p95 1.092  max 1.364  śr 0.5258  SD 0.3243
+    anom_tlo_m3  CHAMP-Sutton    n= 33  min -0.4982  p5 -0.4278  p25 -0.3258  med -0.2174  p75 -0.07601  p95 0.03538  max 0.1586  śr -0.1989  SD 0.1607
+    anom_tlo_m3  GRACE-A-Sutton  n= 25  min -0.5021  p5 -0.469  p25 -0.3359  med -0.1966  p75 -0.008582  p95 0.1493  max 0.2014  śr -0.18  SD 0.2194
+    anom_tlo_m3  GRACE-A-TUD     n= 69  min -0.4915  p5 -0.4164  p25 -0.271  med -0.1408  p75 -0.05459  p95 0.1113  max 0.1919  śr -0.1525  SD 0.1582
+    anom_tlo_m3  GRACE-FO        n= 91  min -0.8306  p5 -0.7466  p25 -0.4571  med -0.3134  p75 -0.1758  p95 -0.04613  max 0.1487  śr -0.3402  SD 0.2164
+    anom_tlo_m3  Swarm           n= 51  min -0.8355  p5 -0.5382  p25 -0.4496  med -0.324  p75 -0.1423  p95 0.01582  max 0.06935  śr -0.2947  SD 0.1967
+    h_sr_km      CHAMP-Sutton    n= 33  min 272.5  p5 288.8  p25 335.5  med 355.4  p75 363.7  p95 371.2  max 371.6  śr 343.6  SD 28.74
+    h_sr_km      GRACE-A-Sutton  n= 25  min 460.1  p5 460.6  p25 463.4  med 464.3  p75 469.9  p95 472.4  max 477.2  śr 466.7  SD 4.536
+    h_sr_km      GRACE-A-TUD     n= 69  min 345.6  p5 350.2  p25 386.4  med 412.5  p75 445.6  p95 457.1  max 473.3  śr 414  SD 33.97
+    h_sr_km      GRACE-FO        n= 91  min 483.1  p5 486.3  p25 495.9  med 503.4  p75 505  p95 506.7  max 506.9  śr 499.9  SD 6.703
+    h_sr_km      Swarm           n= 51  min 439.8  p5 449.9  p25 451.4  med 456.4  p75 462.4  p95 470.7  max 478.7  śr 458  SD 8.048
+    tlo_m3       CHAMP-Sutton    n= 33  min 1.367e-12  p5 1.511e-12  p25 1.979e-12  med 2.182e-12  p75 2.936e-12  p95 1.194e-11  max 1.757e-11  śr 4.193e-12  SD 4.229e-12
+    tlo_m3       GRACE-A-Sutton  n= 25  min 9.647e-14  p5 2.011e-13  p25 5.726e-13  med 6.68e-13  p75 8.362e-13  p95 1.079e-12  max 1.286e-12  śr 6.538e-13  SD 2.963e-13
+    tlo_m3       GRACE-A-TUD     n= 69  min 1.905e-13  p5 6.906e-13  p25 1.128e-12  med 1.786e-12  p75 2.356e-12  p95 3.19e-12  max 3.341e-12  śr 1.803e-12  SD 7.944e-13
+    tlo_m3       GRACE-FO        n= 91  min 3.114e-14  p5 3.691e-14  p25 1.29e-13  med 5.944e-13  p75 9.702e-13  p95 1.625e-12  max 2.356e-12  śr 6.417e-13  SD 5.545e-13
+    tlo_m3       Swarm           n= 51  min 1.298e-13  p5 1.931e-13  p25 2.82e-13  med 4.519e-13  p75 7.34e-13  p95 1.511e-12  max 1.807e-12  śr 5.851e-13  SD 4.128e-13
+    lt_wezla_sr_h CHAMP-Sutton    n= 33  min 1.032  p5 3.506  p25 12.24  med 16.01  p75 21.36  p95 23.29  max 23.82  śr 15.44  SD 6.621
+    lt_wezla_sr_h GRACE-A-Sutton  n= 25  min 1.368  p5 1.526  p25 4.554  med 7.291  p75 16.98  p95 20.46  max 20.94  śr 9.684  SD 6.737
+    lt_wezla_sr_h GRACE-A-TUD     n= 69  min 1.959  p5 3.346  p25 5.676  med 11.47  p75 18.35  p95 21.01  max 22.63  śr 12.06  SD 6.437
+    lt_wezla_sr_h GRACE-FO        n= 91  min 1.692  p5 3.001  p25 7.352  med 14.79  p75 18.65  p95 22.51  max 23.73  śr 13.25  SD 6.5
+    lt_wezla_sr_h Swarm           n= 51  min 0.4574  p5 0.7506  p25 3.499  med 8.574  p75 14.3  p95 21.12  max 23.12  śr 9.248  SD 6.345
+  Osobno w cyklach (każda zmienna osobno):
+    A_NO           2006–2019  n=189  min -0.8982  p5 -0.422  p25 -0.0963  med 0.06527  p75 0.2558  p95 0.4677  max 0.7571  śr 0.05162  SD 0.295
+    A_NO           2020–2024  n= 80  min -1.637  p5 -0.951  p25 -0.2183  med -0.01982  p75 0.1414  p95 0.2401  max 0.3278  śr -0.1489  SD 0.4209
+    y_m3           2006–2019  n=189  min -0.08175  p5 0.1249  p25 0.3317  med 0.5314  p75 0.7447  p95 1.059  max 1.938  śr 0.5528  SD 0.3039
+    y_m3           2020–2024  n= 80  min 0.1187  p5 0.219  p25 0.349  med 0.4923  p75 0.6969  p95 0.9583  max 1.527  śr 0.5381  SD 0.2537
+    energia_newell 2006–2019  n=189  min 4.983e+04  p5 1.829e+05  p25 2.534e+05  med 3.408e+05  p75 4.347e+05  p95 6.311e+05  max 1.029e+06  śr 3.596e+05  SD 1.412e+05
+    energia_newell 2020–2024  n= 80  min 1.09e+05  p5 2.102e+05  p25 2.745e+05  med 3.547e+05  p75 4.2e+05  p95 6.156e+05  max 1.311e+06  śr 3.784e+05  SD 1.732e+05
+    F107_81        2006–2019  n=189  min 67.48  p5 69.13  p25 79  med 103.2  p75 123.7  p95 151.6  max 157.3  śr 102.9  SD 25.65
+    F107_81        2020–2024  n= 80  min 69.29  p5 72.28  p25 111.6  med 148.9  p75 165.2  p95 225.8  max 229.8  śr 142.4  SD 43.68
+
+== 6. INTERPRETACJE (nowe w tym kroku; I1–I7 z D021 bez zmian) ==
+  I8  TU Delft/ESA (wiersze co 10 s / 30 s): orbita od węzła wstępującego (szerokość, wszystkie wiersze);
+      120 równych przedziałów czasu orbity (odpowiednik przedziałów 3°); ważna przy ≥ 108 przedziałach
+      z wierszem W2; średnia orbitalna = średnia średnich z przedziałów (ρ, r, wysokość).
+  I9  pymsis NRLMSISE-00 (version=0, indeksy z data/raw/SW-All.csv) dla wierszy W2 w [t₀−122 h, t₀+2 h).
+  I10 kontrola zgodności pymsis z kolumną MSIS Suttona na próbce (sekcja 1).
+  I11 cykl = rok t₀ (2006–2019 / 2020–2024), dosłownie wg D025 pkt 5.
+  I12 czas w plikach ESA/TU Delft = UTC (atrybut TIME SYSTEM = UTC sprawdzany w każdym pliku; bez przeliczania);
+      Sutton GPS → UTC (D011 pkt 2). Sprawdzenie empiryczne: results/kontrola_czasu_esa.txt.
+  y (D025 pkt 3) = ln(maks. średniej orbitalnej ρ_obs w [t₀, t₀+72 h) / mediana średnich orbitalnych ρ_obs
+  w oknie tła); u Suttona kolumna ρ (wysokość satelity), nie ρ400 jak w pilotażu.

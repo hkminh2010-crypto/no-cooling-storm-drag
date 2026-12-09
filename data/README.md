@@ -151,3 +151,25 @@ ponowne pobranie może dać inną sumę przy tych samych danych.
 (MD5 sprawdzane z rekordem) oraz pliki dzienne ESA Swarm DISS (TU Delft) — GRACE-A (DNS1ACC), GRACE-FO 1 (DNS1ACC),
 Swarm C i A (DNSxPOD) — tylko dni potrzebne burzom przypisanym do danego satelity (D025 pkt 2). Lista użytych plików
 dziennych: `results/potwierdzajacy_pliki.csv`.
+
+Sutton v2.3, archiwa 2006–2012 (pobrane 2026-12-09 ok. 13:10–13:20 UTC tą sesją; MD5 zgodne z rekordem Zenodo):
+
+| Plik | SHA-256 |
+|---|---|
+| Density_champ_3deg_2006_v2.3.ascii.tar.gz | 4818739304607f6ff08e6b8a45d4d7c006ad4fd4022dcf8779957502157637b1 |
+| Density_champ_3deg_2007_v2.3.ascii.tar.gz | 9dbe8b67464ba3663fa2c4c510565a35dba89aa7a26033becdcf559a943adb6d |
+| Density_champ_3deg_2008_v2.3.ascii.tar.gz | fc79e6c1391d2ac9de00972923555b7fb843f4dc4310ce2afcd89fc97f334f61 |
+| Density_champ_3deg_2009_v2.3.ascii.tar.gz | 08903972da26b95de7cebd0d6d3f0054033dafb616823a552e939fac58317b50 |
+| Density_champ_3deg_2010_v2.3.ascii.tar.gz | 260ddef4cf39a6ca4dbd8361a8600c6df6f0e58b390ce2e92f94db7c9f9ec5b1 |
+| Density_graceA_3deg_2006_v2.3.ascii.tar.gz | 51df2501ac06ae2721eac5b0f195feb6fd646b611724b5f67536ea9dcfb37e16 |
+| Density_graceA_3deg_2007_v2.3.ascii.tar.gz | 649fa434bf69e83eea8c9d00b7b3f3a93d2f37b830a055980da499beb490ec01 |
+| Density_graceA_3deg_2008_v2.3.ascii.tar.gz | 7e79033606643dd0d1d1d5a1f3a682775e81fd1b6fc9a82851ff4324d42f3a9c |
+| Density_graceA_3deg_2009_v2.3.ascii.tar.gz | a2736bbb61f3a9ad04415ea8e472034202a883d888ebfe1620c95ea15969d7ab |
+| Density_graceA_3deg_2010_v2.3.ascii.tar.gz | ff13cbdcc756a6f8cbf2021839523d8c0b50fd01177eac218744c5061af81999 |
+| Density_graceA_3deg_2011_v2.3.ascii.tar.gz | 58dad5782cde21bee326568868e127f7d7e742a7ba01367e500b08507efac440 |
+| Density_graceA_3deg_2012_v2.3.ascii.tar.gz | 0840847f22dd542664a04c1175f665769eaf6d94b6646a0a8ce5df7516e1efcd |
+
+Skala czasu (I12): pliki ESA/TU Delft mają atrybut globalny `TIME SYSTEM = UTC`; `src/potwierdzajacy_dane.py` sprawdza go
+w każdym pliku. Sprawdzenie empiryczne (`src/kontrola_czasu_esa.py`): kilka dni CHAMP i GRACE-A z TU Delft
+(`data/raw/esa_dns_kontrola_czasu/`, Swarm DISS, `Multimission/{CHAMP,GRACE}/DNS`) porównane z Suttonem po GPS → UTC;
+wynik w `results/kontrola_czasu_esa.txt`.

@@ -468,3 +468,13 @@ Satelita: CHAMP; GRACE-A tylko w odporności (D016).
   Suttona) = −0,031 (CHAMP) i −0,035 (GRACE-A), tzn. pymsis daje gęstość MSIS ok. 3% wyższą niż kolumna pliku, więc
   anom_tlo z pymsis (kategorie ESA) jest systematycznie o ok. 0,03 niższe niż z kolumny Suttona. Reguła z góry tego nie
   obejmowała; nic nie zmieniam.
+
+### 4. I12 — skala czasu w plikach ESA/TU Delft (sprawdzone 2026-12-09, przed budową tabeli)
+
+- Wszystkie 1809 plików dziennych ESA/TU Delft użytych w tabeli (GRACE-A 579, GRACE-FO 1 828, Swarm C POD 380,
+  Swarm A POD 22): atrybut globalny `TIME SYSTEM = UTC`, zmienna `time` typu CDF_EPOCH z opisem „CDF Epoch (UTC time
+  system)”. Czasu nie przeliczam; `src/potwierdzajacy_dane.py` przerywa pracę, gdy plik ma inny TIME SYSTEM.
+- Sprawdzenie empiryczne (`results/kontrola_czasu_esa.txt`): 10 dni CHAMP i GRACE-A 2006–2010, TU Delft a Sutton po
+  GPS → UTC — szerokości zgodne przy przesunięciu 0 s (mediana |Δszer.| < 0,001°); przy przesunięciu o GPS − UTC
+  (14–15 s) rozjazd ok. 0,9–1,0°. Oba zbiory są więc w tej samej skali UTC, a przeliczenie Suttona (D011 pkt 2) jest
+  poprawne. GRACE-FO i Swarm sprawdzone tylko z metadanych (brak drugiego zbioru do porównania).

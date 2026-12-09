@@ -1,0 +1,24 @@
+KONTROLA SKALI CZASU W PLIKACH ESA/TU DELFT (I12)
+
+A. Metadane plików ESA/TU Delft (results/potwierdzajacy_pliki.csv): 1809 plików
+  T_GRACE1 (579 plików): TIME SYSTEM {'UTC': 579}; typ zmiennej time {'CDF_EPOCH': 579}
+      atrybuty zmiennej time (579 plików): FORMAT=CDF Epoch (UTC time system); UNITS=-; VARIABLE DESCRIPTION=Time of observation
+  T_GRACEFO1 (828 plików): TIME SYSTEM {'UTC': 828}; typ zmiennej time {'CDF_EPOCH': 828}
+      atrybuty zmiennej time (828 plików): FORMAT=CDF Epoch (UTC time system); UNITS=-; VARIABLE DESCRIPTION=Time of observation
+  T_SWC_POD (380 plików): TIME SYSTEM {'UTC': 380}; typ zmiennej time {'CDF_EPOCH': 380}
+      atrybuty zmiennej time (380 plików): FORMAT=CDF Epoch (UTC time system); UNITS=-; VARIABLE DESCRIPTION=Time of observation
+  T_SWA_POD (22 plików): TIME SYSTEM {'UTC': 22}; typ zmiennej time {'CDF_EPOCH': 22}
+      atrybuty zmiennej time (22 plików): FORMAT=CDF Epoch (UTC time system); UNITS=-; VARIABLE DESCRIPTION=Time of observation
+
+B. Przesunięcie δ: szerokość TU Delft w t_Sutton(UTC) + δ a szerokość Suttona (|szer.| < 70°)
+  T_CHAMP vs Sutton champ 2006-03-15 (GPS−UTC = 14 s; TIME SYSTEM: UTC): δ_min = +0.0 s, mediana |Δszer.| przy δ_min 0.000°, przy δ = 0: 0.000°, przy δ = +14: 0.919° (n = 1460)
+  T_CHAMP vs Sutton champ 2007-07-10 (GPS−UTC = 14 s; TIME SYSTEM: UTC): δ_min = +0.0 s, mediana |Δszer.| przy δ_min 0.000°, przy δ = 0: 0.000°, przy δ = +14: 0.919° (n = 1460)
+  T_CHAMP vs Sutton champ 2008-11-20 (GPS−UTC = 14 s; TIME SYSTEM: UTC): δ_min = +0.0 s, mediana |Δszer.| przy δ_min 0.000°, przy δ = 0: 0.000°, przy δ = +14: 0.924° (n = 1467)
+  T_CHAMP vs Sutton champ 2009-05-05 (GPS−UTC = 15 s; TIME SYSTEM: UTC): δ_min = +0.0 s, mediana |Δszer.| przy δ_min 0.000°, przy δ = 0: 0.000°, przy δ = +15: 0.990° (n = 1469)
+  T_CHAMP vs Sutton champ 2010-02-14 (GPS−UTC = 15 s; TIME SYSTEM: UTC): δ_min = +0.0 s, mediana |Δszer.| przy δ_min 0.000°, przy δ = 0: 0.000°, przy δ = +15: 0.994° (n = 1478)
+  T_GRACE1 vs Sutton graceA 2006-04-20 (GPS−UTC = 14 s; TIME SYSTEM: UTC): δ_min = +0.0 s, mediana |Δszer.| przy δ_min 0.000°, przy δ = 0: 0.000°, przy δ = +14: 0.895° (n = 1403)
+  T_GRACE1 vs Sutton graceA 2007-09-01 (GPS−UTC = 14 s; TIME SYSTEM: UTC): δ_min = +0.0 s, mediana |Δszer.| przy δ_min 0.000°, przy δ = 0: 0.000°, przy δ = +14: 0.896° (n = 1408)
+  T_GRACE1 vs Sutton graceA 2008-06-15 (GPS−UTC = 14 s; TIME SYSTEM: UTC): δ_min = +0.0 s, mediana |Δszer.| przy δ_min 0.000°, przy δ = 0: 0.000°, przy δ = +14: 0.897° (n = 1412)
+  T_GRACE1 vs Sutton graceA 2009-10-10 (GPS−UTC = 15 s; TIME SYSTEM: UTC): δ_min = +0.0 s, mediana |Δszer.| przy δ_min 0.000°, przy δ = 0: 0.000°, przy δ = +15: 0.960° (n = 1417)
+  T_GRACE1 vs Sutton graceA 2010-01-20 (GPS−UTC = 15 s; TIME SYSTEM: UTC): δ_min = +0.0 s, mediana |Δszer.| przy δ_min 0.000°, przy δ = 0: 0.000°, przy δ = +15: 0.960° (n = 1405)
+  T_GRACE1 vs Sutton graceA 2012-09-15: brak wierszy Suttona w tym dniu
