@@ -10,3 +10,4 @@ scikit-learn>=1.3
 statsmodels>=0.14
 pymsis>=0.10        # NRLMSIS 2.0 (potrzebny od etapu z gęstością, nie w etapie 0)
 jupyter>=1.0        # tylko do eksploracji
+cdflib
