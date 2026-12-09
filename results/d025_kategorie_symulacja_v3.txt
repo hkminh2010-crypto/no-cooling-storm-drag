@@ -1,0 +1,50 @@
+KONTROLA OSTATECZNEGO SZKICU D025: OBALENIE z 90% CI, łączenie kategorii < 5 burz w K4 — dane SYNTETYCZNE
+Kategoria odniesienia w modelu cyklu (K4) = najliczniejsza w cyklu (interpretacja; szkic jej nie definiuje)
+(y i A_NO 2006–2024 nie liczone; D025 nie wpisany do rejestru)
+Kolejność (W2): CHAMP-Sutton → GRACE-A-Sutton → GRACE-A-TUD → GRACE-FO → Swarm (A+C, POD)
+n = 277 burz z pełnym pokryciem (D011 pkt 8); cykl 2006–2019: 192, 2020–2024: 85
+Kategorie satelitów (model, 0/1; bazowa = pierwsza):
+  GRACE-FO             96  (2006–2019:  12, 2020–2024:  84)
+  GRACE-A-TUD          69  (2006–2019:  69, 2020–2024:   0)
+  Swarm (A+C, POD)     52  (2006–2019:  51, 2020–2024:   1)
+  CHAMP-Sutton         35  (2006–2019:  35, 2020–2024:   0)
+  GRACE-A-Sutton       25  (2006–2019:  25, 2020–2024:   0)
+  w tym Swarm: C 50, A (bez pełnego C) 2
+Generator: zmienne modelu A, A_NO i σ = 0.1974 z próby głównej pilotażu (SD A_NO = 0.285);
+prawdziwy efekt satelity = 0. 1000 powtórzeń na b, 10000 permutacji, ziarno 20261209.
+Próby z h_ii = 1 (LOSO nieokreślone): 0.000
+
+== Kalibracja K3 przy b = 0 (odsetek p < 0,05; nominalnie 0,050) ==
+  K3  Freedman–Lane (pkt 6, test główny):   0.053  (± 0.014 = 95% zakres MC wokół 0,05)
+  K3r poprawa LOSO-RMSE (§5.5, dodatkowy):   0.044
+  K3b tasowanie A_NO (szkic poprzedni):      0.149
+
+== Kryteria osobno ==
+     b   |  K1     K2     K3(FL) K3r    K3b    K4     K4 bez łącz. | śr. b̂     SD b̂    śr. SE   śr. dolna gr. 95% CI
+  +0.00  | 0.503  0.156  0.053  0.044  0.149  0.255  0.255 | -0.0009  0.0647   0.0658   -0.1305
+  -0.05  | 0.786  0.265  0.198  0.132  0.363  0.501  0.499 | -0.0509  0.0647   0.0658   -0.1805
+  -0.10  | 0.943  0.549  0.473  0.322  0.671  0.718  0.711 | -0.1009  0.0647   0.0658   -0.2305
+  -0.20  | 0.998  0.951  0.937  0.858  0.977  0.945  0.939 | -0.2009  0.0647   0.0658   -0.3305
+
+== Kategorie (pkt 7): POTWIERDZENIE = K1∧K2∧K3(FL)∧K4; OBALENIE = dolna granica 90% CI > −0,10 ==
+     b   | POTWIERDZENIE | OBALENIE | NIEROZSTRZYGNIĘTE | oba naraz | min b̂ przy OBALENIU
+  +0.00  |     0.050     |  0.444   |      0.506        |   0.000   |   -0.000
+  -0.05  |     0.179     |  0.180   |      0.641        |   0.000   |   -0.003
+  -0.10  |     0.441     |  0.047   |      0.512        |   0.000   |   -0.001
+  -0.20  |     0.903     |  0.002   |      0.095        |   0.000   |   +0.005
+
+Informacyjnie:
+     b   | POTW. z K3r (§5.5) | POTW. z K4 bez łączenia | OBALENIE 95% CI (v2) | OBALENIE 90% CI, próg −0,05
+  +0.00  |      0.023       |         0.049           |        0.327         |          0.180
+  -0.05  |      0.122       |         0.177           |        0.105         |          0.047
+  -0.10  |      0.301       |         0.439           |        0.022         |          0.005
+  -0.20  |      0.833       |         0.898           |        0.001         |          0.000
+
+Uwagi:
+  Połowa szerokości 90% CI ≈ 0.109, więcej niż |próg| = 0,10: OBALENIE wymaga b̂ > ok. +0.009.
+  Przy prawdziwym b = 0 OBALENIE wychodzi więc tylko w ok. 44% prób — przy n = 277 protokół
+  częściej nie rozstrzyga niż obala przy braku efektu. Błąd Monte Carlo częstości ≤ 0.016.
+  b = −0,10 × SD A_NO (0.285) = -0.028 w ln ρ, czyli ok. 2.8% gęstości.
+  Założenia optymistyczne jak w src/moc_syntetyczna.py (P3): brak różnic między cyklami i satelitami poza
+  przesunięciem, rozkłady i σ jak w pilotażu (CHAMP, 400 km). n = burze z pełnym pokryciem gęstości;
+  w teście odpadną jeszcze burze bez A_NO lub OMNI (w pilotażu 7 + 2 ze 106).
