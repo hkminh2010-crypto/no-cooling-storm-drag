@@ -55,3 +55,7 @@ WARUNEK GO SPEŁNIONY: TAK
 Uwaga (2026-12-08): wiersze placebo i warunek (2) przeliczone z results/placebo_no_v4.csv po poprawce raportu
 (średnia, CI, mediana i SD z tej samej próby 728 unikalnych dni). Model nie był liczony ponownie
 (brak surowych plików OMNI w środowisku); src/etap3d_anomalia.py daje po poprawce ten sam układ wierszy.
+
+Uwaga (2026-12-09, D017): cały etap 3d (z modelem) przeliczony od nowa na SABER_NO_POWER_20261201.txt
+(SHA-256 a275f741…) i świeżo pobranych OMNI 2002–2024 (sumy zgodne z data/README.md). Wszystkie wiersze tego
+raportu wyszły identyczne, łącznie z poprawionymi ręcznie 2026-12-08 wierszami placebo i warunku (2).

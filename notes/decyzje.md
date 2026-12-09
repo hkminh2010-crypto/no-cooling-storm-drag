@@ -289,3 +289,11 @@ Kryteria z §2 i reguła pilotażu z §6 planu są zamrożone od wersji 1.0 plan
   A_NO, liczba burz z A_NO. Jeśli r < 0,99 — zatrzymanie i decyzja autora przed dalszą pracą.
   Wynik porównania dopisuję poniżej po jego policzeniu. Zmiennej y (§5.3) nie liczę.
 - **Stan w chwili zapisu:** pilotaż nie był uruchomiony; nie liczyłem ponownie A_NO ani niczego z gęstością.
+- **Wynik sprawdzenia (2026-12-09, policzony PO zapisaniu tego wpisu):** etapy 0, 1, 2 (katalogi burz) i 3–3d
+  przeliczone na nowym pliku, bez zmian w kodzie i metodzie. Wszystkie pliki CSV w `results/` (A_NO v1–v4,
+  placebo v2–v4, katalogi burz) są **identyczne co do bajtu** z wersjami w Git. A_NO v4: Pearson r = 1,000000,
+  maks. |różnica| = 0 w obu wariantach (lnAp, splAp), burz z A_NO 108/115 przed i po. Kontrole D009: wiersze
+  raportu identyczne, łącznie z ręcznie poprawionymi wierszami placebo (2026-12-08); warunek stabilności spełniony
+  jak wcześniej. Jedyna zmiana: ostatni, wciąż trwający okres orientacji TIMED w `data/yaw_okresy.csv` sięga teraz
+  2026-12-01, a nie 2026-11-06 (plik obejmuje dłuższy okres); lata 2002–2024 są bez zmian. Wniosek: dla projektu
+  dane z 20261201 są równoważne danym z 20261106 w zakresie 2002–2024. Zmiennej y nie liczyłem.
