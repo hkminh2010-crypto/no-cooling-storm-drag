@@ -13,6 +13,7 @@ wszystkich zmiennych (np. prędkość: 9999., Dst: 99999), więc podajemy go jaw
 """
 
 import hashlib
+import io
 import sys
 from pathlib import Path
 
@@ -44,8 +45,35 @@ def sha256(sciezka: Path) -> str:
     return h.hexdigest()
 
 
+# Zapasowe źródło (2026-12-09, SPDF niedostępny: zerwane połączenia): ten sam zbiór OMNI2 godzinowy z interfejsu
+# OMNIWeb (https://omniweb.gsfc.nasa.gov/cgi/nx1.cgi, res=hour, spacecraft=omni2), zapisany bez zmian jako
+# data/raw/omniweb/omni2_hour_YYYY.html. Numery zmiennych OMNIWeb = numer słowa z omni2.text − 1; kolejność
+# kolumn listingu = kolejność w ZMIENNE; kody braku jak w omni2.text. Plik SPDF, jeśli jest, ma pierwszeństwo.
+FOLDER_OMNIWEB = FOLDER_RAW / "omniweb"
+
+
+def plik_omniweb(rok: int, folder: Path = FOLDER_RAW) -> Path:
+    return folder / "omniweb" / f"omni2_hour_{rok}.html"
+
+
+def wczytaj_omniweb(p: Path) -> pd.DataFrame:
+    linie = [l for l in p.read_text(encoding="ascii").splitlines() if l[:4].isdigit() and l[4:5] == " "]
+    surowe = pd.read_csv(io.StringIO("\n".join(linie)), sep=r"\s+", header=None, engine="c")
+    if surowe.shape[1] != 3 + len(ZMIENNE):
+        raise ValueError(f"{p.name}: {surowe.shape[1]} kolumn zamiast {3 + len(ZMIENNE)}")
+    czas = (pd.to_datetime(surowe[0].astype(str), format="%Y")
+            + pd.to_timedelta(surowe[1] - 1, unit="D") + pd.to_timedelta(surowe[2], unit="h"))
+    df = pd.DataFrame(index=pd.DatetimeIndex(czas, name="czas_utc"))
+    for j, (nazwa, (_, kod, _)) in enumerate(ZMIENNE.items()):
+        kol = surowe[3 + j].to_numpy(dtype=float, copy=True)
+        kol[np.isclose(kol, kod)] = np.nan
+        df[nazwa] = kol
+    return df
+
+
 def pliki_omni(lata=LATA_PILOTAZU, folder: Path = FOLDER_RAW) -> list[Path]:
-    pliki = [folder / f"omni2_{rok}.dat" for rok in lata]
+    pliki = [folder / f"omni2_{rok}.dat" if (folder / f"omni2_{rok}.dat").exists() or not plik_omniweb(rok, folder).exists()
+             else plik_omniweb(rok, folder) for rok in lata]
     brak = [p.name for p in pliki if not p.exists()]
     if brak:
         sys.exit(f"Brak plików OMNI w {folder.resolve()}: {', '.join(brak)}.\n"
@@ -58,6 +86,9 @@ def wczytaj_omni(lata=LATA_PILOTAZU, folder: Path = FOLDER_RAW) -> pd.DataFrame:
     Kody braku danych są zamienione na NaN. Sprawdza, że godziny są ciągłe i bez powtórzeń."""
     czesci = []
     for p in pliki_omni(lata, folder):
+        if p.suffix == ".html":
+            czesci.append(wczytaj_omniweb(p))
+            continue
         surowe = pd.read_csv(p, sep=r"\s+", header=None, engine="c")
         if surowe.shape[1] != LICZBA_SLOW:
             raise ValueError(f"{p.name}: {surowe.shape[1]} kolumn zamiast {LICZBA_SLOW}")

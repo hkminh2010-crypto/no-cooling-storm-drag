@@ -100,3 +100,54 @@ CelesTrak podmienia ten plik codziennie, więc zamrożona kopia jest w Git (`dat
 | Plik | Źródło | Data pobrania | SHA-256 |
 |---|---|---|---|
 | SW-All.csv | https://celestrak.org/SpaceData/SW-All.csv | 2026-12-09 (09:27 UTC) | 544487c8860649046e734e2709e82db0d7dd600a1821d4fb1bf893cdaa173b34 |
+
+## OMNI2 godzinowe z OMNIWeb (źródło zapasowe, 2026-12-09)
+
+SPDF (`spdf.gsfc.nasa.gov`) był 2026-12-09 niedostępny z tej sesji (połączenie zrywane w trakcie wymiany), a w kontenerze
+nie było plików `omni2_YYYY.dat`. Ten sam zbiór OMNI2 (godzinowy) pobrałem z interfejsu OMNIWeb, bez żadnej obróbki:
+
+```
+https://omniweb.gsfc.nasa.gov/cgi/nx1.cgi?activity=retrieve&res=hour&spacecraft=omni2&start_date=YYYY0101&end_date=YYYY1231&vars=15&vars=16&vars=23&vars=24&vars=38&vars=40&vars=49&vars=50&scale=Linear&view=0&nsum=1&paper=0&table=0&imagex=640&imagey=480
+```
+
+Zapis: `data/raw/omniweb/omni2_hour_YYYY.html` (2001–2024). Numery zmiennych OMNIWeb = numer słowa z `omni2.text` − 1
+(By, Bz GSM, N, V, Kp, Dst, ap, F10.7); kody braku jak w `omni2.text`. `src/omni.py` czyta te pliki, gdy brak `omni2_YYYY.dat`
+(plik SPDF ma pierwszeństwo). **Równoważność sprawdzona:** etap 3d przeliczony na danych z OMNIWeb daje
+`results/anomalia_no_v4_2002_2005.csv` i `placebo_no_v4.csv` identyczne co do bajtu z wersjami w Git; kolumny OMNI tabeli
+pilotażu (energia Newell, całka Ap, godziny, F10.7_81, F10.7(t₀)) zgodne do zaokrąglenia zapisu CSV (wzgl. ≤ 4·10⁻⁶);
+liczby braków 2002–2024 jak wyżej (201 624 h; F10.7 264 h; Dst, ap 0). Plik HTML zawiera datę „Last Update”, więc
+ponowne pobranie może dać inną sumę przy tych samych danych.
+
+| Plik | Data pobrania | SHA-256 |
+|---|---|---|
+| omni2_hour_2001.html | 2026-12-09 | 82e8df3b6711ce7c528c0c8202eccb96c9923370b8b33afc6b5ccf63d7e7337c |
+| omni2_hour_2002.html | 2026-12-09 | da72649b7ce913c846f7b20e3f5111a64d033b9366871671c8b59321c6cbad8b |
+| omni2_hour_2003.html | 2026-12-09 | a163bc22af3f96f9b038ced3012fcfd834019614d61016c9bc02f4739fd7560d |
+| omni2_hour_2004.html | 2026-12-09 | f1b24d0ebc4d29feb1eac27e3ac9e4a20bbc5110de8488b25bf6e9d2c291c98b |
+| omni2_hour_2005.html | 2026-12-09 | 686b4696d2a522c661e8ba6d70fdd1bafe6bcec58c700a77f533e4c3b3902e47 |
+| omni2_hour_2006.html | 2026-12-09 | 10f24d92fd73903b3bcdd65e7c2b0b1ecffcee664a9c36c180094c85024e61ff |
+| omni2_hour_2007.html | 2026-12-09 | cbb28765768a37a894eac53d85301bbb4c21d9f78b3b88b2b1a6177efb6f8208 |
+| omni2_hour_2008.html | 2026-12-09 | 47e65e9db767a72cd6ebccbbc3428fc7f953361e491eae7c640466a771d2fa6e |
+| omni2_hour_2009.html | 2026-12-09 | 46e46212385eec690ed8289d5ddd4019d834b1441d0ea6805479393ed2e00fe4 |
+| omni2_hour_2010.html | 2026-12-09 | 39c771564a585b6441360ae3aea13411305340a6b71342149996e67046794ff2 |
+| omni2_hour_2011.html | 2026-12-09 | 89d6e8137ee763e1279df2ddd1bdccb86c5116b58234582d371c18ec5e8e8003 |
+| omni2_hour_2012.html | 2026-12-09 | 1a8a04906a3395ce5dff915cea24de421417cd04f419ef7e17cc76ee11180e93 |
+| omni2_hour_2013.html | 2026-12-09 | 09f9d35fd898907761a7772cdc5dcb0cc03a25a9d849395fd8fdb4c7e12edf0f |
+| omni2_hour_2014.html | 2026-12-09 | a97b62e0f20ce217e5a8a7939f4ce32ac9ba3cc48e4da6a5ce28ce578a6df87e |
+| omni2_hour_2015.html | 2026-12-09 | 6713ecd2b0d9a064c7c168f9f35a8a8438ad1f17d833cb95c5ec7861d0d230f9 |
+| omni2_hour_2016.html | 2026-12-09 | dcd5d51e474ab7c481a8c3800c0dac4766097659eb35607b240f10fdba58ca2b |
+| omni2_hour_2017.html | 2026-12-09 | 2d47a5bd442b2780a819c09778a17f42937a31a8f75b1fff043d9e161bf5ea0d |
+| omni2_hour_2018.html | 2026-12-09 | 718ab8b0134581cf780ef5be53b17174b2b5a500e152e110da1468c48fdabb8d |
+| omni2_hour_2019.html | 2026-12-09 | 6c504ca083c6ca6f870be8d0e0c5754e579d95032655efbc5a4e9d7da9792594 |
+| omni2_hour_2020.html | 2026-12-09 | e7d6266f9f7b24b4f6eaff656887fb3852a60d34dbc6dd7c4f1baa83f55a4004 |
+| omni2_hour_2021.html | 2026-12-09 | 153e3a36c06e30c577d3cc6965adaa704643dd194a41319ff0b019cacb4d1717 |
+| omni2_hour_2022.html | 2026-12-09 | 9664ec5313935b86572b79aa38d1d676081b01e8e85380542f7055f5f4cc8517 |
+| omni2_hour_2023.html | 2026-12-09 | e1d9a559a952f2a0dc6f252e50493f03d2831b4e413e6d9d983eadae4d6f4122 |
+| omni2_hour_2024.html | 2026-12-09 | 73fa9211a15d01fd6e3a1e4d35fe3506b79a0039a4b1bc2aa9c9a5adaf056c55 |
+
+## Test potwierdzający (D025): Sutton 2006–2012 i pliki dzienne ESA Swarm DISS
+
+`python src/potwierdzajacy_pobierz.py`: archiwa Sutton v2.3 ASCII CHAMP 2006–2010 i GRACE-A 2006–2012 z Zenodo
+(MD5 sprawdzane z rekordem) oraz pliki dzienne ESA Swarm DISS (TU Delft) — GRACE-A (DNS1ACC), GRACE-FO 1 (DNS1ACC),
+Swarm C i A (DNSxPOD) — tylko dni potrzebne burzom przypisanym do danego satelity (D025 pkt 2). Lista użytych plików
+dziennych: `results/potwierdzajacy_pliki.csv`.
