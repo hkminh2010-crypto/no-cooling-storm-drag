@@ -15,6 +15,7 @@ wektor ln(Ap+1) z dni −3, −2, −1), z jakością doboru podaną w przedzia�
 Warunek GO (D009) — sprawdzany automatycznie, kryteria ustalone PRZED uruchomieniem:
   (1) korelacja Pearsona A_NO burz między wariantami r ≥ 0,7 (Spearman podawany obok),
   (2) placebo bliskie zera: |średnia A_NO placebo| ≤ 0,05 ln P w OBU wariantach
+      (średnia z unikalnych dni placebo — poprawka raportu 2026-12-08, patrz decyzje.md)
       (próg 0,05 to mój wybór, ok. 5% mocy; przedział ufności podany obok).
 Kontrola fazy: jeśli korelacja A_NO burz z fazą dnia −1 ma p < 0,05, liczony jest dodatkowo
 wariant z interakcją spline fazy × F10.7_81 (wynik obok, bez wybierania).
@@ -185,18 +186,21 @@ def main():
         st = wyniki[war][0][2005][1]
         L.append(f"Model {war} bez 2005 (przykład): n = {st['n']}, R² = {st['R2']:.3f}, SD reszt = {st['sd']:.3f}")
 
-    go = {}
+    go, sr_placebo_u = {}, {}
     for war in WARIANTY:
         a, p, t, r_dz = wyn[f"A_NO_{war}"], plac[f"A_NO_{war}"], tlo[f"A_NO_{war}"], wyniki[war][4]
         L.append(f"\n=== wariant {war} ===")
         L.append(f"Burze: A_NO dla {a.notna().sum()}/{len(a)}; średnia {a.mean():+.3f}, mediana {a.median():+.3f}, "
                  f"SD {a.std():.3f}, udział > 0: {(a.dropna() > 0).mean():.2f}")
-        # placebo: średnia i przedział ufności; SE z unikalnych dni (dzień może być przypisany kilku burzom)
+        # placebo: średnia, mediana, SD i przedział ufności z TEJ SAMEJ próby — unikalnych dni
+        # (dzień może być przypisany kilku burzom; średnia z przydziałów podana tylko informacyjnie)
         pu = plac.drop_duplicates("dzien0")[f"A_NO_{war}"].dropna()
         se_u = pu.std() / np.sqrt(len(pu))
-        L.append(f"Placebo: A_NO dla {p.notna().sum()}/{len(p)} przydziałów; średnia {p.mean():+.3f}, mediana {p.median():+.3f}, "
-                 f"SD {p.std():.3f}; unikalne dni: n = {len(pu)}, średnia {pu.mean():+.3f}, "
-                 f"95% CI [{pu.mean() - 1.96 * se_u:+.3f}, {pu.mean() + 1.96 * se_u:+.3f}]")
+        L.append(f"Placebo (unikalne dni, n = {len(pu)}): średnia {pu.mean():+.3f}, "
+                 f"95% CI [{pu.mean() - 1.96 * se_u:+.3f}, {pu.mean() + 1.96 * se_u:+.3f}], "
+                 f"mediana {pu.median():+.3f}, SD {pu.std():.3f}")
+        L.append(f"  informacyjnie, wszystkie przydziały ({p.notna().sum()}/{len(p)}, dni powtórzone): "
+                 f"średnia {p.mean():+.3f}, mediana {p.median():+.3f}, SD {p.std():.3f}")
         roz = (wyn[f"A_NO_{war}"] - wyn["id"].map(plac.groupby("id_burzy")[f"A_NO_{war}"].mean())).dropna()
         L.append(f"Burza − średnia jej placebo: {roz.mean():+.3f} (SE {roz.std() / np.sqrt(len(roz)):.3f}), mediana {roz.median():+.3f}, "
                  f"n = {len(roz)}; t-test p = {ttest_1samp(roz, 0).pvalue:.3g}, Wilcoxon p = {wilcoxon(roz).pvalue:.3g}")
@@ -208,7 +212,8 @@ def main():
         L.append(f"                            placebo {fmt_korel(plac['faza_dzien_m1'], p)}")
         L.append(f"Ap przed burzą (średnie −3…−1): burze   {fmt_korel(wyn['Ap_sr_m3m1'], a)}")
         L.append(f"                                placebo {fmt_korel(plac['Ap_sr_placebo'], p)}")
-        go[war] = abs(p.mean()) <= PROG_PLACEBO_GO
+        go[war] = abs(pu.mean()) <= PROG_PLACEBO_GO
+        sr_placebo_u[war] = pu.mean()
 
     r, pr, rho, ps, n = korel(wyn["A_NO_lnAp"], wyn["A_NO_splAp"])
     L.append(f"\nKorelacja A_NO burz lnAp a splAp: Pearson r = {r:.3f}, Spearman ρ = {rho:.3f}, n = {n}")
@@ -255,8 +260,9 @@ def main():
     warunek_p = all(go.values())
     L.append("\n=== WARUNEK GO (D009) ===")
     L.append(f"(1) r między wariantami ≥ {PROG_R_GO}: r = {r:.3f} (Spearman {rho:.3f}) → {'spełniony' if warunek_r else 'NIE spełniony'}")
-    L.append(f"(2) |średnia placebo| ≤ {PROG_PLACEBO_GO}: "
-             + ", ".join(f"{w} {plac[f'A_NO_{w}'].mean():+.3f}" for w in WARIANTY)
+    L.append(f"(2) |średnia placebo (unikalne dni)| ≤ {PROG_PLACEBO_GO}: "
+             + ", ".join(f"{w} {sr_placebo_u[w]:+.3f}" for w in WARIANTY)
+             + " [z przydziałów: " + ", ".join(f"{w} {plac[f'A_NO_{w}'].mean():+.3f}" for w in WARIANTY) + "]"
              + f" → {'spełniony' if warunek_p else 'NIE spełniony'}")
     L.append(f"WARUNEK GO SPEŁNIONY: {'TAK' if (warunek_r and warunek_p) else 'NIE'}")
     tekst = "\n".join(L)
