@@ -1,0 +1,118 @@
+PILOTAŻ — KONTROLE JAKOŚCI DANYCH WEJŚCIOWYCH (D012, D016, D019, D020)
+Raport zawiera wyłącznie liczności, braki, rozkłady POJEDYNCZYCH zmiennych i odrzucenia.
+Nie liczono żadnej statystyki łączącej y z A_NO; modele A i B nie były dopasowywane.
+
+Katalog: results/katalog_burz_2002_2005_laczenie24h.csv (115 burz 2002–2005); A_NO: results/anomalia_no_v4_2002_2005.csv (A_NO_lnAp, D014)
+Gęstość: Sutton v2.3 CHAMP; wierszy 2665542, duplikatów usuniętych 0
+Pokrycie: nominalnie 230.1 wierszy na blok 3 h, próg bloku 115.1; zgodność flagi głównej z results/pokrycie_gestosci_2002_2005.csv: TAK
+
+== LICZNOŚCI PRÓB ==
+  burze w katalogu: 115; z A_NO: 108; z pełnym pokryciem CHAMP: 106; z pokryciem [t₀−120 h, t₀): 104
+  próba główna (tło −3…−1; kryterium RMSE)       :  97   (2002/2003/2004/2005: 21/35/17/24; burza po burzy: 28)
+  wariant tła −2…−1                              :  97   (2002/2003/2004/2005: 21/35/17/24; burza po burzy: 28)
+  wariant tła −5…−1                              :  95   (2002/2003/2004/2005: 21/34/17/23; burza po burzy: 28)
+  próba WSPÓLNA (stabilność znaku, decyzja GO)   :  95   (2002/2003/2004/2005: 21/34/17/23; burza po burzy: 28)
+
+== BURZE ODRZUCONE (z powodem; próba główna, potem tylko dodatkowe w wariantach) ==
+    1 2002-01-10 21h: brak A_NO (etap 3d)
+    2 2002-02-02 05h: brak A_NO (etap 3d)
+    3 2002-02-05 19h: brak A_NO (etap 3d)
+    9 2002-05-14 04h: brak A_NO (etap 3d)
+   10 2002-05-19 06h: brak pełnego pokrycia CHAMP [t₀−72 h, t₀+72 h) (47/48 bloków)
+   13 2002-08-01 13h: brak pełnego pokrycia CHAMP [t₀−72 h, t₀+72 h) (47/48 bloków)
+   18 2002-10-14 09h: brak pełnego pokrycia CHAMP [t₀−72 h, t₀+72 h) (43/48 bloków)
+   22 2002-11-06 17h: brak pełnego pokrycia CHAMP [t₀−72 h, t₀+72 h) (44/48 bloków)
+   30 2003-01-29 23h: brak pełnego pokrycia CHAMP [t₀−72 h, t₀+72 h) (46/48 bloków)
+   33 2003-03-03 23h: brak pełnego pokrycia CHAMP [t₀−72 h, t₀+72 h) (47/48 bloków)
+   34 2003-03-06 15h: brak pełnego pokrycia CHAMP [t₀−72 h, t₀+72 h) (47/48 bloków)
+   38 2003-04-04 14h: brak A_NO (etap 3d)
+   51 2003-07-19 00h: brak A_NO (etap 3d)
+   63 2003-10-27 04h: energia Newell: 34 z 72 h < 66
+   64 2003-10-29 07h: energia Newell: 30 z 72 h < 66
+   69 2003-11-20 10h: brak A_NO (etap 3d)
+   94 2005-01-21 21h: brak pełnego pokrycia CHAMP [t₀−72 h, t₀+72 h) (47/48 bloków)
+   96 2005-02-18 01h: brak pełnego pokrycia CHAMP [t₀−72 h, t₀+72 h) (46/48 bloków)
+  — tylko w wariancie m2: brak
+  — tylko w wariancie m5: 
+   31 2003-02-02 07h: brak pokrycia [t₀−120 h, t₀) (38/40 bloków)
+  101 2005-05-15 06h: brak pokrycia [t₀−120 h, t₀) (39/40 bloków)
+  w próbie głównej, ale nie we wspólnej: 2 (id: 31, 101)
+
+== ORBITY CHAMP (cały zbiór 2002–2005) ==
+  orbit: 22613; ważnych: 22512; mediana czasu pierwszy→ostatni wiersz (orbity ≥ 108 przedziałów): 91.50 min
+  odrzucone — < 108 przedziałów: 91
+  odrzucone — ukryte przejście przez węzeł (czas > 1,1 × mediana): 10
+  rozkład liczby przedziałów w orbitach ważnych: 108: 5, 109: 3, 110: 4, 111: 5, 112: 4, 113: 5, 114: 6, 115: 6, 116: 7, 117: 4934, 118: 11770, 119: 5509, 120: 254
+  ważne orbity, pierwszy wiersz — szerokość [°]: n=22512  min 1e-05  p5 0.02088  p25 0.1018  med 2.405  p75 2.92  p95 3.171  max 29.85  śr 1.646  SD 1.418
+  odrzucone orbity ze środkiem w oknach burz (suma po burzach, okna mogą się nakładać):
+    burza     — < 108 przedziałów: 10
+    burza     — ukryte przejście przez węzeł (czas > 1,1 × mediana): 1
+    tło m2    — < 108 przedziałów: 11
+    tło m2    — ukryte przejście przez węzeł (czas > 1,1 × mediana): 2
+    tło m3    — < 108 przedziałów: 16
+    tło m3    — ukryte przejście przez węzeł (czas > 1,1 × mediana): 2
+    tło m5    — < 108 przedziałów: 27
+    tło m5    — ukryte przejście przez węzeł (czas > 1,1 × mediana): 5
+  liczba ważnych orbit na burzę (próba główna):
+    n_orbit_burza          n= 97  min 45  p5 46  p25 47  med 47  p75 47  p95 47  max 48  śr 46.75  SD 0.5407
+    n_orbit_tlo_m2         n= 97  min 29  p5 31  p25 31  med 31  p75 31  p95 32  max 32  śr 31.11  SD 0.4974
+    n_orbit_tlo_m3         n= 97  min 44  p5 46  p25 46  med 47  p75 47  p95 47  max 47  śr 46.68  SD 0.5505
+    n_orbit_tlo_m5         n= 97  min 74  p5 76.8  p25 78  med 78  p75 78  p95 79  max 79  śr 77.77  SD 0.8479
+    n_orbit_burza_odrzuc   n= 97  min 0  p5 0  p25 0  med 0  p75 0  p95 1  max 2  śr 0.09278  SD 0.356
+
+== KONTROLA MSIS na 400 km (orbity ważne w oknach burz) ==
+  ln(MSIS00_pymsis(400) / [ρ400·Dmsis/ρ z pliku]), średnie orbitalne: n=11047  min -0.5127  p5 -0.09917  p25 -0.03706  med -0.004087  p75 0.03558  p95 0.1715  max 0.9765  śr 0.00918  SD 0.09311
+  (różnica wynika z indeksów F10.7/ap: CelesTrak w pymsis, inne u Suttona; anom_tlo używa pymsis, D020)
+
+== BRAKI W KOLUMNACH (wszystkie burze / próba główna / próba wspólna) ==
+  A_NO               7 /   0 /   0
+  y_m3               0 /   0 /   0
+  y_m2               0 /   0 /   0
+  y_m5               0 /   0 /   0
+  anom_tlo_m3        0 /   0 /   0
+  anom_tlo_m2        0 /   0 /   0
+  anom_tlo_m5        0 /   0 /   0
+  energia_newell     2 /   0 /   0
+  energia_ap         0 /   0 /   0
+  F107_81            0 /   0 /   0
+  F107_t0            0 /   0 /   0
+  sin_rok            0 /   0 /   0
+  cos_rok            0 /   0 /   0
+  sin_lt             0 /   0 /   0
+  cos_lt             0 /   0 /   0
+  h_sr_km            0 /   0 /   0
+  burza_po_burzy     0 /   0 /   0
+  godziny OMNI w oknie (próba główna): Newell n= 97  min 70  p5 72  p25 72  med 72  p75 72  p95 72  max 72  śr 71.98  SD 0.2031
+                                       Ap     n= 97  min 72  p5 72  p25 72  med 72  p75 72  p95 72  max 72  śr 72  SD 0
+
+== ROZKŁADY POJEDYNCZYCH ZMIENNYCH (próba główna) ==
+  A_NO             n= 97  min -0.6779  p5 -0.5379  p25 -0.2603  med 0.01536  p75 0.1657  p95 0.4019  max 0.5364  śr -0.03799  SD 0.2847
+  y_m3             n= 97  min 0.02362  p5 0.08961  p25 0.2468  med 0.3576  p75 0.627  p95 0.9615  max 1.467  śr 0.4554  SD 0.3006
+  y_m2             n= 97  min 0.05777  p5 0.1049  p25 0.2626  med 0.3468  p75 0.5538  p95 0.9282  max 1.445  śr 0.4423  SD 0.2851
+  y_m5             n= 97  min -0.06653  p5 0.03719  p25 0.2183  med 0.388  p75 0.6309  p95 0.9918  max 1.502  śr 0.4536  SD 0.3128
+  anom_tlo_m3      n= 97  min -0.5698  p5 -0.2986  p25 -0.1829  med -0.0846  p75 0.01236  p95 0.1434  max 0.3031  śr -0.08819  SD 0.1492
+  anom_tlo_m2      n= 97  min -0.6414  p5 -0.3052  p25 -0.1864  med -0.07722  p75 -0.004338  p95 0.1581  max 0.2847  śr -0.08914  SD 0.1536
+  anom_tlo_m5      n= 97  min -0.6002  p5 -0.3295  p25 -0.1826  med -0.08229  p75 -0.008431  p95 0.161  max 0.2557  śr -0.09288  SD 0.1493
+  energia_newell   n= 97  min 1.968e+05  p5 2.364e+05  p25 3.588e+05  med 4.574e+05  p75 5.349e+05  p95 9.314e+05  max 1.88e+06  śr 4.969e+05  SD 2.53e+05
+  energia_ap       n= 97  min 406  p5 748  p25 1362  med 1849  p75 2664  p95 4829  max 1.058e+04  śr 2233  SD 1539
+  F107_81          n= 97  min 81.55  p5 91.56  p25 105.3  med 124.9  p75 137.9  p95 186.2  max 215.7  śr 128.7  SD 31.38
+  F107_t0          n= 97  min 74.4  p5 80.58  p25 98.9  med 117  p75 141.6  p95 187.7  max 242.6  śr 124.3  SD 34.35
+  sin_rok          n= 97  min -1  p5 -0.9721  p25 -0.7379  med -0.2092  p75 0.6301  p95 0.9845  max 0.9989  śr -0.0611  SD 0.7013
+  cos_rok          n= 97  min -0.992  p5 -0.9723  p25 -0.743  med -0.04622  p75 0.6998  p95 0.981  max 0.9994  śr -0.02073  SD 0.7172
+  sin_lt           n= 97  min -0.9997  p5 -0.9916  p25 -0.6226  med 0.1085  p75 0.6571  p95 0.9626  max 0.9998  śr 0.05731  SD 0.6683
+  cos_lt           n= 97  min -0.9984  p5 -0.9787  p25 -0.787  med -0.3137  p75 0.7283  p95 0.9942  max 0.9988  śr -0.07981  SD 0.7441
+  h_sr_km          n= 97  min 357.8  p5 363.5  p25 378.3  med 401.9  p75 408.5  p95 415.9  max 419  śr 394.8  SD 17.85
+  burza_po_burzy   n= 97  min 0  p5 0  p25 0  med 0  p75 1  p95 1  max 1  śr 0.2887  SD 0.4555
+  tlo_m3           n= 97  min 7.466e-13  p5 1.091e-12  p25 1.722e-12  med 2.414e-12  p75 3.816e-12  p95 6.141e-12  max 8.455e-12  śr 2.995e-12  SD 1.762e-12
+  tlo_msis_m3      n= 97  min 9.786e-13  p5 1.35e-12  p25 1.968e-12  med 2.569e-12  p75 4.139e-12  p95 6.662e-12  max 7.496e-12  śr 3.192e-12  SD 1.702e-12
+  lt_wezla_sr_h    n= 97  min 0.1672  p5 0.693  p25 6.285  med 10.74  p75 16.71  p95 21.97  max 23.7  śr 11.32  SD 6.753
+  burza_po_burzy = 1: 28 z 97
+
+== INTERPRETACJE (wybory spoza reguł D001–D020; opis w nagłówku src/pilotaz_dane.py) ==
+  I1 orbita z ukrytym przejściem przez węzeł (czas > 1,1 × mediana) jest nieważna
+  I2 środek orbity = połowa między pierwszym i ostatnim wierszem
+  I3 LT węzła wstępującego = LT pierwszego wiersza orbity
+  I4 Newell z |sin(θ_c/2)|; godzina ważna przy V, By, Bz; jednostki surowe
+  I5 dzień t₀ = data UTC; dzień roku całkowity; F10.7 dzienne = średnia godzinowych OMNI
+  I6 pymsis NRLMSISE-00, indeksy z data/raw/SW-All.csv (CelesTrak), opcje domyślne
+  I7 y, tło, LT, wysokość tylko z orbit ważnych

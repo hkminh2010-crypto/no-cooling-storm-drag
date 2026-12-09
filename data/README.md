@@ -8,6 +8,7 @@ i sumę SHA-256 (wypisuje ją `python src/saber.py`) w tabeli poniżej.
 | SABER_NO_POWER_20261106.txt (D001; u dostawcy niedostępny od 2026-12-09, kopii brak) | https://data.gats-inc.com/saber/Version2_0/SABER_cooling/Daily_Global_Power/ | 2026-12-08 (12:56 UTC) | 5a8ca459f4faf388c31cb19e508fdcde697ba7d9639b77876513a5ab65fe1bc0 |
 | SABER_NO_POWER_20261201.txt (D017, zamrożona kopia od 2026-12-09; w Git) | https://data.gats-inc.com/saber/Version2_0/SABER_cooling/Daily_Global_Power/ | 2026-12-09 (09:13 UTC) | a275f74155fc4266cb6d26dabe8c5fcc7965a46930ad44445f222ddd8e20be7f |
 | README_SABER_GlobalDailyPower_Dataset.pdf | https://data.gats-inc.com/saber/Version2_0/SABER_cooling/Documentation/ | 2026-12-08 (12:56 UTC) | 320189890f3bcc2ae4c0e205a05123646fa7f01ba5202f5503e04b7a31a25935 |
+| omni2_2001.dat (pilotaż: F10.7_81 wstecz dla początku 2002, D020) | https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/ | 2026-12-09 (09:28 UTC) | 778393a58ba8e5c5ac677edae058670adeed029d0a38f0c44ffbd28fc8f74555 |
 | omni2_2002.dat | https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/ | 2026-12-08 (14:13 UTC) | ad0316866abee6f17741e8940d02f8199570ce8a107e2cb45c2eff01972a560a |
 | omni2_2003.dat | https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/ | 2026-12-08 (14:13 UTC) | cb1fcee0f95af4c318b239617bbb46f6e41c811bdca8464cf397eb7fd2fb7fc9 |
 | omni2_2004.dat | https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/ | 2026-12-08 (14:13 UTC) | 5538ae44d3476bb84eb963d6892537a085a9707a296cd57d6a1960ea43f89b90 |
@@ -86,3 +87,16 @@ z rekordem Zenodo (sprawdza je `python src/gestosc_sutton.py`, który wypisuje t
   (`.venv/lib/python3.*/site-packages/pymsis/SW-All.csv`). Pobranie przez samo pymsis może się nie udać
   (serwer zrywał połączenia z urllib); wtedy pobierz plik curlem w to miejsce. Wynik kontroli jest tylko
   diagnostyką, nie wchodzi do analizy.
+
+- **Ponowne pobranie 2026-12-09 (09:21–09:24 UTC), przygotowanie pilotażu:** README, HISTORY, DataReleaseReport.pdf
+  i archiwa CHAMP 2002–2005 — MD5 zgodne z rekordem Zenodo, SHA-256 zgodne z tabelą powyżej. GRACE-A nie był
+  pobierany ponownie (tylko odporność, liczona po decyzji GO/NO-GO, D016/D020).
+
+## Indeksy dla pymsis (NRLMSISE-00 na 400 km, anom_tlo w pilotażu, D020)
+
+CelesTrak podmienia ten plik codziennie, więc zamrożona kopia jest w Git (`data/raw/SW-All.csv`, wyjątek w `.gitignore`).
+`src/pilotaz_dane.py` wymaga `PYMSIS_SPACE_WEATHER_FILE=data/raw/SW-All.csv`.
+
+| Plik | Źródło | Data pobrania | SHA-256 |
+|---|---|---|---|
+| SW-All.csv | https://celestrak.org/SpaceData/SW-All.csv | 2026-12-09 (09:27 UTC) | 544487c8860649046e734e2709e82db0d7dd600a1821d4fb1bf893cdaa173b34 |

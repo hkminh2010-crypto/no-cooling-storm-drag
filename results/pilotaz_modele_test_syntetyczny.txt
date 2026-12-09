@@ -1,0 +1,73 @@
+PILOTAŻ — TEST src/pilotaz_modele.py NA DANYCH SYNTETYCZNYCH (dane rzeczywiste NIE użyte)
+Ziarno 20261209 (ten sam generator dla każdego scenariusza). n = 97 (próba główna), 95 (wspólna), jak w results/pilotaz_dane_kontrole.txt.
+Prawdziwe współczynniki poza A_NO: anom_tlo -0.8, energia 1.20e-06 (0,30 na 2,5·10⁵), pozostałe małe; SD szumu y 0.2 (+ 0.05 zależne od okna tła); SD anom_tlo 0.15 (+ 0.03 między oknami); SD A_NO 0.285.
+
+Kontrola M1: |RMSE wzór − RMSE pętla| = 1.39e-15
+
+=== Scenariusz 1) prawdziwy współczynnik A_NO = −0,3 ===
+  próba główna n = 97, wspólna n = 95
+  LOSO-RMSE (tło −3…−1, próba główna): A = 0.23434, B = 0.21907 → B nie gorszy od A: TAK
+  współczynnik A_NO (model B, OLS, 95% CI) — próba WSPÓLNA (decyzja):
+    tło −3…−1: -0.2887  [-0.4303, -0.1470]
+    tło −2…−1: -0.3015  [-0.4434, -0.1595]
+    tło −5…−1: -0.2664  [-0.4119, -0.1208]
+  znak ujemny we wszystkich trzech oknach: TAK
+  informacyjnie (bez wpływu na decyzję) — pełne próby wariantów:
+    tło −3…−1 (n = 97): -0.2870  [-0.4303, -0.1437]
+    tło −2…−1 (n = 97): -0.3005  [-0.4427, -0.1583]
+    tło −5…−1 (n = 95): -0.2664  [-0.4119, -0.1208]
+  DECYZJA: GO
+  prawdziwy wsp. A_NO -0.30; corr(A_NO, anom_tlo_m3) w próbie -0.097; oczekiwana decyzja GO → ZGODNA
+  informacyjnie, 1000 powtórzeń: częstość GO 0.986; średni wsp. A_NO (tło −3…−1) -0.2999, SD 0.0815
+
+=== Scenariusz 2) prawdziwy współczynnik A_NO = 0 ===
+  próba główna n = 97, wspólna n = 95
+  LOSO-RMSE (tło −3…−1, próba główna): A = 0.21693, B = 0.21907 → B nie gorszy od A: NIE
+  współczynnik A_NO (model B, OLS, 95% CI) — próba WSPÓLNA (decyzja):
+    tło −3…−1: +0.0113  [-0.1303, +0.1530]
+    tło −2…−1: -0.0015  [-0.1434, +0.1405]
+    tło −5…−1: +0.0336  [-0.1119, +0.1792]
+  znak ujemny we wszystkich trzech oknach: NIE
+  informacyjnie (bez wpływu na decyzję) — pełne próby wariantów:
+    tło −3…−1 (n = 97): +0.0130  [-0.1303, +0.1563]
+    tło −2…−1 (n = 97): -0.0005  [-0.1427, +0.1417]
+    tło −5…−1 (n = 95): +0.0336  [-0.1119, +0.1792]
+  DECYZJA: NO-GO
+  prawdziwy wsp. A_NO +0.00; corr(A_NO, anom_tlo_m3) w próbie -0.097; oczekiwana decyzja NO-GO → ZGODNA
+  informacyjnie, 1000 powtórzeń: częstość GO 0.069; średni wsp. A_NO (tło −3…−1) +0.0018, SD 0.0786
+
+=== Scenariusz 3) zakłócenie: corr(A_NO, anom_tlo) ≈ 0,6, y zależy od anom_tlo, prawdziwy wsp. A_NO = 0 ===
+  próba główna n = 97, wspólna n = 95
+  LOSO-RMSE (tło −3…−1, próba główna): A = 0.21693, B = 0.21916 → B nie gorszy od A: NIE
+  współczynnik A_NO (model B, OLS, 95% CI) — próba WSPÓLNA (decyzja):
+    tło −3…−1: +0.0106  [-0.1634, +0.1845]
+    tło −2…−1: -0.0002  [-0.1759, +0.1755]
+    tło −5…−1: +0.0544  [-0.1251, +0.2338]
+  znak ujemny we wszystkich trzech oknach: NIE
+  informacyjnie (bez wpływu na decyzję) — pełne próby wariantów:
+    tło −3…−1 (n = 97): +0.0105  [-0.1656, +0.1866]
+    tło −2…−1 (n = 97): -0.0007  [-0.1768, +0.1754]
+    tło −5…−1 (n = 95): +0.0544  [-0.1251, +0.2338]
+  DECYZJA: NO-GO
+  prawdziwy wsp. A_NO +0.00; corr(A_NO, anom_tlo_m3) w próbie +0.505; oczekiwana decyzja NO-GO → ZGODNA
+  --- ten sam model BEZ anom_tlo (demonstracja zakłócenia) ---
+  próba główna n = 97, wspólna n = 95
+  LOSO-RMSE (tło −3…−1, próba główna): A = 0.26165, B = 0.25290 → B nie gorszy od A: TAK
+  współczynnik A_NO (model B, OLS, 95% CI) — próba WSPÓLNA (decyzja):
+    tło −3…−1: -0.2272  [-0.3978, -0.0565]
+    tło −2…−1: -0.2408  [-0.4112, -0.0704]
+    tło −5…−1: -0.1964  [-0.3719, -0.0208]
+  znak ujemny we wszystkich trzech oknach: TAK
+  informacyjnie (bez wpływu na decyzję) — pełne próby wariantów:
+    tło −3…−1 (n = 97): -0.2525  [-0.4268, -0.0783]
+    tło −2…−1 (n = 97): -0.2625  [-0.4344, -0.0906]
+    tło −5…−1 (n = 95): -0.1964  [-0.3719, -0.0208]
+  DECYZJA: GO
+  informacyjnie, 1000 powtórzeń: częstość GO 0.081; średni wsp. A_NO (tło −3…−1) +0.0017, SD 0.0985; BEZ anom_tlo częstość GO 0.917
+
+=== PODSUMOWANIE (ziarno 20261209) ===
+  scenariusz       | prawdziwy | odzyskany (tło −3…−1, wspólna) | RMSE A   | RMSE B   | decyzja
+  1                |     -0.30 |                        -0.2887 | 0.23434 | 0.21907 | GO
+  2                |     +0.00 |                        +0.0113 | 0.21693 | 0.21907 | NO-GO
+  3                |     +0.00 |                        +0.0106 | 0.21693 | 0.21916 | NO-GO
+  3 bez anom_tlo   |     +0.00 |                        -0.2272 | 0.26165 | 0.25290 | GO

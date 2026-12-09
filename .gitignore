@@ -4,6 +4,8 @@ data/raw/*
 !data/raw/.gitkeep
 # Wyjątek (D017): zamrożona kopia SABER w repozytorium, bo dostawca podmienia plik.
 !data/raw/SABER_NO_POWER_20261201.txt
+# Indeksy dla pymsis (pilotaż, D020): CelesTrak podmienia plik codziennie.
+!data/raw/SW-All.csv
 
 # Python
 __pycache__/
