@@ -1,0 +1,51 @@
+SYMULACJA KATEGORII WYNIKU ZE SZKICU D025 pkt 7 — dane SYNTETYCZNE (y i A_NO 2006–2024 nie liczone)
+Wariant kolejności satelitów: ACC_lub_POD (S_CHAMP → S_GRACEA → T_GRACE1 → T_GRACEFO1 → ('T_SWC_ACC', 'T_SWC_POD') → ('T_SWA_ACC', 'T_SWA_POD'))
+Próby z h_ii = 1 (LOSO nieokreślone): 0.000 (najgorszy b)
+n = 278 burz (pełne pokrycie wg inwentaryzacji, D011 pkt 8; W2, Sutton W1); cykl 2006–2019: 193, 2020–2024: 85
+Przypisanie satelitów: T_GRACEFO1: 96, T_GRACE1: 69, T_SWC_ACC|T_SWC_POD: 51, S_CHAMP: 35, S_GRACEA: 25, T_SWA_ACC|T_SWA_POD: 2
+Generator: zmienne i σ = 0.1974 z próby głównej pilotażu; pary (satelita, cykl) stałe jak powyżej;
+typ satelity jako zmienne 0/1 w modelach A i B (prawdziwy efekt 0). 1000 powtórzeń na b,
+test permutacyjny 10000 permutacji, ziarno 20261209. Błąd Monte Carlo SE ≤ 0.016.
+
+== Kryteria osobno ==
+     b   |  K1     K2     K3r    K3b    K3bFL  K4   | śr. b̂     SD b̂    śr. SE(OLS)
+  +0.00  | 0.486  0.149  0.050  0.126  0.054  0.247 | +0.0012  0.0655   0.0657
+  -0.10  | 0.941  0.532  0.315  0.677  0.454  0.703 | -0.0988  0.0655   0.0657
+  -0.20  | 0.999  0.944  0.856  0.968  0.923  0.928 | -0.1988  0.0655   0.0657
+  K3r: statystyka poprawa LOSO-RMSE (§5.5); K3b: współczynnik, jednostronnie, tasowanie A_NO (szkic D025 pkt 6);
+  K3bFL (informacyjnie): współczynnik, jednostronnie, permutacja Freedmana–Lane'a (tasowanie reszt modelu A).
+  R² A_NO na zmiennych modelu A w pilotażu = 0.57: tasowanie A_NO niszczy tę zależność, więc rozkład
+  permutacyjny współczynnika jest za wąski i K3b odrzuca przy b = 0 częściej niż w 5% prób
+  (teoretycznie Φ(−1,645·√(1−R²)) = 0.141).
+
+== Kategorie — OBALENIE dosłownie ze szkicu: górna granica CI > −0,05 i b̂ ≥ 0 ==
+     b   |  K3 jako  | POTWIERDZENIE | OBALENIE | NIEROZSTRZYGNIĘTE
+  +0.00  |   K3r     |     0.018     |  0.514   |      0.468
+  +0.00  |   K3b     |     0.063     |  0.514   |      0.423
+  +0.00  |   K3bFL   |     0.042     |  0.514   |      0.444
+  -0.10  |   K3r     |     0.295     |  0.059   |      0.646
+  -0.10  |   K3b     |     0.470     |  0.059   |      0.471
+  -0.10  |   K3bFL   |     0.404     |  0.059   |      0.537
+  -0.20  |   K3r     |     0.823     |  0.001   |      0.176
+  -0.20  |   K3b     |     0.897     |  0.001   |      0.102
+  -0.20  |   K3bFL   |     0.876     |  0.001   |      0.123
+
+== Kategorie — OBALENIE z DOLNĄ granicą: dolna granica CI > −0,05 i b̂ ≥ 0 ==
+     b   |  K3 jako  | POTWIERDZENIE | OBALENIE | NIEROZSTRZYGNIĘTE
+  +0.00  |   K3r     |     0.018     |  0.119   |      0.863
+  +0.00  |   K3b     |     0.063     |  0.119   |      0.818
+  +0.00  |   K3bFL   |     0.042     |  0.119   |      0.839
+  -0.10  |   K3r     |     0.295     |  0.007   |      0.698
+  -0.10  |   K3b     |     0.470     |  0.007   |      0.523
+  -0.10  |   K3bFL   |     0.404     |  0.007   |      0.589
+  -0.20  |   K3r     |     0.823     |  0.000   |      0.177
+  -0.20  |   K3b     |     0.897     |  0.000   |      0.103
+  -0.20  |   K3bFL   |     0.876     |  0.000   |      0.124
+
+Uwagi:
+  Przy b̂ ≥ 0 górna granica CI jest zawsze > 0 > −0,05, więc OBALENIE w brzmieniu dosłownym = „b̂ ≥ 0”.
+  Kategorie są rozłączne: POTWIERDZENIE wymaga b̂ < 0 (K1), OBALENIE b̂ ≥ 0.
+  Założenia optymistyczne jak w src/moc_syntetyczna.py (P3): brak różnic między cyklami, satelitami i
+  zbiorami gęstości poza przesunięciem, rozkłady zmiennych i σ jak w pilotażu (CHAMP, 400 km).
+  n = burze z pełnym pokryciem gęstości; w teście odpadną jeszcze burze bez A_NO lub bez danych OMNI
+  (w pilotażu 7 + 2 ze 106).
