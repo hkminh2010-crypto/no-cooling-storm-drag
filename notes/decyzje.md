@@ -460,3 +460,11 @@ Satelita: CHAMP; GRACE-A tylko w odporności (D016).
   r ≥ 0,95 i SD różnicy < 1/3 SD anom_tlo — D025 zostaje bez zmian. Jeśli nie — zatrzymuję się i pytam autora przed
   budową tabeli. Okna −2…−1 i −5…−1 oraz obie kategorie łącznie raportuję obok, bez wpływu na decyzję.
 - Wynik dopisuję poniżej po policzeniu (`src/kontrola_msis_burze.py`, `results/kontrola_msis_burze.txt`).
+- **Wynik (2026-12-09, policzony PO zapisaniu reguły; `results/kontrola_msis_burze.txt`, commit z tym wpisem):**
+  okno −3…−1: CHAMP-Sutton (35 burz) r = 0,979, SD różnicy 0,039 przy SD anom_tlo 0,159 (iloraz 0,24);
+  GRACE-A-Sutton (25 burz) r = 0,977, SD różnicy 0,049 przy SD anom_tlo 0,219 (iloraz 0,22). Reguła spełniona w obu
+  kategoriach → **D025 bez zmian**, budowa tabeli. Obok (bez wpływu na decyzję): okna −2…−1 i −5…−1 r = 0,961–0,982,
+  iloraz 0,22–0,30; łącznie (60 burz, −3…−1) r = 0,977, iloraz 0,23. Do wiadomości: średnia różnica (pymsis − kolumna
+  Suttona) = −0,031 (CHAMP) i −0,035 (GRACE-A), tzn. pymsis daje gęstość MSIS ok. 3% wyższą niż kolumna pliku, więc
+  anom_tlo z pymsis (kategorie ESA) jest systematycznie o ok. 0,03 niższe niż z kolumny Suttona. Reguła z góry tego nie
+  obejmowała; nic nie zmieniam.
