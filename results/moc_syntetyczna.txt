@@ -1,0 +1,72 @@
+ANALIZA MOCY NA DANYCH SYNTETYCZNYCH — kryteria §2 planu (test potwierdzający 2006–2024, D012)
+Dane rzeczywiste 2006–2024 NIE użyte (y i A_NO dla 2006–2024 nie liczone).
+Generator: wiersze zmiennych modelu A + A_NO losowane ze zwracaniem z próby głównej pilotażu (n = 97,
+tło −3…−1); y = X_A·β_A + b·A_NO + ε, ε ~ N(0, σ), σ = 0.1974 (OLS modelu B w pilotażu).
+SD A_NO w pilotażu 0.285: b = −0,20 to −0.057 ln przy +1 SD A_NO; b = −0,10 to −0.028 (σ reszt 0.197).
+Test permutacyjny: 1000 przetasowań A_NO, statystyka RMSE_A − RMSE_B (LOSO), p = (1+#≥)/(1+1000).
+Ziarno 20261209; 1000 powtórzeń na (n, b); generator (n, powtórzenie) wspólny dla wszystkich b.
+Błąd Monte Carlo: SE ≤ 0.016.
+
+K1: wsp. A_NO < 0   K2: LOSO-RMSE_B < RMSE_A   K3: p_perm < 0,05
+K4: wsp. A_NO < 0 w modelu B dopasowanym osobno na każdym z dwóch „cykli” (P1)
+Wszystkie: K1 ∧ K2 ∧ K3 ∧ K4 (w tej samej symulowanej próbie)
+
+=== Podział na cykle 50/50 (wariant główny) ===
+     b      n  |   K1     K2     K3     K4   | wszystkie | K4b (inf.)  wszystkie z K4b
+  -0.20    50  |  0.877  0.406  0.190  0.552 |   0.169   |   0.245       0.090
+  -0.20   100  |  0.964  0.642  0.412  0.759 |   0.398   |   0.397       0.242
+  -0.20   150  |  0.980  0.771  0.584  0.850 |   0.576   |   0.504       0.381
+  -0.20   200  |  0.997  0.873  0.729  0.929 |   0.724   |   0.556       0.466
+  -0.20   300  |  0.997  0.954  0.875  0.970 |   0.867   |   0.705       0.649
+  -0.10    50  |  0.686  0.238  0.078  0.388 |   0.069   |   0.183       0.037
+  -0.10   100  |  0.823  0.310  0.142  0.527 |   0.137   |   0.238       0.085
+  -0.10   150  |  0.850  0.406  0.197  0.592 |   0.191   |   0.312       0.118
+  -0.10   200  |  0.898  0.458  0.260  0.674 |   0.253   |   0.333       0.157
+  -0.10   300  |  0.935  0.582  0.371  0.749 |   0.362   |   0.409       0.223
+  +0.00    50  |  0.492  0.174  0.043  0.230 |   0.020   |   0.141       0.011
+  +0.00   100  |  0.501  0.157  0.051  0.240 |   0.028   |   0.176       0.016
+  +0.00   150  |  0.507  0.175  0.051  0.264 |   0.026   |   0.196       0.015
+  +0.00   200  |  0.506  0.166  0.052  0.246 |   0.027   |   0.184       0.017
+  +0.00   300  |  0.507  0.186  0.061  0.260 |   0.028   |   0.217       0.017
+
+=== Podział na cykle 30/70 (wrażliwość; K1–K3 nie zależą od podziału) ===
+     b      n  |   K1     K2     K3     K4   | wszystkie | K4b (inf.)  wszystkie z K4b
+  -0.20    50  |  0.877  0.406  0.190  0.513 |   0.144   |   0.190       0.068
+  -0.20   100  |  0.964  0.642  0.412  0.707 |   0.369   |   0.360       0.203
+  -0.20   150  |  0.980  0.771  0.584  0.826 |   0.545   |   0.457       0.329
+  -0.20   200  |  0.997  0.873  0.729  0.898 |   0.697   |   0.511       0.419
+  -0.20   300  |  0.997  0.954  0.875  0.947 |   0.852   |   0.633       0.597
+  -0.10    50  |  0.686  0.238  0.078  0.371 |   0.050   |   0.130       0.021
+  -0.10   100  |  0.823  0.310  0.142  0.488 |   0.124   |   0.201       0.060
+  -0.10   150  |  0.850  0.406  0.197  0.567 |   0.180   |   0.258       0.102
+  -0.10   200  |  0.898  0.458  0.260  0.642 |   0.234   |   0.283       0.133
+  -0.10   300  |  0.935  0.582  0.371  0.726 |   0.355   |   0.370       0.202
+  +0.00    50  |  0.492  0.174  0.043  0.246 |   0.016   |   0.111       0.008
+  +0.00   100  |  0.501  0.157  0.051  0.240 |   0.027   |   0.133       0.012
+  +0.00   150  |  0.507  0.175  0.051  0.264 |   0.024   |   0.185       0.013
+  +0.00   200  |  0.506  0.166  0.052  0.230 |   0.025   |   0.164       0.016
+  +0.00   300  |  0.507  0.186  0.061  0.254 |   0.025   |   0.191       0.010
+
+Odzyskany współczynnik A_NO (cała próba, model B): średnia i SD po powtórzeniach
+  b -0.20, n  50: -0.1982  SD 0.1727
+  b -0.20, n 100: -0.2015  SD 0.1136
+  b -0.20, n 150: -0.1990  SD 0.0942
+  b -0.20, n 200: -0.2013  SD 0.0776
+  b -0.20, n 300: -0.2003  SD 0.0657
+  b -0.10, n  50: -0.0982  SD 0.1727
+  b -0.10, n 100: -0.1015  SD 0.1136
+  b -0.10, n 150: -0.0990  SD 0.0942
+  b -0.10, n 200: -0.1013  SD 0.0776
+  b -0.10, n 300: -0.1003  SD 0.0657
+  b +0.00, n  50: +0.0018  SD 0.1727
+  b +0.00, n 100: -0.0015  SD 0.1136
+  b +0.00, n 150: +0.0010  SD 0.0942
+  b +0.00, n 200: -0.0013  SD 0.0776
+  b +0.00, n 300: -0.0003  SD 0.0657
+
+Uwagi:
+  b = 0 to kontrola: K1 ≈ 0,5 i K3 ≈ 0,05 oznaczają poprawną kalibrację; „wszystkie” przy b = 0 to
+  częstość fałszywego potwierdzenia H₁.
+  Założenia optymistyczne (P3): brak różnic między cyklami/satelitami/zbiorami gęstości, rozkład F10.7
+  i pozostałych zmiennych jak w 2002–2005, reszty normalne o σ z pilotażu, prawdziwy b stały.
+  Udział prób z dźwignią h_ii = 1 (LOSO nieokreślone): 0.000 (najgorszy przypadek).
