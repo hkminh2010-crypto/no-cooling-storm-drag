@@ -17,9 +17,10 @@ Reguły (notes/decyzje.md):
                pokrycie [t₀−120 h, t₀) regułą bloków 3 h.
   D020        — energia Newell (≥ 66 z 72 h, suma × 72/n), całka Ap (odporność); F10.7_81 wstecz
                (d−80…d, min. 40 dni) i F10.7(t₀); sin/cos pory roku; sin/cos LT węzła wstępującego i
-               średnia wysokość z orbit w [t₀, t₀+72 h); burza_po_burzy = po_poprz_od_konca; A_NO lnAp;
-               anom_tlo = ln(tło / tło_MSIS), tło_MSIS z pymsis NRLMSISE-00 na 400 km (pliki Suttona
-               nie mają kolumny MSIS na 400 km, tylko na wysokości satelity).
+               średnia wysokość z orbit w [t₀, t₀+72 h); burza_po_burzy = po_poprz_od_konca; A_NO lnAp.
+  D022        — anom_tlo bez pymsis: dla każdego wiersza r = ρ_obs / ρ_MSIS na wysokości satelity (kolumny
+               Suttona; z definicji D400 równe ρ400/MSIS400, sprawdzone: src/pilotaz_kontrola_d022.py);
+               średnia r w orbicie (te same wiersze co ρ400), mediana po orbitach okna tła, anom_tlo = ln(mediany).
 
 Wybory spoza reguł (opisane też w raporcie, sekcja „Interpretacje”):
   I1  orbita ważna wymaga też, żeby nie obejmowała ukrytego przejścia przez węzeł: czas od pierwszego do
@@ -30,15 +31,13 @@ Wybory spoza reguł (opisane też w raporcie, sekcja „Interpretacje”):
   I4  Newell: |sin(θ_c/2)|^(8/3) (moduł, bo θ_c = atan2(By, Bz) ∈ (−π, π]); godzina ważna, gdy są V, By, Bz;
       jednostki surowe: (km/s)^(4/3)·nT^(2/3)·h; całka Ap w nT·h;
   I5  dzień t₀ = data UTC t₀; dzień roku całkowity (jak w etapie 3c); F10.7 dzienne = średnia godzinowych z OMNI;
-  I6  pymsis: indeksy F10.7/ap z pliku CelesTrak SW-All.csv (domyślne źródło pymsis, jak w kontroli D011),
-      zamrożona kopia data/raw/SW-All.csv; opcje pymsis domyślne;
+  I6  (ZASTĄPIONE przez D022 — pymsis nie jest już używany);
   I7  y, tło, LT i wysokość liczone tylko z orbit ważnych; brak ważnej orbity w oknie → burza odpada
       z tego wariantu z podanym powodem.
 
-Użycie:  PYMSIS_SPACE_WEATHER_FILE=data/raw/SW-All.csv python src/pilotaz_dane.py
+Użycie:  python src/pilotaz_dane.py
 """
 
-import os
 import sys
 from pathlib import Path
 
@@ -52,7 +51,6 @@ from omni import wczytaj_omni  # noqa: E402
 PLIK_KATALOG = Path("results/katalog_burz_2002_2005_laczenie24h.csv")
 PLIK_A_NO = Path("results/anomalia_no_v4_2002_2005.csv")
 PLIK_POKRYCIE = Path("results/pokrycie_gestosci_2002_2005.csv")
-PLIK_SW = Path("data/raw/SW-All.csv")
 PLIK_WYNIK = Path("results/pilotaz_tabela.csv")
 PLIK_RAPORT = Path("results/pilotaz_dane_kontrole.txt")
 
@@ -96,8 +94,7 @@ def orbity(df: pd.DataFrame) -> pd.DataFrame:
         "t_pierwszy": g["t_utc"].first(),
         "t_ostatni": g["t_utc"].last(),
         "rho400": g["rho400"].mean(),
-        "msis400": g["msis400"].mean(),
-        "msis400_plik": g["msis400_plik"].mean(),
+        "r": g["r"].mean(),
         "h_km": g["h_km"].mean(),
         "lt_wezla": g["lt_h"].first(),
         "lat_pierwszy": g["lat"].first(),
@@ -116,14 +113,6 @@ def orbity(df: pd.DataFrame) -> pd.DataFrame:
     o["wazna"] = o["powod_odrzucenia"] == ""
     o.attrs["mediana_czasu_min"] = med
     return o
-
-
-def msis400_pymsis(df: pd.DataFrame) -> np.ndarray:
-    import pymsis
-    t = df["t_utc"].to_numpy().astype("datetime64[s]")
-    out = pymsis.calculate(t, df["lon"].to_numpy(), df["lat"].to_numpy(),
-                           np.full(len(df), 400.0), version=0)
-    return out[..., pymsis.Variable.MASS_DENSITY].ravel()
 
 
 # ---------------------------------------------------------------- OMNI (D020)
@@ -166,8 +155,6 @@ def rozklad(x: pd.Series) -> str:
 
 
 def main():
-    if "PYMSIS_SPACE_WEATHER_FILE" not in os.environ:
-        sys.exit(f"Ustaw PYMSIS_SPACE_WEATHER_FILE={PLIK_SW} (zamrożona kopia indeksów, I6).")
     kat = pd.read_csv(PLIK_KATALOG, parse_dates=["t0"])
     a = pd.read_csv(PLIK_A_NO)[["id", "A_NO_lnAp"]].rename(columns={"A_NO_lnAp": "A_NO"})
     kat = kat.merge(a, on="id", how="left", validate="one_to_one")
@@ -192,15 +179,8 @@ def main():
     pok = pd.read_csv(PLIK_POKRYCIE)
     zgodnosc_pokrycia = bool((pok["pelne_champ"].to_numpy() == kat["pokrycie_glowne"].to_numpy()).all())
 
-    # MSIS na 400 km: tylko dla wierszy w pobliżu okien burz (±3 h zapasu na orbitę)
-    blisko = np.zeros(len(df), bool)
-    for s in t0_s:
-        i0, i1 = np.searchsorted(t_w, [s - 123 * 3600, s + 75 * 3600])
-        blisko[i0:i1] = True
-    df["msis400"] = np.nan
-    df.loc[blisko, "msis400"] = msis400_pymsis(df.loc[blisko])
-    # kontrola: MSIS(400) wynikający z kolumn pliku = ρ400 · MSIS(h) / ρ
-    df["msis400_plik"] = df["rho400"] * df["rho_msis"] / df["rho"]
+    # D022: r = ρ_obs / ρ_MSIS na wysokości satelity (kolumny pliku; = ρ400/MSIS400 z definicji D400)
+    df["r"] = df["rho"] / df["rho_msis"]
 
     orb = orbity(df)
     srodek_s = orb["srodek"].to_numpy().astype("datetime64[s]").astype(np.int64)
@@ -229,10 +209,10 @@ def main():
             ot = orb.loc[w_tla & waz]
             r[f"n_orbit_tlo_{k}"] = len(ot)
             tlo = ot["rho400"].median() if len(ot) else np.nan
-            tlo_msis = ot["msis400"].median() if len(ot) else np.nan
+            r_tlo = ot["r"].median() if len(ot) else np.nan
             r[f"tlo_{k}"] = tlo
-            r[f"tlo_msis_{k}"] = tlo_msis
-            r[f"anom_tlo_{k}"] = np.log(tlo / tlo_msis)
+            r[f"r_tlo_{k}"] = r_tlo
+            r[f"anom_tlo_{k}"] = np.log(r_tlo)
             r[f"y_{k}"] = np.log(maks / tlo)
         wiersze.append(r)
     gest = pd.DataFrame(wiersze)
@@ -332,11 +312,9 @@ def main():
     for c in ["n_orbit_burza", "n_orbit_tlo_m2", "n_orbit_tlo_m3", "n_orbit_tlo_m5", "n_orbit_burza_odrzuc"]:
         L.append(f"    {c:22s} " + rozklad(tab.loc[gl, c]))
 
-    L.append("\n== KONTROLA MSIS na 400 km (orbity ważne w oknach burz) ==")
-    w = orb["wazna"] & orb["msis400"].notna()
-    d = np.log(orb.loc[w, "msis400"] / orb.loc[w, "msis400_plik"])
-    L.append("  ln(MSIS00_pymsis(400) / [ρ400·Dmsis/ρ z pliku]), średnie orbitalne: " + rozklad(d))
-    L.append("  (różnica wynika z indeksów F10.7/ap: CelesTrak w pymsis, inne u Suttona; anom_tlo używa pymsis, D020)")
+    L.append("\n== anom_tlo wg D022 (r = ρ_obs/ρ_MSIS z kolumn pliku; pymsis nieużywany) ==")
+    L.append("  ln(średnia orbitalna r), wszystkie ważne orbity: " + rozklad(np.log(orb.loc[orb['wazna'], 'r'])))
+    L.append("  kontrola na próbce, że ρ400/MSIS400 = ρ_obs/MSIS_sat: results/pilotaz_kontrola_d022.txt")
 
     L.append("\n== BRAKI W KOLUMNACH (wszystkie burze / próba główna / próba wspólna) ==")
     kol_rap = (["A_NO", "y_m3", "y_m2", "y_m5", "anom_tlo_m3", "anom_tlo_m2", "anom_tlo_m5", "energia_newell",
@@ -348,17 +326,17 @@ def main():
     L.append(f"                                       Ap     {rozklad(tab.loc[gl, 'godz_ap'])}")
 
     L.append("\n== ROZKŁADY POJEDYNCZYCH ZMIENNYCH (próba główna) ==")
-    for c in kol_rap + ["tlo_m3", "tlo_msis_m3", "lt_wezla_sr_h"]:
+    for c in kol_rap + ["tlo_m3", "r_tlo_m3", "lt_wezla_sr_h"]:
         L.append(f"  {c:16s} {rozklad(tab.loc[gl, c])}")
     L.append(f"  burza_po_burzy = 1: {int(tab.loc[gl, 'burza_po_burzy'].sum())} z {gl.sum()}")
 
-    L.append("\n== INTERPRETACJE (wybory spoza reguł D001–D020; opis w nagłówku src/pilotaz_dane.py) ==")
+    L.append("\n== INTERPRETACJE (zaakceptowane w D021; I6 zastąpione przez D022) ==")
     L += ["  I1 orbita z ukrytym przejściem przez węzeł (czas > 1,1 × mediana) jest nieważna",
           "  I2 środek orbity = połowa między pierwszym i ostatnim wierszem",
           "  I3 LT węzła wstępującego = LT pierwszego wiersza orbity",
           "  I4 Newell z |sin(θ_c/2)|; godzina ważna przy V, By, Bz; jednostki surowe",
           "  I5 dzień t₀ = data UTC; dzień roku całkowity; F10.7 dzienne = średnia godzinowych OMNI",
-          f"  I6 pymsis NRLMSISE-00, indeksy z {PLIK_SW} (CelesTrak), opcje domyślne",
+          "  I6 ZASTĄPIONE przez D022 (anom_tlo z r = ρ_obs/ρ_MSIS z pliku, bez pymsis)",
           "  I7 y, tło, LT, wysokość tylko z orbit ważnych"]
     PLIK_RAPORT.write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))

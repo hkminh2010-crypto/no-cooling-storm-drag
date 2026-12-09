@@ -1,0 +1,5 @@
+KONTROLA D022: ρ400/MSIS400 = ρ_obs/MSIS_sat (CHAMP, Sutton v2.3)
+Próbka losowa n = 3000 wierszy 2002–2005 (ziarno 20261209); pymsis 0.13.0, NRLMSISE-00 (version=0), indeksy data/raw/SW-All.csv.
+  d_def  (oba MSIS z pymsis):              mediana -0.00006  p1 -0.02866  p5 -0.01448  p95 +0.00770  p99 +0.01897  śr -0.00118
+  d_plik (MSIS_sat z kolumny pliku):       mediana -0.00014  p1 -0.29522  p5 -0.16547  p95 +0.10221  p99 +0.17860  śr -0.01044
+  Warunek D022 (|mediana| < 0,005 w obu): SPEŁNIONY

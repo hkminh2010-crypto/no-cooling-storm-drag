@@ -60,9 +60,9 @@ Pokrycie: nominalnie 230.1 wierszy na blok 3 h, próg bloku 115.1; zgodność fl
     n_orbit_tlo_m5         n= 97  min 74  p5 76.8  p25 78  med 78  p75 78  p95 79  max 79  śr 77.77  SD 0.8479
     n_orbit_burza_odrzuc   n= 97  min 0  p5 0  p25 0  med 0  p75 0  p95 1  max 2  śr 0.09278  SD 0.356
 
-== KONTROLA MSIS na 400 km (orbity ważne w oknach burz) ==
-  ln(MSIS00_pymsis(400) / [ρ400·Dmsis/ρ z pliku]), średnie orbitalne: n=11047  min -0.5127  p5 -0.09917  p25 -0.03706  med -0.004087  p75 0.03558  p95 0.1715  max 0.9765  śr 0.00918  SD 0.09311
-  (różnica wynika z indeksów F10.7/ap: CelesTrak w pymsis, inne u Suttona; anom_tlo używa pymsis, D020)
+== anom_tlo wg D022 (r = ρ_obs/ρ_MSIS z kolumn pliku; pymsis nieużywany) ==
+  ln(średnia orbitalna r), wszystkie ważne orbity: n=22512  min -0.7834  p5 -0.2919  p25 -0.1394  med -0.03178  p75 0.0679  p95 0.2098  max 0.6562  śr -0.0371  SD 0.1542
+  kontrola na próbce, że ρ400/MSIS400 = ρ_obs/MSIS_sat: results/pilotaz_kontrola_d022.txt
 
 == BRAKI W KOLUMNACH (wszystkie burze / próba główna / próba wspólna) ==
   A_NO               7 /   0 /   0
@@ -90,9 +90,9 @@ Pokrycie: nominalnie 230.1 wierszy na blok 3 h, próg bloku 115.1; zgodność fl
   y_m3             n= 97  min 0.02362  p5 0.08961  p25 0.2468  med 0.3576  p75 0.627  p95 0.9615  max 1.467  śr 0.4554  SD 0.3006
   y_m2             n= 97  min 0.05777  p5 0.1049  p25 0.2626  med 0.3468  p75 0.5538  p95 0.9282  max 1.445  śr 0.4423  SD 0.2851
   y_m5             n= 97  min -0.06653  p5 0.03719  p25 0.2183  med 0.388  p75 0.6309  p95 0.9918  max 1.502  śr 0.4536  SD 0.3128
-  anom_tlo_m3      n= 97  min -0.5698  p5 -0.2986  p25 -0.1829  med -0.0846  p75 0.01236  p95 0.1434  max 0.3031  śr -0.08819  SD 0.1492
-  anom_tlo_m2      n= 97  min -0.6414  p5 -0.3052  p25 -0.1864  med -0.07722  p75 -0.004338  p95 0.1581  max 0.2847  śr -0.08914  SD 0.1536
-  anom_tlo_m5      n= 97  min -0.6002  p5 -0.3295  p25 -0.1826  med -0.08229  p75 -0.008431  p95 0.161  max 0.2557  śr -0.09288  SD 0.1493
+  anom_tlo_m3      n= 97  min -0.3853  p5 -0.2603  p25 -0.1691  med -0.06961  p75 0.01186  p95 0.1358  max 0.2788  śr -0.0671  SD 0.1312
+  anom_tlo_m2      n= 97  min -0.3723  p5 -0.2567  p25 -0.1602  med -0.06321  p75 0.01602  p95 0.1464  max 0.2923  śr -0.06072  SD 0.1357
+  anom_tlo_m5      n= 97  min -0.3494  p5 -0.2443  p25 -0.1599  med -0.07852  p75 0.01255  p95 0.1503  max 0.2826  śr -0.06588  SD 0.1274
   energia_newell   n= 97  min 1.968e+05  p5 2.364e+05  p25 3.588e+05  med 4.574e+05  p75 5.349e+05  p95 9.314e+05  max 1.88e+06  śr 4.969e+05  SD 2.53e+05
   energia_ap       n= 97  min 406  p5 748  p25 1362  med 1849  p75 2664  p95 4829  max 1.058e+04  śr 2233  SD 1539
   F107_81          n= 97  min 81.55  p5 91.56  p25 105.3  med 124.9  p75 137.9  p95 186.2  max 215.7  śr 128.7  SD 31.38
@@ -104,15 +104,15 @@ Pokrycie: nominalnie 230.1 wierszy na blok 3 h, próg bloku 115.1; zgodność fl
   h_sr_km          n= 97  min 357.8  p5 363.5  p25 378.3  med 401.9  p75 408.5  p95 415.9  max 419  śr 394.8  SD 17.85
   burza_po_burzy   n= 97  min 0  p5 0  p25 0  med 0  p75 1  p95 1  max 1  śr 0.2887  SD 0.4555
   tlo_m3           n= 97  min 7.466e-13  p5 1.091e-12  p25 1.722e-12  med 2.414e-12  p75 3.816e-12  p95 6.141e-12  max 8.455e-12  śr 2.995e-12  SD 1.762e-12
-  tlo_msis_m3      n= 97  min 9.786e-13  p5 1.35e-12  p25 1.968e-12  med 2.569e-12  p75 4.139e-12  p95 6.662e-12  max 7.496e-12  śr 3.192e-12  SD 1.702e-12
+  r_tlo_m3         n= 97  min 0.6803  p5 0.7708  p25 0.8445  med 0.9328  p75 1.012  p95 1.146  max 1.322  śr 0.9432  SD 0.1261
   lt_wezla_sr_h    n= 97  min 0.1672  p5 0.693  p25 6.285  med 10.74  p75 16.71  p95 21.97  max 23.7  śr 11.32  SD 6.753
   burza_po_burzy = 1: 28 z 97
 
-== INTERPRETACJE (wybory spoza reguł D001–D020; opis w nagłówku src/pilotaz_dane.py) ==
+== INTERPRETACJE (zaakceptowane w D021; I6 zastąpione przez D022) ==
   I1 orbita z ukrytym przejściem przez węzeł (czas > 1,1 × mediana) jest nieważna
   I2 środek orbity = połowa między pierwszym i ostatnim wierszem
   I3 LT węzła wstępującego = LT pierwszego wiersza orbity
   I4 Newell z |sin(θ_c/2)|; godzina ważna przy V, By, Bz; jednostki surowe
   I5 dzień t₀ = data UTC; dzień roku całkowity; F10.7 dzienne = średnia godzinowych OMNI
-  I6 pymsis NRLMSISE-00, indeksy z data/raw/SW-All.csv (CelesTrak), opcje domyślne
+  I6 ZASTĄPIONE przez D022 (anom_tlo z r = ρ_obs/ρ_MSIS z pliku, bez pymsis)
   I7 y, tło, LT, wysokość tylko z orbit ważnych

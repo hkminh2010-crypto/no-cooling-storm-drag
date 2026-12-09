@@ -112,7 +112,7 @@ N_GLOWNA, N_WSPOLNA = 97, 95       # jak liczności z results/pilotaz_dane_kontr
 PRAWDA = {"b0": 0.45, "energia_newell": 0.30 / 2.5e5, "anom_tlo": -0.8, "F107_81": 0.001, "F107_t0": 0.0005,
           "sin_rok": 0.03, "cos_rok": -0.02, "sin_lt": 0.02, "cos_lt": 0.01, "h_sr_km": 0.001,
           "burza_po_burzy": 0.05}
-SD_SZUMU, SD_SZUMU_OKNA, SD_TLO, SD_TLO_OKNA, SD_ANO = 0.20, 0.05, 0.15, 0.03, 0.285
+SD_SZUMU, SD_SZUMU_OKNA, SD_TLO, SD_TLO_OKNA, SD_ANO = 0.20, 0.05, 0.13, 0.03, 0.285   # SD_TLO wg anom_tlo z D022
 
 
 def syntetyczne(rng: np.random.Generator, b_ano: float, r_ano_tlo: float = 0.0) -> pd.DataFrame:
@@ -127,7 +127,7 @@ def syntetyczne(rng: np.random.Generator, b_ano: float, r_ano_tlo: float = 0.0) 
     d["h_sr_km"] = rng.uniform(355, 420, n)
     d["burza_po_burzy"] = (rng.random(n) < 0.29).astype(int)
     z_tlo, z_wl = rng.normal(size=n), rng.normal(size=n)
-    tlo = -0.09 + SD_TLO * z_tlo
+    tlo = -0.07 + SD_TLO * z_tlo
     d["A_NO"] = -0.04 + SD_ANO * (r_ano_tlo * z_tlo + np.sqrt(1 - r_ano_tlo ** 2) * z_wl)
     eps = rng.normal(0, SD_SZUMU, n)
     for k in OKNA:
