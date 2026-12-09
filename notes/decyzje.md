@@ -297,3 +297,51 @@ Kryteria z §2 i reguła pilotażu z §6 planu są zamrożone od wersji 1.0 plan
   jak wcześniej. Jedyna zmiana: ostatni, wciąż trwający okres orientacji TIMED w `data/yaw_okresy.csv` sięga teraz
   2026-12-01, a nie 2026-11-06 (plik obejmuje dłuższy okres); lata 2002–2024 są bez zmian. Wniosek: dla projektu
   dane z 20261201 są równoważne danym z 20261106 w zakresie 2002–2024. Zmiennej y nie liczyłem.
+
+---
+
+> **Wpisy D018–D020 są ZAPISANE PRZED ANALIZĄ (2026-12-09).** Treść przepisana dosłownie z polecenia autora
+> (etap przygotowania pilotażu). W chwili zapisu nie istniał kod z kroku 3 (`src/pilotaz_dane.py`,
+> `src/pilotaz_modele.py`); y (§5.3) nie było liczone dla żadnej burzy, modele A i B nie były dopasowywane.
+
+## D018 — Akceptacja wpisów D004–D010 (ZAPISANE PRZED ANALIZĄ, 2026-12-09)
+
+- **Decyzja:** akceptuję wpisy D004–D005 i D007–D010 w obecnym brzmieniu. D006: numer niewykorzystany; nie wpływa na metodę.
+
+## D019 — Zmienna y i okna czasowe (ZAPISANE PRZED ANALIZĄ, 2026-12-09)
+
+Satelita: CHAMP; GRACE-A tylko w odporności (D016).
+
+- Okna liczę w godzinach od t₀ (UTC): „dni −k…−1” = [t₀ − 24k h, t₀); „0…+2 dni” = [t₀, t₀ + 72 h).
+- Gęstość uśredniona po orbicie: orbitę wyznacza przejście przez równik na północ (węzeł wstępujący),
+  z kolumny szerokości. Średnia ρ400 z wierszy orbity; orbita ważna, gdy ma ≥ 90% nominalnej liczby
+  przedziałów 3° (120). Czas orbity = jej środek.
+- Tło = mediana średnich orbitalnych ze środkiem w oknie tła. y = ln(maks. średnia orbitalna ze środkiem
+  w [t₀, t₀+72 h) / tło).
+- D015 „okno tła” = tło GĘSTOŚCI w y (−3…−1 główne; −2…−1 i −5…−1). Okno A_NO pozostaje −3…−1 (D007–D009).
+- Próba: burze 2002–2005 z A_NO (etap 3d) i z pokryciem CHAMP według D011 pkt 8.
+  Wariant −5…−1 wymaga dodatkowo pokrycia [t₀ − 120 h, t₀) tą samą regułą bloków 3 h.
+  Kryterium RMSE (D015) liczę na próbie głównej z tłem −3…−1. Stabilność znaku (D015) oceniam na
+  WSPÓLNEJ próbie burz spełniających warunki wszystkich trzech wariantów; wynik na pełnych próbach wariantów
+  raportuję obok, bez wpływu na decyzję GO.
+
+## D020 — Zmienne modeli i procedura (ZAPISANE PRZED ANALIZĄ, 2026-12-09)
+
+- Energia (D013): Newell dΦ/dt = V^(4/3) · B_T^(2/3) · sin^(8/3)(θ_c/2), B_T = √(By²+Bz²) GSM,
+  θ_c = atan2(By, Bz); godziny OMNI w [t₀, t₀+72 h). Brak godzin: przy ≥ 66 z 72 godzin
+  całka = suma × 72/n; przy mniej burza odpada. Wariant odporności: całka Ap tą samą regułą.
+- F10.7: średnia 81-dniowa WSTECZNA (dni d−80…d, min. 40 dni) dla dnia t₀ oraz F10.7 z dnia t₀.
+- Pora roku: sin i cos(2π·dzień roku t₀/365,25).
+- Geometria orbity: sin i cos czasu lokalnego węzła wstępującego (2π·LT/24) oraz średnia wysokość CHAMP,
+  obie jako średnie z orbit w [t₀, t₀+72 h).
+- „Burza po burzy” (D005, kolumna po_poprz_od_konca): zmienna binarna w modelu A i B.
+- A_NO: wariant lnAp (D014).
+- Stan tła: anom_tlo = ln(tło / tło_MSIS), gdzie tło_MSIS = mediana gęstości NRLMSISE-00 na 400 km dla tych samych
+  orbit (średnia orbitalna z tych samych wierszy co ρ400, potem mediana po orbitach okna tła). Źródło: kolumna modelu
+  z plików Suttona, jeśli jest; jeśli nie — pymsis (wersja NRLMSISE-00, nie 2.0); jeśli żadne nie działa — zatrzymaj
+  się i zapytaj. Liczone dla każdego z 3 okien tła; w danym wariancie tła model używa anom_tlo z tego samego okna.
+- Model A: y ~ energia + anom_tlo + F10.7_81 + F10.7(t₀) + sin/cos pory roku + sin/cos LT + wysokość + burza_po_burzy.
+- Model B: model A + A_NO. Zwykła regresja liniowa (OLS), bez standaryzacji, bez doboru zmiennych.
+- Walidacja „zostaw jedną burzę” (D015). Współczynnik A_NO i jego 95% CI z OLS na pełnej próbie.
+- Test permutacyjny (§5.5 pkt 2) NIE jest liczony w pilotażu.
+- GO wyłącznie według §6 + D015. Wszystko inne = odporność, liczona po decyzji GO/NO-GO.
