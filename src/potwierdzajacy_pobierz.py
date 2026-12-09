@@ -5,11 +5,12 @@ Pobiera tylko to, czego wymaga przypisanie satelitów z D025 pkt 2 (wariant Swar
   1. Sutton v2.3 ASCII z Zenodo (DOI 10.5281/zenodo.13287614): CHAMP 2006–2010, GRACE-A 2006–2012; MD5 z rekordu.
   2. Pliki dzienne ESA Swarm DISS (TU Delft) dla burz przypisanych do GRACE-A (TUD), GRACE-FO 1, Swarm C/A (POD):
      dni zachodzące na [t₀ − 120 h, t₀ + 72 h) ± 1 dzień (jak w inwentaryzacji), najnowsza wersja pliku dnia.
-  3. OMNI2 godzinowe omni2_2005.dat … omni2_2024.dat z SPDF (2005: F10.7_81 wstecz dla początku 2006).
+  3. OMNI2 godzinowe 2001–2024 z OMNIWeb (D026; SPDF niedostępny 2026-12-09) jako data/raw/omniweb/omni2_hour_YYYY.html;
+     opcja --omni-spdf: pliki omni2_YYYY.dat z SPDF (2005–2024) jak dotąd.
 Przypisanie satelity jest brane z flag pełnego pokrycia w results/inwentaryzacja_2006_2024_burze.csv
 (sprawdzane ponownie w src/potwierdzajacy_dane.py).
 
-Użycie:  python src/potwierdzajacy_pobierz.py [--bez-omni]
+Użycie:  python src/potwierdzajacy_pobierz.py [--bez-omni] [--tylko-omni] [--omni-spdf]
 """
 
 import hashlib
@@ -27,6 +28,10 @@ import inwentaryzacja_2006_2024 as inw  # noqa: E402
 PLIK_INW = Path("results/inwentaryzacja_2006_2024_burze.csv")
 FOLDER_OMNI = Path("data/raw")
 URL_OMNI = "https://spdf.gsfc.nasa.gov/pub/data/omni/low_res_omni/"
+# OMNIWeb (D026): zmienne 15, 16 (By, Bz GSM), 23 (N), 24 (V), 38 (Kp), 40 (Dst), 49 (ap), 50 (F10.7)
+URL_OMNIWEB = ("https://omniweb.gsfc.nasa.gov/cgi/nx1.cgi?activity=retrieve&res=hour&spacecraft=omni2"
+               "&start_date={r}0101&end_date={r}1231&vars=15&vars=16&vars=23&vars=24&vars=38&vars=40&vars=49&vars=50"
+               "&scale=Linear&view=0&nsum=1&paper=0&table=0&imagex=640&imagey=480")
 ZENODO = "https://zenodo.org/api/records/13287614"
 # D025 pkt 2 — kolejność; Swarm: POD (D025), wiersze W2
 KOLEJNOSC = ["S_CHAMP", "S_GRACEA", "T_GRACE1", "T_GRACEFO1", "T_SWC_POD", "T_SWA_POD"]
@@ -106,10 +111,23 @@ def omni():
         cel.write_bytes(inw.curl([URL_OMNI + "omni2.text"]))
 
 
+def omniweb():
+    folder = FOLDER_OMNI / "omniweb"
+    folder.mkdir(parents=True, exist_ok=True)
+    for rok in range(2001, 2025):
+        cel = folder / f"omni2_hour_{rok}.html"
+        if not cel.exists():
+            cel.write_bytes(inw.curl([URL_OMNIWEB.format(r=rok)]))
+        print(f"OMNIWeb {cel.name}: {hashlib.sha256(cel.read_bytes()).hexdigest()}", flush=True)
+
+
 if __name__ == "__main__":
+    if "--tylko-omni" in sys.argv:
+        omniweb()
+        sys.exit()
     out = przypisanie()
     print(out["produkt"].value_counts(dropna=False).to_string(), flush=True)
     sutton()
     esa(out)
     if "--bez-omni" not in sys.argv:
-        omni()
+        omni() if "--omni-spdf" in sys.argv else omniweb()

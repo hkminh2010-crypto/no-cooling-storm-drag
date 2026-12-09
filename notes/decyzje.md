@@ -412,3 +412,51 @@ Satelita: CHAMP; GRACE-A tylko w odporności (D016).
   Wariant ostateczny (`_v3`): fałszywe POTWIERDZENIE przy b = 0: 5,0%; OBALENIE przy b = −0,10: 4,7%;
   POTWIERDZENIE przy b = −0,20: 90%. Definicja kategorii odniesienia w pkt 2 dopisana na prośbę autora
   (szkic jej nie podawał; symulacja `_v3` używa tej definicji).
+
+---
+
+## D026 — OMNIWeb jako źródło OMNI, reguła I8 (orbity ESA/TU Delft) i kontrola MSIS przed budową tabeli (ZAPISANE PRZED ANALIZĄ, 2026-12-09)
+
+- **Stan w chwili zapisu:** tabela testu potwierdzającego (`results/potwierdzajacy_tabela.csv`) w tej gałęzi nie istnieje;
+  y, anom_tlo ani żadna zależność y–A_NO dla burz 2006–2024 nie były tu liczone ani oglądane. Kod tabeli
+  (`src/potwierdzajacy_dane.py`) i A_NO 2006–2024 (`results/anomalia_no_v4_2006_2024.csv`, bez danych gęstości) pochodzą
+  z commitu `13d2b5b` (gałąź `ccr-621c07a8-20w4nw`). Uwaga: sesja, która zrobiła `13d2b5b`, o 13:03 UTC uruchomiła budowę
+  tabeli w swoim kontenerze; jej wyniku nie widziałem i z niego nie korzystam.
+
+### 1. Źródło OMNI: OMNIWeb (akceptacja autora)
+
+- **Decyzja:** godzinowe OMNI2 2001–2024 biorę z interfejsu OMNIWeb (`https://omniweb.gsfc.nasa.gov/cgi/nx1.cgi`,
+  `res=hour`, `spacecraft=omni2`, zmienne 15, 16, 23, 24, 38, 40, 49, 50), zapis bez obróbki jako
+  `data/raw/omniweb/omni2_hour_YYYY.html`; adres, sumy i opis w `data/README.md`. Pliki SPDF `omni2_YYYY.dat`, jeśli są
+  w `data/raw/`, mają w `src/omni.py` pierwszeństwo (ten sam zbiór).
+- **Powód:** SPDF (`spdf.gsfc.nasa.gov`) 2026-12-09 zrywał połączenia; OMNIWeb udostępnia ten sam zbiór OMNI2.
+- **Wynik kontroli równoważności** (policzony w `13d2b5b`, PRZED tym wpisem; nie dotyczy danych gęstości):
+  etap 3d przeliczony na danych z OMNIWeb daje `results/anomalia_no_v4_2002_2005.csv` i `placebo_no_v4.csv` identyczne
+  co do bajtu z wersjami w Git; kolumny OMNI tabeli pilotażu (energia Newella, całka Ap, liczby godzin, F10.7_81,
+  F10.7(t₀)) zgodne do zaokrąglenia zapisu CSV (względnie ≤ 4·10⁻⁶); braki 2002–2024 jak w pliku SPDF (201 624 h;
+  Dst, ap: 0; F10.7: 264 h).
+- **Powtórzenie w tej sesji (2026-12-09, ok. 13:10 UTC):** wszystkie 24 pliki pobrane ponownie mają SHA-256 identyczne
+  z tabelą w `data/README.md`, więc dane są te same co w kontroli powyżej.
+
+### 2. Reguła I8 — orbity w zbiorach TU Delft/ESA (akceptacja autora)
+
+- Pliki ESA/TU Delft mają wiersze co 10 s lub 30 s (nie przedziały 3° jak u Suttona). Orbitę wyznacza węzeł wstępujący
+  z kolumny szerokości (D019), na wszystkich wierszach. Orbitę dzielę na 120 równych przedziałów czasu (odpowiednik 120
+  przedziałów 3°; długość orbity = czas do pierwszego wiersza następnej orbity, gdy ta nie jest odrzucona przez I1,
+  inaczej mediana). Orbita ważna, gdy ≥ 108 przedziałów ma ≥ 1 wiersz W2 (odpowiednik D019). Średnia orbitalna ρ, r
+  i wysokości = średnia średnich z przedziałów. Brzmienie jak w nagłówku `src/potwierdzajacy_dane.py` (`13d2b5b`).
+
+### 3. Kontrola MSIS na poziomie burz, PRZED budową tabeli (reguła autora, ustalona z góry)
+
+- **Cel:** D025 pkt 3 liczy anom_tlo z kolumny MSIS pliku dla Suttona i z pymsis dla danych ESA. Sprawdzam, czy obie
+  drogi dają to samo anom_tlo na tych samych burzach.
+- **Burze:** przypisane wg D025 pkt 2 do kategorii CHAMP-Sutton (35) i GRACE-A-Sutton (25), z ≥ 1 ważną orbitą w oknie tła.
+- **Dwie drogi, te same wiersze i orbity** (wiersze Suttona po usunięciu duplikatów, czas GPS → UTC, orbity wg D019/I1–I3,
+  okna tła wg D019): (a) r = ρ_obs / kolumna MSIS pliku (D022, D025 pkt 3); (b) r = ρ_obs / ρ_pymsis, pymsis NRLMSISE-00
+  (`version=0`), indeksy z `data/raw/SW-All.csv`, wejście: czas UTC, długość, szerokość i wysokość z pliku Suttona.
+  W obu: średnia r w orbicie, mediana po ważnych orbitach okna tła, anom_tlo = ln(mediany).
+- **Statystyki:** korelacja Pearsona r między anom_tlo (a) i (b); SD różnicy (b − a); SD anom_tlo drogą (a); SD z ddof = 1.
+- **Reguła:** decyduje okno tła −3…−1 (główne), oceniane OSOBNO w każdej z dwóch kategorii. Jeśli w obu kategoriach
+  r ≥ 0,95 i SD różnicy < 1/3 SD anom_tlo — D025 zostaje bez zmian. Jeśli nie — zatrzymuję się i pytam autora przed
+  budową tabeli. Okna −2…−1 i −5…−1 oraz obie kategorie łącznie raportuję obok, bez wpływu na decyzję.
+- Wynik dopisuję poniżej po policzeniu (`src/kontrola_msis_burze.py`, `results/kontrola_msis_burze.txt`).
