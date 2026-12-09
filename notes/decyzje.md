@@ -345,3 +345,43 @@ Satelita: CHAMP; GRACE-A tylko w odporności (D016).
 - Walidacja „zostaw jedną burzę” (D015). Współczynnik A_NO i jego 95% CI z OLS na pełnej próbie.
 - Test permutacyjny (§5.5 pkt 2) NIE jest liczony w pilotażu.
 - GO wyłącznie według §6 + D015. Wszystko inne = odporność, liczona po decyzji GO/NO-GO.
+
+---
+
+> **Wpisy D021–D024 są ZAPISANE PRZED ANALIZĄ (2026-12-09).** W chwili zapisu modele A i B nie były dopasowywane
+> na danych rzeczywistych (`src/pilotaz_modele.py` uruchamiany tylko na danych syntetycznych); nie liczyłem
+> żadnej zależności y od A_NO. Interpretacje I1–I7 i M1–M2 są opisane w nagłówkach `src/pilotaz_dane.py`
+> i `src/pilotaz_modele.py` oraz w `results/pilotaz_dane_kontrole.txt` (commit `92cac8d`).
+
+## D021 — Akceptacja interpretacji I1–I7 i M1–M2 (ZAPISANE PRZED ANALIZĄ, 2026-12-09)
+
+- **Decyzja:** akceptuję interpretacje I1–I7 i M1–M2 w brzmieniu z raportu, z wyjątkiem I6 (zastąpione przez D022):
+  - I1 orbita z ukrytym przejściem przez węzeł (czas od pierwszego do ostatniego wiersza > 1,1 × mediana) jest nieważna;
+  - I2 środek orbity = połowa między pierwszym i ostatnim wierszem;
+  - I3 LT węzła wstępującego = LT pierwszego wiersza orbity;
+  - I4 Newell z |sin(θ_c/2)|; godzina ważna przy V, By, Bz; jednostki surowe;
+  - I5 dzień t₀ = data UTC; dzień roku całkowity; F10.7 dzienne = średnia godzinowych OMNI;
+  - I6 (ZASTĄPIONE przez D022) pymsis NRLMSISE-00 z indeksami CelesTrak;
+  - I7 y, tło, LT, wysokość tylko z orbit ważnych;
+  - M1 LOSO-RMSE wzorem e_i / (1 − h_ii) (równe ponownemu dopasowaniu);
+  - M2 „ujemny” = estymata punktowa < 0; remis RMSE_B = RMSE_A liczy się jako GO.
+
+## D022 — anom_tlo bez pymsis (ZAPISANE PRZED ANALIZĄ, 2026-12-09)
+
+- **Decyzja:** dla każdego wiersza CHAMP r = ρ_obs / ρ_MSIS na wysokości satelity (kolumny Suttona; z definicji D400
+  równe ρ400/MSIS400). Średnia r w orbicie (te same wiersze co ρ400), potem mediana po orbitach okna tła,
+  anom_tlo = ln(mediany).
+- **Powód:** zgodność z normalizacją D400 Suttona i brak rozbieżności indeksów pymsis/CelesTrak (I6).
+- **Warunek:** najpierw sprawdzić na próbce, że ρ400/MSIS400 = ρ_obs/MSIS_sat w plikach (mediana różnicy ≈ 0);
+  jeśli nie — zatrzymać się i zapytać.
+
+## D023 — Burze 63 i 64 (Halloween 2003) (ZAPISANE PRZED ANALIZĄ, 2026-12-09)
+
+- **Decyzja:** burze 63 i 64 (Halloween 2003) zostają poza analizą główną zgodnie z D020; wchodzą do wariantu
+  odporności z całką Ap i zostaną opisane osobno jako studium przypadku.
+
+## D024 — Częstość fałszywych GO reguły pilotażu (ZAPISANE PRZED ANALIZĄ, 2026-12-09)
+
+- **Decyzja:** reguła GO pilotażu ma w symulacji ok. 7% fałszywych GO przy braku efektu
+  (`results/pilotaz_modele_test_syntetyczny.txt`: 6,9% w 1000 powtórzeniach); akceptuję, bo potwierdzenie jest
+  w teście permutacyjnym na burzach 2006–2024 (D012).
