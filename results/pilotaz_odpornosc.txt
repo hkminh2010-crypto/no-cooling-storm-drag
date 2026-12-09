@@ -1,0 +1,76 @@
+PILOTAŻ — TESTY ODPORNOŚCI (zapisane przed analizą: D002, D011/D016, D013, D014, D023)
+Liczone PO decyzji GO; nie zmieniają metody ani decyzji. Każdy wariant zmienia jeden element analizy głównej.
+Wiersz „decyzja” to ta sama reguła §6 + D015 zastosowana do wariantu — wyłącznie informacyjnie.
+Kontrole: flagi prób odtworzone dla analizy głównej; A_NO z MeasuredPower tym samym kodem co R1 = etap 3d (maks. |różnica| 4.8e-06); corr(A_NO GlobalPower, MeasuredPower) wśród burz z obiema: 0.9801 (n = 108).
+
+=== ANALIZA GŁÓWNA (dla porównania; results/pilotaz_modele_wynik.txt) ===
+  próba główna n = 97, wspólna n = 95
+  LOSO-RMSE (tło −3…−1, próba główna): A = 0.21521, B = 0.21286 → B nie gorszy od A: TAK
+  współczynnik A_NO (model B, OLS, 95% CI) — próba WSPÓLNA (decyzja):
+    tło −3…−1: -0.2351  [-0.4543, -0.0159]
+    tło −2…−1: -0.1898  [-0.4063, +0.0267]
+    tło −5…−1: -0.1918  [-0.4155, +0.0319]
+  znak ujemny we wszystkich trzech oknach: TAK
+  informacyjnie (bez wpływu na decyzję) — pełne próby wariantów:
+    tło −3…−1 (n = 97): -0.2361  [-0.4509, -0.0212]
+    tło −2…−1 (n = 97): -0.1878  [-0.4015, +0.0259]
+    tło −5…−1 (n = 95): -0.1918  [-0.4155, +0.0319]
+  DECYZJA: GO
+
+=== R1 (D002) A_NO z GlobalPower zamiast MeasuredPower ===
+  próba główna n = 97, wspólna n = 95
+  LOSO-RMSE (tło −3…−1, próba główna): A = 0.21521, B = 0.21372 → B nie gorszy od A: TAK
+  współczynnik A_NO (model B, OLS, 95% CI) — próba WSPÓLNA (decyzja):
+    tło −3…−1: -0.2394  [-0.4814, +0.0027]
+    tło −2…−1: -0.1986  [-0.4373, +0.0400]
+    tło −5…−1: -0.1829  [-0.4277, +0.0619]
+  znak ujemny we wszystkich trzech oknach: TAK
+  informacyjnie (bez wpływu na decyzję) — pełne próby wariantów:
+    tło −3…−1 (n = 97): -0.2378  [-0.4730, -0.0027]
+    tło −2…−1 (n = 97): -0.1922  [-0.4256, +0.0412]
+    tło −5…−1 (n = 95): -0.1829  [-0.4277, +0.0619]
+  DECYZJA: GO
+
+=== R2 (D014) A_NO z wariantu ze spline'em Ap ===
+  próba główna n = 97, wspólna n = 95
+  LOSO-RMSE (tło −3…−1, próba główna): A = 0.21521, B = 0.21540 → B nie gorszy od A: NIE
+  współczynnik A_NO (model B, OLS, 95% CI) — próba WSPÓLNA (decyzja):
+    tło −3…−1: -0.1770  [-0.3894, +0.0354]
+    tło −2…−1: -0.1349  [-0.3454, +0.0755]
+    tło −5…−1: -0.1569  [-0.3705, +0.0567]
+  znak ujemny we wszystkich trzech oknach: TAK
+  informacyjnie (bez wpływu na decyzję) — pełne próby wariantów:
+    tło −3…−1 (n = 97): -0.1778  [-0.3859, +0.0304]
+    tło −2…−1 (n = 97): -0.1311  [-0.3387, +0.0765]
+    tło −5…−1 (n = 95): -0.1569  [-0.3705, +0.0567]
+  DECYZJA: NO-GO
+
+=== R3 (D013, D023) energia = całka Ap; burze 63 i 64 w próbie ===
+  próba główna n = 99, wspólna n = 97
+  LOSO-RMSE (tło −3…−1, próba główna): A = 0.20513, B = 0.20392 → B nie gorszy od A: TAK
+  współczynnik A_NO (model B, OLS, 95% CI) — próba WSPÓLNA (decyzja):
+    tło −3…−1: -0.2101  [-0.4179, -0.0022]
+    tło −2…−1: -0.1636  [-0.3707, +0.0436]
+    tło −5…−1: -0.1571  [-0.3708, +0.0566]
+  znak ujemny we wszystkich trzech oknach: TAK
+  informacyjnie (bez wpływu na decyzję) — pełne próby wariantów:
+    tło −3…−1 (n = 99): -0.2075  [-0.4125, -0.0025]
+    tło −2…−1 (n = 99): -0.1548  [-0.3616, +0.0521]
+    tło −5…−1 (n = 97): -0.1571  [-0.3708, +0.0566]
+  DECYZJA: GO
+  burze 63 i 64 w próbie głównej / wspólnej: 63: True/True, 64: True/True
+
+=== R4 (D011/D016) GRACE-A zamiast CHAMP ===
+  próba główna n = 90, wspólna n = 89
+  LOSO-RMSE (tło −3…−1, próba główna): A = 0.24791, B = 0.24527 → B nie gorszy od A: TAK
+  współczynnik A_NO (model B, OLS, 95% CI) — próba WSPÓLNA (decyzja):
+    tło −3…−1: -0.2773  [-0.5342, -0.0204]
+    tło −2…−1: -0.1846  [-0.4401, +0.0709]
+    tło −5…−1: -0.2470  [-0.5181, +0.0240]
+  znak ujemny we wszystkich trzech oknach: TAK
+  informacyjnie (bez wpływu na decyzję) — pełne próby wariantów:
+    tło −3…−1 (n = 90): -0.2783  [-0.5320, -0.0247]
+    tło −2…−1 (n = 90): -0.1826  [-0.4343, +0.0690]
+    tło −5…−1 (n = 89): -0.2470  [-0.5181, +0.0240]
+  DECYZJA: GO
+

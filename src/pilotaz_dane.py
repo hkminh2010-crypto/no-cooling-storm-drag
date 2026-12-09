@@ -9,7 +9,7 @@ i nie dopasowuje modeli A ani B (to robi src/pilotaz_modele.py, osobnym poleceni
 Reguły (notes/decyzje.md):
   D011 pkt 4  — duplikaty wierszy usuwane; pkt 8 — pełne pokrycie: 48 bloków 3 h w [t₀−72 h, t₀+72 h),
                blok pokryty przy ≥ 50% nominalnej liczby wierszy (mediana wierszy na dzień / 8).
-  D016        — satelita: CHAMP (GRACE-A tylko w odporności, tu nie używany).
+  D016        — satelita: CHAMP; GRACE-A tylko w odporności (opcja --sat graceA, bez filtra wartości D011 pkt 5).
   D019        — okna w godzinach od t₀ (UTC); orbita od węzła wstępującego do następnego (z kolumny
                szerokości); orbita ważna przy ≥ 90% ze 120 przedziałów 3°; czas orbity = środek;
                tło = mediana średnich orbitalnych ρ400 w oknie tła; y = ln(maks. średnia orbitalna w
@@ -35,9 +35,11 @@ Wybory spoza reguł (opisane też w raporcie, sekcja „Interpretacje”):
   I7  y, tło, LT i wysokość liczone tylko z orbit ważnych; brak ważnej orbity w oknie → burza odpada
       z tego wariantu z podanym powodem.
 
-Użycie:  python src/pilotaz_dane.py
+Użycie:  python src/pilotaz_dane.py                # CHAMP (analiza główna)
+         python src/pilotaz_dane.py --sat graceA   # GRACE-A (test odporności D011/D016) → pliki z sufiksem _graceA
 """
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -55,6 +57,7 @@ PLIK_WYNIK = Path("results/pilotaz_tabela.csv")
 PLIK_RAPORT = Path("results/pilotaz_dane_kontrole.txt")
 
 SAT = "champ"
+NAZWA_SAT = {"champ": "CHAMP", "graceA": "GRACE-A"}
 OKNA_TLA = {"m3": 3, "m2": 2, "m5": 5}       # dni −k…−1; m3 = główne (D015, D019)
 OKNO_BURZY_H = 72                             # [t₀, t₀ + 72 h)
 BLOK_H = 3
@@ -154,7 +157,10 @@ def rozklad(x: pd.Series) -> str:
             f"p75 {p[4]:.4g}  p95 {p[5]:.4g}  max {p[6]:.4g}  śr {x.mean():.4g}  SD {x.std():.4g}")
 
 
-def main():
+def main(SAT: str = SAT):
+    sufiks = "" if SAT == "champ" else f"_{SAT}"
+    PLIK_WYNIK = Path(str(globals()['PLIK_WYNIK']).replace('.csv', sufiks + '.csv'))
+    PLIK_RAPORT = Path(str(globals()['PLIK_RAPORT']).replace('.txt', sufiks + '.txt'))
     kat = pd.read_csv(PLIK_KATALOG, parse_dates=["t0"])
     a = pd.read_csv(PLIK_A_NO)[["id", "A_NO_lnAp"]].rename(columns={"A_NO_lnAp": "A_NO"})
     kat = kat.merge(a, on="id", how="left", validate="one_to_one")
@@ -177,7 +183,7 @@ def main():
     kat["pokrycie_m5"] = bl_m5 == 40
     # zgodność z wynikiem D011 pkt 8 (results/pokrycie_gestosci_2002_2005.csv)
     pok = pd.read_csv(PLIK_POKRYCIE)
-    zgodnosc_pokrycia = bool((pok["pelne_champ"].to_numpy() == kat["pokrycie_glowne"].to_numpy()).all())
+    zgodnosc_pokrycia = bool((pok[f"pelne_{SAT}"].to_numpy() == kat["pokrycie_glowne"].to_numpy()).all())
 
     # D022: r = ρ_obs / ρ_MSIS na wysokości satelity (kolumny pliku; = ρ400/MSIS400 z definicji D400)
     df["r"] = df["rho"] / df["rho_msis"]
@@ -237,7 +243,7 @@ def main():
         if pd.isna(r["A_NO"]):
             wspolne.append("brak A_NO (etap 3d)")
         if not r["pokrycie_glowne"]:
-            wspolne.append(f"brak pełnego pokrycia CHAMP [t₀−72 h, t₀+72 h) ({r['bloki_glowne']}/48 bloków)")
+            wspolne.append(f"brak pełnego pokrycia {NAZWA_SAT[SAT]} [t₀−72 h, t₀+72 h) ({r['bloki_glowne']}/48 bloków)")
         if pd.isna(r["energia_newell"]):
             wspolne.append(f"energia Newell: {r['godz_newell']} z 72 h < {MIN_GODZIN_OMNI}")
         if pd.isna(r["F107_81"]):
@@ -268,13 +274,13 @@ def main():
          "Raport zawiera wyłącznie liczności, braki, rozkłady POJEDYNCZYCH zmiennych i odrzucenia.",
          "Nie liczono żadnej statystyki łączącej y z A_NO; modele A i B nie były dopasowywane.", "",
          f"Katalog: {PLIK_KATALOG} ({len(tab)} burz 2002–2005); A_NO: {PLIK_A_NO} (A_NO_lnAp, D014)",
-         f"Gęstość: Sutton v2.3 CHAMP; wierszy {n_wszystkie}, duplikatów usuniętych {n_dupl}",
+         f"Gęstość: Sutton v2.3 {NAZWA_SAT[SAT]}; wierszy {n_wszystkie}, duplikatów usuniętych {n_dupl}",
          f"Pokrycie: nominalnie {nominal:.1f} wierszy na blok 3 h, próg bloku {prog_bloku:.1f}; "
          f"zgodność flagi głównej z {PLIK_POKRYCIE}: {'TAK' if zgodnosc_pokrycia else 'NIE'}", ""]
 
     L.append("== LICZNOŚCI PRÓB ==")
     L.append(f"  burze w katalogu: {len(tab)}; z A_NO: {tab['A_NO'].notna().sum()}; "
-             f"z pełnym pokryciem CHAMP: {tab['pokrycie_glowne'].sum()}; z pokryciem [t₀−120 h, t₀): {tab['pokrycie_m5'].sum()}")
+             f"z pełnym pokryciem {NAZWA_SAT[SAT]}: {tab['pokrycie_glowne'].sum()}; z pokryciem [t₀−120 h, t₀): {tab['pokrycie_m5'].sum()}")
     for nazwa, kol in [("próba główna (tło −3…−1; kryterium RMSE)", "proba_m3"),
                        ("wariant tła −2…−1", "proba_m2"), ("wariant tła −5…−1", "proba_m5"),
                        ("próba WSPÓLNA (stabilność znaku, decyzja GO)", "proba_wspolna")]:
@@ -296,7 +302,7 @@ def main():
     L.append(f"  w próbie głównej, ale nie we wspólnej: {len(tylko)} "
              + (f"(id: {', '.join(map(str, tylko['id']))})" if len(tylko) else ""))
 
-    L.append("\n== ORBITY CHAMP (cały zbiór 2002–2005) ==")
+    L.append(f"\n== ORBITY {NAZWA_SAT[SAT]} (cały zbiór 2002–2005) ==")
     L.append(f"  orbit: {len(orb)}; ważnych: {orb['wazna'].sum()}; mediana czasu pierwszy→ostatni wiersz "
              f"(orbity ≥ {PROG_ORBITY:.0f} przedziałów): {orb.attrs['mediana_czasu_min']:.2f} min")
     for powod, n in orb.loc[~orb["wazna"], "powod_odrzucenia"].value_counts().items():
@@ -344,4 +350,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sat", default="champ", choices=["champ", "graceA"])
+    main(ap.parse_args().sat)

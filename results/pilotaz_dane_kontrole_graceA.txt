@@ -1,0 +1,123 @@
+PILOTAŻ — KONTROLE JAKOŚCI DANYCH WEJŚCIOWYCH (D012, D016, D019, D020)
+Raport zawiera wyłącznie liczności, braki, rozkłady POJEDYNCZYCH zmiennych i odrzucenia.
+Nie liczono żadnej statystyki łączącej y z A_NO; modele A i B nie były dopasowywane.
+
+Katalog: results/katalog_burz_2002_2005_laczenie24h.csv (115 burz 2002–2005); A_NO: results/anomalia_no_v4_2002_2005.csv (A_NO_lnAp, D014)
+Gęstość: Sutton v2.3 GRACE-A; wierszy 2315107, duplikatów usuniętych 54
+Pokrycie: nominalnie 233.1 wierszy na blok 3 h, próg bloku 116.6; zgodność flagi głównej z results/pokrycie_gestosci_2002_2005.csv: TAK
+
+== LICZNOŚCI PRÓB ==
+  burze w katalogu: 115; z A_NO: 108; z pełnym pokryciem GRACE-A: 95; z pokryciem [t₀−120 h, t₀): 95
+  próba główna (tło −3…−1; kryterium RMSE)       :  90   (2002/2003/2004/2005: 14/35/15/26; burza po burzy: 26)
+  wariant tła −2…−1                              :  90   (2002/2003/2004/2005: 14/35/15/26; burza po burzy: 26)
+  wariant tła −5…−1                              :  89   (2002/2003/2004/2005: 14/34/15/26; burza po burzy: 26)
+  próba WSPÓLNA (stabilność znaku, decyzja GO)   :  89   (2002/2003/2004/2005: 14/34/15/26; burza po burzy: 26)
+
+== BURZE ODRZUCONE (z powodem; próba główna, potem tylko dodatkowe w wariantach) ==
+    1 2002-01-10 21h: brak A_NO (etap 3d); brak pełnego pokrycia GRACE-A [t₀−72 h, t₀+72 h) (0/48 bloków); brak ważnej orbity w [t₀, t₀+72 h); brak ważnej orbity w oknie tła m3
+    2 2002-02-02 05h: brak A_NO (etap 3d); brak pełnego pokrycia GRACE-A [t₀−72 h, t₀+72 h) (0/48 bloków); brak ważnej orbity w [t₀, t₀+72 h); brak ważnej orbity w oknie tła m3
+    3 2002-02-05 19h: brak A_NO (etap 3d); brak pełnego pokrycia GRACE-A [t₀−72 h, t₀+72 h) (0/48 bloków); brak ważnej orbity w [t₀, t₀+72 h); brak ważnej orbity w oknie tła m3
+    4 2002-02-28 23h: brak pełnego pokrycia GRACE-A [t₀−72 h, t₀+72 h) (0/48 bloków); brak ważnej orbity w [t₀, t₀+72 h); brak ważnej orbity w oknie tła m3
+    5 2002-03-24 03h: brak pełnego pokrycia GRACE-A [t₀−72 h, t₀+72 h) (0/48 bloków); brak ważnej orbity w [t₀, t₀+72 h); brak ważnej orbity w oknie tła m3
+    6 2002-04-17 15h: brak pełnego pokrycia GRACE-A [t₀−72 h, t₀+72 h) (0/48 bloków); brak ważnej orbity w [t₀, t₀+72 h); brak ważnej orbity w oknie tła m3
+    7 2002-04-23 08h: brak pełnego pokrycia GRACE-A [t₀−72 h, t₀+72 h) (0/48 bloków); brak ważnej orbity w [t₀, t₀+72 h); brak ważnej orbity w oknie tła m3
+    8 2002-05-11 15h: brak pełnego pokrycia GRACE-A [t₀−72 h, t₀+72 h) (0/48 bloków); brak ważnej orbity w [t₀, t₀+72 h); brak ważnej orbity w oknie tła m3
+    9 2002-05-14 04h: brak A_NO (etap 3d); brak pełnego pokrycia GRACE-A [t₀−72 h, t₀+72 h) (0/48 bloków); brak ważnej orbity w [t₀, t₀+72 h); brak ważnej orbity w oknie tła m3
+   10 2002-05-19 06h: brak pełnego pokrycia GRACE-A [t₀−72 h, t₀+72 h) (0/48 bloków); brak ważnej orbity w [t₀, t₀+72 h); brak ważnej orbity w oknie tła m3
+   11 2002-05-23 13h: brak pełnego pokrycia GRACE-A [t₀−72 h, t₀+72 h) (0/48 bloków); brak ważnej orbity w [t₀, t₀+72 h); brak ważnej orbity w oknie tła m3
+   12 2002-05-27 08h: brak pełnego pokrycia GRACE-A [t₀−72 h, t₀+72 h) (0/48 bloków); brak ważnej orbity w [t₀, t₀+72 h); brak ważnej orbity w oknie tła m3
+   13 2002-08-01 13h: brak pełnego pokrycia GRACE-A [t₀−72 h, t₀+72 h) (28/48 bloków)
+   15 2002-09-04 03h: brak pełnego pokrycia GRACE-A [t₀−72 h, t₀+72 h) (47/48 bloków)
+   22 2002-11-06 17h: brak pełnego pokrycia GRACE-A [t₀−72 h, t₀+72 h) (44/48 bloków)
+   30 2003-01-29 23h: brak pełnego pokrycia GRACE-A [t₀−72 h, t₀+72 h) (47/48 bloków)
+   38 2003-04-04 14h: brak A_NO (etap 3d)
+   51 2003-07-19 00h: brak A_NO (etap 3d)
+   63 2003-10-27 04h: energia Newell: 34 z 72 h < 66
+   64 2003-10-29 07h: energia Newell: 30 z 72 h < 66
+   69 2003-11-20 10h: brak A_NO (etap 3d)
+   71 2003-12-08 21h: brak pełnego pokrycia GRACE-A [t₀−72 h, t₀+72 h) (46/48 bloków)
+   72 2003-12-10 19h: brak pełnego pokrycia GRACE-A [t₀−72 h, t₀+72 h) (46/48 bloków)
+   74 2004-01-15 16h: brak pełnego pokrycia GRACE-A [t₀−72 h, t₀+72 h) (39/48 bloków)
+   89 2004-12-13 02h: brak pełnego pokrycia GRACE-A [t₀−72 h, t₀+72 h) (41/48 bloków)
+  — tylko w wariancie m2: brak
+  — tylko w wariancie m5: 
+   31 2003-02-02 07h: brak pokrycia [t₀−120 h, t₀) (39/40 bloków)
+  w próbie głównej, ale nie we wspólnej: 1 (id: 31)
+
+== ORBITY GRACE-A (cały zbiór 2002–2005) ==
+  orbit: 19027; ważnych: 18955; mediana czasu pierwszy→ostatni wiersz (orbity ≥ 108 przedziałów): 93.36 min
+  odrzucone — < 108 przedziałów: 67
+  odrzucone — ukryte przejście przez węzeł (czas > 1,1 × mediana): 5
+  rozkład liczby przedziałów w orbitach ważnych: 108: 1, 109: 3, 110: 1, 111: 3, 112: 7, 113: 20, 114: 42, 115: 45, 116: 55, 117: 86, 118: 131, 119: 227, 120: 404, 121: 3665, 122: 10201, 123: 3874, 124: 190
+  ważne orbity, pierwszy wiersz — szerokość [°]: n=18955  min 3e-05  p5 0.04814  p25 0.5755  med 1.674  p75 2.721  p95 3.754  max 27.16  śr 1.705  SD 1.494
+  odrzucone orbity ze środkiem w oknach burz (suma po burzach, okna mogą się nakładać):
+    burza     — < 108 przedziałów: 7
+    tło m2    — < 108 przedziałów: 32
+    tło m2    — ukryte przejście przez węzeł (czas > 1,1 × mediana): 1
+    tło m3    — < 108 przedziałów: 33
+    tło m3    — ukryte przejście przez węzeł (czas > 1,1 × mediana): 1
+    tło m5    — < 108 przedziałów: 34
+    tło m5    — ukryte przejście przez węzeł (czas > 1,1 × mediana): 2
+  liczba ważnych orbit na burzę (próba główna):
+    n_orbit_burza          n= 90  min 44  p5 45  p25 46  med 46  p75 46  p95 46  max 46  śr 45.83  SD 0.4306
+    n_orbit_tlo_m2         n= 90  min 29  p5 30  p25 30  med 30.5  p75 31  p95 31  max 31  śr 30.49  SD 0.5246
+    n_orbit_tlo_m3         n= 90  min 44  p5 45  p25 46  med 46  p75 46  p95 46  max 46  śr 45.74  SD 0.4635
+    n_orbit_tlo_m5         n= 90  min 74  p5 75.45  p25 76  med 76  p75 77  p95 77  max 77  śr 76.29  SD 0.6042
+    n_orbit_burza_odrzuc   n= 90  min 0  p5 0  p25 0  med 0  p75 0  p95 0  max 2  śr 0.04444  SD 0.2558
+
+== anom_tlo wg D022 (r = ρ_obs/ρ_MSIS z kolumn pliku; pymsis nieużywany) ==
+  ln(średnia orbitalna r), wszystkie ważne orbity: n=18955  min -1.114  p5 -0.5042  p25 -0.3132  med -0.1809  p75 -0.05316  p95 0.1388  max 0.7421  śr -0.1823  SD 0.196
+  kontrola na próbce, że ρ400/MSIS400 = ρ_obs/MSIS_sat: results/pilotaz_kontrola_d022.txt
+
+== BRAKI W KOLUMNACH (wszystkie burze / próba główna / próba wspólna) ==
+  A_NO               7 /   0 /   0
+  y_m3              12 /   0 /   0
+  y_m2              12 /   0 /   0
+  y_m5              12 /   0 /   0
+  anom_tlo_m3       12 /   0 /   0
+  anom_tlo_m2       12 /   0 /   0
+  anom_tlo_m5       12 /   0 /   0
+  energia_newell     2 /   0 /   0
+  energia_ap         0 /   0 /   0
+  F107_81            0 /   0 /   0
+  F107_t0            0 /   0 /   0
+  sin_rok            0 /   0 /   0
+  cos_rok            0 /   0 /   0
+  sin_lt            12 /   0 /   0
+  cos_lt            12 /   0 /   0
+  h_sr_km           12 /   0 /   0
+  burza_po_burzy     0 /   0 /   0
+  godziny OMNI w oknie (próba główna): Newell n= 90  min 70  p5 72  p25 72  med 72  p75 72  p95 72  max 72  śr 71.98  SD 0.2108
+                                       Ap     n= 90  min 72  p5 72  p25 72  med 72  p75 72  p95 72  max 72  śr 72  SD 0
+
+== ROZKŁADY POJEDYNCZYCH ZMIENNYCH (próba główna) ==
+  A_NO             n= 90  min -0.5655  p5 -0.4825  p25 -0.2184  med 0.01942  p75 0.1671  p95 0.4132  max 0.5364  śr -0.00676  SD 0.2665
+  y_m3             n= 90  min 0.07189  p5 0.09273  p25 0.2926  med 0.4177  p75 0.7703  p95 1.083  max 1.656  śr 0.5399  SD 0.339
+  y_m2             n= 90  min 0.09818  p5 0.1164  p25 0.2975  med 0.3983  p75 0.6935  p95 1.093  max 1.683  śr 0.5238  SD 0.3287
+  y_m5             n= 90  min -0.04923  p5 0.07402  p25 0.3007  med 0.4875  p75 0.7662  p95 1.129  max 1.649  śr 0.5412  SD 0.3514
+  anom_tlo_m3      n= 90  min -0.6128  p5 -0.469  p25 -0.3562  med -0.2025  p75 -0.1191  p95 0.09392  max 0.1822  śr -0.2123  SD 0.1782
+  anom_tlo_m2      n= 90  min -0.6015  p5 -0.46  p25 -0.3482  med -0.2063  p75 -0.09194  p95 0.1282  max 0.1935  śr -0.2046  SD 0.1819
+  anom_tlo_m5      n= 90  min -0.565  p5 -0.4588  p25 -0.3449  med -0.2194  p75 -0.108  p95 0.1082  max 0.19  śr -0.2124  SD 0.1716
+  energia_newell   n= 90  min 1.99e+05  p5 2.659e+05  p25 3.84e+05  med 4.651e+05  p75 5.332e+05  p95 9.088e+05  max 1.88e+06  śr 5.037e+05  SD 2.498e+05
+  energia_ap       n= 90  min 406  p5 965.2  p25 1388  med 1924  p75 2672  p95 4734  max 1.058e+04  śr 2269  SD 1532
+  F107_81          n= 90  min 81.55  p5 91.19  p25 102.8  med 122.8  p75 131.5  p95 178.4  max 186.9  śr 123.3  SD 26.61
+  F107_t0          n= 90  min 74.4  p5 80.37  p25 100.1  med 115.2  p75 139.8  p95 176.8  max 242.6  śr 120.8  SD 30.29
+  sin_rok          n= 90  min -1  p5 -0.9749  p25 -0.7554  med -0.227  p75 0.5928  p95 0.9807  max 0.9989  śr -0.08959  SD 0.7032
+  cos_rok          n= 90  min -0.992  p5 -0.9771  p25 -0.7318  med 0.04617  p75 0.6725  p95 0.9849  max 0.9994  śr -0.004577  SD 0.7132
+  sin_lt           n= 90  min -0.9961  p5 -0.9841  p25 -0.7705  med -0.2573  p75 0.6902  p95 0.9941  max 0.9998  śr -0.07584  SD 0.7412
+  cos_lt           n= 90  min -0.9995  p5 -0.9635  p25 -0.6622  med 0.03129  p75 0.6617  p95 0.9691  max 0.9998  śr 0.01272  SD 0.675
+  h_sr_km          n= 90  min 481  p5 481.8  p25 484.2  med 490.3  p75 494.1  p95 499.6  max 502.2  śr 489.9  SD 5.922
+  burza_po_burzy   n= 90  min 0  p5 0  p25 0  med 0  p75 1  p95 1  max 1  śr 0.2889  SD 0.4558
+  tlo_m3           n= 90  min 5.622e-13  p5 9.101e-13  p25 1.333e-12  med 2.04e-12  p75 2.794e-12  p95 5.16e-12  max 6.121e-12  śr 2.398e-12  SD 1.362e-12
+  r_tlo_m3         n= 90  min 0.5418  p5 0.6256  p25 0.7003  med 0.8167  p75 0.8878  p95 1.098  max 1.2  śr 0.8217  SD 0.1494
+  lt_wezla_sr_h    n= 90  min 0.2654  p5 1.681  p25 6.684  med 13.28  p75 18.69  p95 22.24  max 23.66  śr 12.62  SD 6.775
+  burza_po_burzy = 1: 26 z 90
+
+== INTERPRETACJE (zaakceptowane w D021; I6 zastąpione przez D022) ==
+  I1 orbita z ukrytym przejściem przez węzeł (czas > 1,1 × mediana) jest nieważna
+  I2 środek orbity = połowa między pierwszym i ostatnim wierszem
+  I3 LT węzła wstępującego = LT pierwszego wiersza orbity
+  I4 Newell z |sin(θ_c/2)|; godzina ważna przy V, By, Bz; jednostki surowe
+  I5 dzień t₀ = data UTC; dzień roku całkowity; F10.7 dzienne = średnia godzinowych OMNI
+  I6 ZASTĄPIONE przez D022 (anom_tlo z r = ρ_obs/ρ_MSIS z pliku, bez pymsis)
+  I7 y, tło, LT, wysokość tylko z orbit ważnych
