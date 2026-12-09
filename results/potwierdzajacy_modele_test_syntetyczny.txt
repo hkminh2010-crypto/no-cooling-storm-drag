@@ -1,0 +1,106 @@
+TEST POTWIERDZAJĄCY (D025) — TEST src/potwierdzajacy_modele.py NA DANYCH SYNTETYCZNYCH
+Struktura z results/potwierdzajacy_tabela.csv: te same burze, kategorie satelitów, cykle, zmienne modelu A i A_NO;
+kolumny y_*, tlo_*, rho_maks_burza usunięte przy wczytaniu — y jest w całości syntetyczne.
+Ziarno 20261209 (generator y: default_rng([20261209, nr scenariusza]); permutacje: default_rng(20261209)).
+Próba główna n = 269, wspólna n = 265.
+Prawdziwe współczynniki: anom_tlo -0.8, energia 1.20e-06, pozostałe małe (jak w pilotażu);
+przesunięcia kategorii {'CHAMP-Sutton': 0.08, 'GRACE-A-Sutton': -0.06, 'GRACE-A-TUD': -0.03, 'GRACE-FO': 0.0, 'Swarm': 0.05}; SD szumu y 0.2 (+ 0.05 zależne od okna tła).
+Scenariusz 4: A_NO zastąpione syntetycznym, corr(A_NO, anom_tlo_m3) ≈ 0,6; prawdziwy b = 0.
+
+Kontrola M1: |LOSO-RMSE wzór − pętla| = 2.53e-15
+Kontrola zgodności: |b̂ statsmodels − b̂ FWL| = 2.08e-13; |RMSE wzór − wektor| A 0.00e+00, B 8.88e-16
+
+=== Scenariusz 1) b = 0 (oczekiwane: OBALENIE lub NIEROZSTRZYGNIĘTE (v3: P(POTW.) = 0,05)) ===
+  a) WERDYKT: NIEROZSTRZYGNIĘTE
+  
+  b) Kryteria
+    K1  współczynnik A_NO (model B, próba główna n = 269, tło −3…−1): -0.0166  (SE 0.0575)
+          90% CI [-0.1114, +0.0783]   95% CI [-0.1297, +0.0966]   → ujemny: TAK
+        trzy okna tła, próba WSPÓLNA (n = 265; informacyjnie):
+          tło −3…−1: -0.0167   90% CI [-0.1118, +0.0785]   95% CI [-0.1302, +0.0968]
+          tło −2…−1: -0.0183   90% CI [-0.1107, +0.0741]   95% CI [-0.1286, +0.0919]
+          tło −5…−1: -0.0303   90% CI [-0.1240, +0.0633]   95% CI [-0.1421, +0.0814]
+        OBALENIE (dolna gr. 90% CI > -0.10): NIE
+    K2  LOSO-RMSE: A = 0.22419, B = 0.22503   → B < A: NIE
+    K3  Freedman–Lane, jednostronnie, 10000 permutacji: p = 0.3905   → p < 0,05: NIE
+    K4  znak współczynnika A_NO w każdym cyklu (model B osobno, tło −3…−1):
+          2006–2019 (n = 189, odniesienie GRACE-A-TUD): -0.0572   95% CI [-0.2042, +0.0899]   → ujemny
+          2020–2024 (n = 80, odniesienie GRACE-FO; połączone z odniesieniem (< 5 burz): Swarm): +0.0656   95% CI [-0.1828, +0.3141]   → nieujemny
+        → ujemny w obu cyklach: NIE
+  
+  c) Test z §5.5 pkt 2 (tasowanie A_NO, poprawa LOSO-RMSE, 10000 permutacji): p = 0.7556
+  informacyjnie, 200 powtórzeń: śr. b̂ +0.0003 (SD 0.0531); pokrycie 95% CI 0.940; K3 0.055; POTWIERDZENIE 0.050, OBALENIE 0.600, NIEROZSTRZYGNIĘTE 0.350
+
+=== Scenariusz 2) b = −0,10 (oczekiwane: zwykle NIEROZSTRZYGNIĘTE lub POTWIERDZENIE (v3: 0,51 / 0,44)) ===
+  a) WERDYKT: POTWIERDZENIE
+  
+  b) Kryteria
+    K1  współczynnik A_NO (model B, próba główna n = 269, tło −3…−1): -0.1381  (SE 0.0565)
+          90% CI [-0.2313, -0.0448]   95% CI [-0.2493, -0.0269]   → ujemny: TAK
+        trzy okna tła, próba WSPÓLNA (n = 265; informacyjnie):
+          tło −3…−1: -0.1376   90% CI [-0.2317, -0.0434]   95% CI [-0.2498, -0.0253]
+          tło −2…−1: -0.1022   90% CI [-0.1947, -0.0097]   95% CI [-0.2125, +0.0081]
+          tło −5…−1: -0.1318   90% CI [-0.2295, -0.0340]   95% CI [-0.2484, -0.0152]
+        OBALENIE (dolna gr. 90% CI > -0.10): NIE
+    K2  LOSO-RMSE: A = 0.22331, B = 0.22162   → B < A: TAK
+    K3  Freedman–Lane, jednostronnie, 10000 permutacji: p = 0.0051   → p < 0,05: TAK
+    K4  znak współczynnika A_NO w każdym cyklu (model B osobno, tło −3…−1):
+          2006–2019 (n = 189, odniesienie GRACE-A-TUD): -0.0891   95% CI [-0.2399, +0.0617]   → ujemny
+          2020–2024 (n = 80, odniesienie GRACE-FO; połączone z odniesieniem (< 5 burz): Swarm): -0.2264   95% CI [-0.4395, -0.0133]   → ujemny
+        → ujemny w obu cyklach: TAK
+  
+  c) Test z §5.5 pkt 2 (tasowanie A_NO, poprawa LOSO-RMSE, 10000 permutacji): p = 0.0168
+  informacyjnie, 200 powtórzeń: śr. b̂ -0.0995 (SD 0.0549); pokrycie 95% CI 0.945; K3 0.615; POTWIERDZENIE 0.560, OBALENIE 0.080, NIEROZSTRZYGNIĘTE 0.360
+
+=== Scenariusz 3) b = −0,20 (oczekiwane: POTWIERDZENIE (v3: 0,90)) ===
+  a) WERDYKT: POTWIERDZENIE
+  
+  b) Kryteria
+    K1  współczynnik A_NO (model B, próba główna n = 269, tło −3…−1): -0.1717  (SE 0.0548)
+          90% CI [-0.2621, -0.0813]   95% CI [-0.2795, -0.0639]   → ujemny: TAK
+        trzy okna tła, próba WSPÓLNA (n = 265; informacyjnie):
+          tło −3…−1: -0.1778   90% CI [-0.2681, -0.0874]   95% CI [-0.2856, -0.0700]
+          tło −2…−1: -0.1581   90% CI [-0.2445, -0.0717]   95% CI [-0.2611, -0.0550]
+          tło −5…−1: -0.1843   90% CI [-0.2732, -0.0954]   95% CI [-0.2904, -0.0783]
+        OBALENIE (dolna gr. 90% CI > -0.10): NIE
+    K2  LOSO-RMSE: A = 0.21786, B = 0.21440   → B < A: TAK
+    K3  Freedman–Lane, jednostronnie, 10000 permutacji: p = 0.0008   → p < 0,05: TAK
+    K4  znak współczynnika A_NO w każdym cyklu (model B osobno, tło −3…−1):
+          2006–2019 (n = 189, odniesienie GRACE-A-TUD): -0.2244   95% CI [-0.3638, -0.0850]   → ujemny
+          2020–2024 (n = 80, odniesienie GRACE-FO; połączone z odniesieniem (< 5 burz): Swarm): -0.2695   95% CI [-0.4962, -0.0427]   → ujemny
+        → ujemny w obu cyklach: TAK
+  
+  c) Test z §5.5 pkt 2 (tasowanie A_NO, poprawa LOSO-RMSE, 10000 permutacji): p = 0.0018
+  informacyjnie, 200 powtórzeń: śr. b̂ -0.2061 (SD 0.0571); pokrycie 95% CI 0.940; K3 0.980; POTWIERDZENIE 0.940, OBALENIE 0.000, NIEROZSTRZYGNIĘTE 0.060
+
+=== Scenariusz 4) zakłócenie, b = 0 (oczekiwane: nie POTWIERDZENIE) ===
+  corr(A_NO, anom_tlo_m3) w próbie głównej: +0.624
+  a) WERDYKT: OBALENIE
+  
+  b) Kryteria
+    K1  współczynnik A_NO (model B, próba główna n = 269, tło −3…−1): +0.0540  (SE 0.0528)
+          90% CI [-0.0332, +0.1412]   95% CI [-0.0500, +0.1580]   → ujemny: NIE
+        trzy okna tła, próba WSPÓLNA (n = 265; informacyjnie):
+          tło −3…−1: +0.0603   90% CI [-0.0276, +0.1483]   95% CI [-0.0446, +0.1652]
+          tło −2…−1: +0.0473   90% CI [-0.0419, +0.1365]   95% CI [-0.0592, +0.1537]
+          tło −5…−1: +0.0807   90% CI [-0.0088, +0.1702]   95% CI [-0.0261, +0.1874]
+        OBALENIE (dolna gr. 90% CI > -0.10): TAK
+    K2  LOSO-RMSE: A = 0.21249, B = 0.21283   → B < A: NIE
+    K3  Freedman–Lane, jednostronnie, 10000 permutacji: p = 0.8549   → p < 0,05: NIE
+    K4  znak współczynnika A_NO w każdym cyklu (model B osobno, tło −3…−1):
+          2006–2019 (n = 189, odniesienie GRACE-A-TUD): +0.0437   95% CI [-0.0826, +0.1700]   → nieujemny
+          2020–2024 (n = 80, odniesienie GRACE-FO; połączone z odniesieniem (< 5 burz): Swarm): +0.0345   95% CI [-0.1778, +0.2468]   → nieujemny
+        → ujemny w obu cyklach: NIE
+  
+  c) Test z §5.5 pkt 2 (tasowanie A_NO, poprawa LOSO-RMSE, 10000 permutacji): p = 0.2729
+  --- demonstracja: ten sam y, model BEZ anom_tlo ---
+  współczynnik A_NO -0.1838  95% CI [-0.2815, -0.0861], p FL 0.0002 → POTWIERDZENIE
+  informacyjnie, 200 powtórzeń: śr. b̂ -0.0036 (SD 0.0435); pokrycie 95% CI 0.960; K3 0.050; POTWIERDZENIE 0.050, OBALENIE 0.675, NIEROZSTRZYGNIĘTE 0.275
+
+=== PODSUMOWANIE (ziarno 20261209) ===
+  scenariusz                         | prawdziwy b | odzyskany b̂ [95% CI]          | b̂ cykle (06–19 / 20–24) | RMSE A / B        | p FL   | p §5.5 | werdykt
+  1) b = 0                           |       +0.00 | -0.0166 [-0.1297, +0.0966] | -0.0572 / +0.0656       | 0.2242 / 0.2250 | 0.3905 | 0.7556 | NIEROZSTRZYGNIĘTE
+  2) b = −0,10                       |       -0.10 | -0.1381 [-0.2493, -0.0269] | -0.0891 / -0.2264       | 0.2233 / 0.2216 | 0.0051 | 0.0168 | POTWIERDZENIE
+  3) b = −0,20                       |       -0.20 | -0.1717 [-0.2795, -0.0639] | -0.2244 / -0.2695       | 0.2179 / 0.2144 | 0.0008 | 0.0018 | POTWIERDZENIE
+  4) zakłócenie, b = 0               |       +0.00 | +0.0540 [-0.0500, +0.1580] | +0.0437 / +0.0345       | 0.2125 / 0.2128 | 0.8549 | 0.2729 | OBALENIE
+  4b) bez anom_tlo (demonstracja)    |       +0.00 | -0.1838 [-0.2815, -0.0861] | -0.1773 / -0.1903       | 0.2443 / 0.2389 | 0.0002 | 0.0003 | POTWIERDZENIE
