@@ -49,7 +49,7 @@ export PYMSIS_SPACE_WEATHER_FILE=data/raw/SW-All.csv    # Windows: set PYMSIS_SP
 fresh run; see "Known reproducibility caveats" below.
 
 Building the manuscript also needs a TeX distribution with `latexmk`, `pdflatex`, `bibtex` and the `apacite`
-package (e.g. TeX Live).
+and `tikz` packages (e.g. TeX Live).
 
 ## 2. Data
 
