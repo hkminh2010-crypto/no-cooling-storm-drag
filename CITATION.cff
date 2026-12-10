@@ -3,10 +3,11 @@ message: "If you use this code or these results, please cite the preprint and th
 title: "Code and results for: Does pre-storm nitric oxide cooling improve storm-time thermospheric density prediction? A pre-specified test on 269 geomagnetic storms"
 type: software
 authors:
-  - family-names: "[Surname]"
-    given-names: "[Given name]"
-    affiliation: "[School, City]"
-    # orcid: "https://orcid.org/0000-0000-0000-0000"
+  - family-names: "Hoang"
+    given-names: "Khac Minh"
+    affiliation: "[School], [City], Poland"
+    orcid: "https://orcid.org/0009-0004-8109-5757"
+    email: "hkminh2010@gmail.com"
 license: MIT
 version: "1.0.0"
 date-released: "2026-12-09"
@@ -23,8 +24,9 @@ preferred-citation:
   type: article
   title: "Does pre-storm nitric oxide cooling improve storm-time thermospheric density prediction? A pre-specified test on 269 geomagnetic storms"
   authors:
-    - family-names: "[Surname]"
-      given-names: "[Given name]"
+    - family-names: "Hoang"
+      given-names: "Khac Minh"
+      orcid: "https://orcid.org/0009-0004-8109-5757"
   year: 2026
   journal: "ESS Open Archive (preprint)"
   # doi: "[preprint DOI]"

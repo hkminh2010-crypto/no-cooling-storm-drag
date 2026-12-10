@@ -44,7 +44,7 @@ def rozwin(tekst: str, makra: dict) -> str:
 def czysc(t: str) -> str:
     t = re.sub(r"(?<!\\)%.*", "", t)                                       # comments
     t = t[t.index(r"\begin{document}"):]                                    # preamble
-    t = re.sub(r"\\(label|ref|cite[A-Za-z]*|includegraphics|url|bibliography|texttt|graphicspath)"
+    t = re.sub(r"\\(label|ref|cite[A-Za-z]*|includegraphics|url|bibliography|texttt|graphicspath|orcid)"
                r"(<[^>]*>)?(\[[^\]]*\])?\{[^}]*\}", " ", t)
     t = re.sub(r"\\(begin|end)\{[^}]*\}(\{[^}]*\})?", " ", t)
     t = re.sub(r"\\[a-zA-Z]+\*?", " ", t)                                   # remaining commands

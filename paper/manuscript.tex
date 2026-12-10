@@ -10,6 +10,18 @@
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{svg.path}
+% ORCID iD logo linked to the ORCID record. Drawn as in the orcidlink package, but with a raw pdfTeX link,
+% because orcidlink loads hyperref, which conflicts with apacite as loaded by agujournal2019.cls.
+\definecolor{orcidlogocol}{HTML}{A6CE39}
+\newcommand{\orcid}[1]{\pdfstartlink attr{/Border[0 0 0]} user{/Subtype/Link/A<</S/URI/URI(https://orcid.org/#1)>>}%
+\begin{tikzpicture}[yscale=-0.027,xscale=0.027,baseline=-0.75ex]
+\fill[orcidlogocol] svg{M256,128c0,70.7-57.3,128-128,128C57.3,256,0,198.7,0,128C0,57.3,57.3,0,128,0C198.7,0,256,57.3,256,128z};
+\fill[white] svg{M86.3,186.2H70.9V79.1h15.4v48.4V186.2z}
+  svg{M108.9,79.1h41.6c39.6,0,57,28.3,57,53.6c0,27.5-21.5,53.6-56.8,53.6h-41.8V79.1z M124.3,172.4h24.5c34.9,0,42.9-26.5,42.9-39.7c0-21.5-13.7-39.7-43.7-39.7h-23.7V172.4z}
+  svg{M88.7,56.8c0,5.5-4.5,10.1-10.1,10.1c-5.6,0-10.1-4.6-10.1-10.1c0-5.6,4.5-10.1,10.1-10.1C84.2,46.7,88.7,51.3,88.7,56.8z};
+\end{tikzpicture}\pdfendlink}
 \graphicspath{{../results/}}
 \input{liczby.tex}
 
@@ -22,9 +34,9 @@
 
 \title{Does pre-storm nitric oxide cooling improve storm-time thermospheric density prediction? A pre-specified test on \nC{} geomagnetic storms}
 
-\authors{[Author Name]\affil{1}}
-\affiliation{1}{[School], [City], [Country]}
-\correspondingauthor{[Author Name]}{[e-mail]}
+\authors{Khac Minh Hoang\affil{1}\,\orcid{0009-0004-8109-5757}}
+\affiliation{1}{[School], [City], Poland}
+\correspondingauthor{Khac Minh Hoang}{hkminh2010@gmail.com}
 
 \begin{keypoints}
 \item An anomaly of pre-storm SABER nitric oxide cooling did not improve storm-time density prediction for \nC{} storms of 2006--2024.

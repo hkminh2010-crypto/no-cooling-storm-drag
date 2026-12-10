@@ -2,7 +2,7 @@
 
 Code, results and manuscript for the preprint
 
-> [Author Name] (2026). *Does pre-storm nitric oxide cooling improve storm-time thermospheric density
+> Hoang, K. M. (2026). *Does pre-storm nitric oxide cooling improve storm-time thermospheric density
 > prediction? A pre-specified test on 269 geomagnetic storms.* ESS Open Archive (preprint). [DOI to be added]
 
 **Result in one sentence.** Adding a pre-storm anomaly of SABER nitric oxide (NO) cooling power (A_NO) to a
