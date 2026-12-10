@@ -8,7 +8,8 @@ Code, results and manuscript for the preprint
 **Result in one sentence.** Adding a pre-storm anomaly of SABER nitric oxide (NO) cooling power (A_NO) to a
 baseline model of the storm-time density response did not improve out-of-sample prediction in a confirmatory test on
 269 storms (2006–2024); the outcome is **INCONCLUSIVE** under the pre-specified rules, and an effect larger than about
-3–4% of density per standard deviation of A_NO is unlikely. All numbers are in `results/`; the manuscript is
+3.9% of density per standard deviation of A_NO (lower 90% bound, confirmatory sample; 3.2% when
+scaled by the pilot standard deviation) is unlikely. All numbers are in `results/`; the manuscript is
 `paper/manuscript.pdf`.
 
 **About "pre-specified".** The analysis plan and every methodological decision were recorded, with dates, in an
@@ -127,6 +128,7 @@ python src/d025_kategorie_symulacja_v3.py
 ```
 python src/potwierdzajacy_pobierz.py    # downloads (no computation)
 python src/kontrola_czasu_esa.py        # time scale of ESA/TU Delft files (I12)
+python src/esa_naglowki.py              # data set versions from ESA/TU Delft file headers -> results/esa_naglowki.txt
 python src/potwierdzajacy_a_no.py       # A_NO for 2006–2024 storms (stage-3d method, unchanged)
 python src/kontrola_msis_burze.py       # storm-level MSIS check (D026 point 3)
 python src/potwierdzajacy_dane.py       # confirmatory input table
@@ -144,6 +146,11 @@ python src/artykul_rysunki.py           # Figures 1–5 (PDF + 300 dpi PNG); --b
 ```
 
 ## 4. Build and check the manuscript
+
+The AGU LaTeX class `agujournal2019.cls` is not included in this repository (it is AGU's file, not covered by the MIT
+license). Download the AGU LaTeX template from AGU's Submission Checklists page
+(https://www.agu.org/publications/authors/journals/submission-checklists) and copy `agujournal2019.cls` from the template
+archive into `paper/`. The file is listed in `.gitignore`.
 
 ```
 python paper/liczby.py                 # reads results/ and writes paper/liczby.tex (every number in the text is a macro)
@@ -166,6 +173,6 @@ does not occur in `results/`.
 
 ## License
 
-Code (`src/`, `paper/*.py`): MIT, see `LICENSE`. `paper/agujournal2019.cls` is the AGU LaTeX class and is distributed
-under AGU's terms, not MIT. Raw data belong to their providers (NASA, ESA/TU Delft, Zenodo record authors, CelesTrak);
+Code (`src/`, `paper/*.py`): MIT, see `LICENSE`. The AGU LaTeX class `agujournal2019.cls` is not distributed
+here (see section 4). Raw data belong to their providers (NASA, ESA/TU Delft, Zenodo record authors, CelesTrak);
 see `data/README.md`. Cite via `CITATION.cff`.

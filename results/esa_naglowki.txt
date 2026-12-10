@@ -1,0 +1,45 @@
+Wersja zbiorów TU Delft/ESA z nagłówków plików (atrybuty globalne CDF); src/esa_naglowki.py
+
+== T_GRACE1: 579 plików, wersje plików w nazwach: 0001
+   plik odczytany: GR_OPER_DNS1ACC_2__20101005T000000_20101005T235959_0001.cdf (pobrany ze Swarm DISS)
+   ORIGINAL_PRODUCT_NAME = ["GA_TOLEOS_V1/Orbit_Geo/1 (in ZVar 'altitude')", "GA_TOLEOS_V1/Orbit_Geo/2 (in ZVar 'longitude')", "GA_TOLEOS_V1/Orbit_Geo/3 (in ZVar 'latitude')", "GA_TOLEOS_V1/Orbit_Geo/4 (in ZVar 'local_solar_time')", "GA_TOLEOS_V1/Density_Direct_Ray_Tracing_Finetuned_1/1 (in ZVar 'density')", "GA_TOLEOS_V1/Density_Direct_Ray_Tracing_Finetuned_1_Orbit_Mean/1 (in ZVar 'density_orbitmean')", "GA_TOLEOS_V1/DensityDataFlagsFinal/1 (in ZVar 'validity_flag')", "GA_TOLEOS_V1/DensityOrbitMeanDataFlagsFinal/1 (in ZVar 'validity_flag_orbitmean')"]
+   CREATOR = ["DUT"]
+   TIME SYSTEM = ["UTC"]
+   SATELLITE = ["GRACE 1"]
+   DESCRIPTION = ["Accelerometer-derived thermosphere density observations"]
+   MISSION = ["GRACE"]
+   PROCESSING_CENTRE = ["Delft University of Technology"]
+   PROCESSING_TIME = ["2022-07-12 01:59:18 UTC"]
+   SOFTWARE_VERSION = ["42"]
+   INPUT_FILES = ["Level 1 files (R02)"]
+
+== T_GRACEFO1: 828 plików, wersje plików w nazwach: 0003
+   plik odczytany: GF_OPER_DNS1ACC_2__20180819T000000_20180819T235959_0003.cdf (pobrany ze Swarm DISS)
+   ORIGINAL_PRODUCT_NAME = ["GC_TOLEOS_V1/Orbit_Geo/1 (in ZVar 'altitude')", "GC_TOLEOS_V1/Orbit_Geo/2 (in ZVar 'longitude')", "GC_TOLEOS_V1/Orbit_Geo/3 (in ZVar 'latitude')", "GC_TOLEOS_V1/Orbit_Geo/4 (in ZVar 'local_solar_time')", "GC_TOLEOS_V1/Density_Direct_Ray_Tracing_Finetuned_3/1 (in ZVar 'density')", "GC_TOLEOS_V1/Density_Direct_Ray_Tracing_Finetuned_3_Orbit_Mean/1 (in ZVar 'density_orbitmean')", "GC_TOLEOS_V1/DensityDataFlagsFinal/1 (in ZVar 'validity_flag')", "GC_TOLEOS_V1/DensityOrbitMeanDataFlagsFinal/1 (in ZVar 'validity_flag_orbitmean')"]
+   CREATOR = ["DUT"]
+   TIME SYSTEM = ["UTC"]
+   SATELLITE = ["GRACE-FO 1"]
+   DESCRIPTION = ["Accelerometer-derived thermosphere density observations"]
+   MISSION = ["GRACE-FO"]
+   PROCESSING_CENTRE = ["Delft University of Technology"]
+   PROCESSING_TIME = ["2024-07-08 17:16:02 UTC"]
+   SOFTWARE_VERSION = ["42"]
+   INPUT_FILES = ["Level 1 files (R04)"]
+
+== T_SWC_POD: 380 plików, wersje plików w nazwach: 0301
+   plik odczytany: SW_OPER_DNSCPOD_2__20140424T000000_20140424T235930_0301.ZIP (pobrany ze Swarm DISS)
+   ORIGINAL_PRODUCT_NAME = ["SC_FASTSPARTANF_10sec/Density_Direct/1 (in ZVar 'density')", "SC_FASTSPARTANF_10sec/Density_Direct_OrbitMean/1 (in ZVar 'density_orbitmean')", "SC_FASTSPARTANF_10sec/DataFlags_Validation/1 (in ZVar 'validity_flag')", "SC_Basic/Orbit_Geo/1 (in ZVar 'altitude')", "SC_Basic/Orbit_Geo/3 (in ZVar 'latitude')", "SC_Basic/Orbit_Geo/2 (in ZVar 'longitude')", "SC_Basic/Orbit_Geo/4 (in ZVar 'local_solar_time')"]
+   CREATOR = ["DUT"]
+   TIME SYSTEM = ["UTC"]
+   SATELLITE = ["Swarm-C"]
+   DESCRIPTION = ["Thermospheric density at the satellite location derived from ACCxPOD_2"]
+   ORBITAL_PERIOD_SECONDS = ["5630"]
+
+== T_SWA_POD: 22 plików, wersje plików w nazwach: 0301
+   plik odczytany: SW_OPER_DNSAPOD_2__20140405T000000_20140405T235930_0301.ZIP (pobrany ze Swarm DISS)
+   ORIGINAL_PRODUCT_NAME = ["SA_FASTSPARTANF_10sec/Density_Direct/1 (in ZVar 'density')", "SA_FASTSPARTANF_10sec/Density_Direct_OrbitMean/1 (in ZVar 'density_orbitmean')", "SA_FASTSPARTANF_10sec/DataFlags_Validation/1 (in ZVar 'validity_flag')", "SA_Basic/Orbit_Geo/1 (in ZVar 'altitude')", "SA_Basic/Orbit_Geo/3 (in ZVar 'latitude')", "SA_Basic/Orbit_Geo/2 (in ZVar 'longitude')", "SA_Basic/Orbit_Geo/4 (in ZVar 'local_solar_time')"]
+   CREATOR = ["DUT"]
+   TIME SYSTEM = ["UTC"]
+   SATELLITE = ["Swarm-A"]
+   DESCRIPTION = ["Thermospheric density at the satellite location derived from ACCxPOD_2"]
+   ORBITAL_PERIOD_SECONDS = ["5632"]

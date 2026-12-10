@@ -29,3 +29,6 @@ paper/*.fls
 paper/*.log
 paper/*.out
 paper/*.synctex.gz
+
+# AGU LaTeX class: not redistributed here; download it from AGU (see README.md)
+paper/agujournal2019.cls
