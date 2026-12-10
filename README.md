@@ -5,7 +5,7 @@
 Code, results and manuscript for the preprint
 
 > Hoang, K. M. (2026). *Does pre-storm nitric oxide cooling improve storm-time thermospheric density
-> prediction? A pre-specified test on 269 geomagnetic storms.* ESS Open Archive (preprint). [DOI to be added]
+> prediction? A pre-specified test on 269 geomagnetic storms.* ESS Open Archive (preprint). https://doi.org/10.5281/zenodo.25046042
 
 Code and results are archived at Zenodo: https://doi.org/10.5281/zenodo.25040509 (all versions; resolves to the latest).
 Repository: https://github.com/hkminh2010-crypto/no-cooling-storm-drag
