@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: "Hoang"
     given-names: "Khac Minh"
-    affiliation: "[School], [City], Poland"
+    affiliation: "[School], Warsaw, Poland"
     orcid: "https://orcid.org/0009-0004-8109-5757"
     email: "hkminh2010@gmail.com"
 license: MIT
