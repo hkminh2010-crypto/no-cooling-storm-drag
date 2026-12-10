@@ -1,9 +1,14 @@
 # Pre-storm nitric oxide cooling and storm-time thermospheric density
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25040509.svg)](https://doi.org/10.5281/zenodo.25040509)
+
 Code, results and manuscript for the preprint
 
 > Hoang, K. M. (2026). *Does pre-storm nitric oxide cooling improve storm-time thermospheric density
 > prediction? A pre-specified test on 269 geomagnetic storms.* ESS Open Archive (preprint). [DOI to be added]
+
+Code and results are archived at Zenodo: https://doi.org/10.5281/zenodo.25040509 (all versions; resolves to the latest).
+Repository: https://github.com/hkminh2010-crypto/no-cooling-storm-drag
 
 **Result in one sentence.** Adding a pre-storm anomaly of SABER nitric oxide (NO) cooling power (A_NO) to a
 baseline model of the storm-time density response did not improve out-of-sample prediction in a confirmatory test on

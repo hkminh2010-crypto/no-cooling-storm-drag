@@ -11,8 +11,8 @@ authors:
 license: MIT
 version: "1.0.0"
 date-released: "2026-12-09"
-# doi: "10.5281/zenodo.XXXXXXX"          # add after creating the Zenodo archive
-# repository-code: "https://github.com/[user]/[repository]"   # add after making the repository public
+doi: "10.5281/zenodo.25040510"
+repository-code: "https://github.com/hkminh2010-crypto/no-cooling-storm-drag"
 keywords:
   - thermosphere
   - nitric oxide cooling
